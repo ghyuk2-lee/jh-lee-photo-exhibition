@@ -361,6 +361,36 @@
     .lb-text { margin: 0 auto; max-width: 52ch; font-size: .9rem; line-height: 1.75; color: var(--ink-2); }
     .lb-hint { margin: 12px 0 0; font-size: 10.5px; letter-spacing: .12em; color: var(--ink-3); }
 
+    /* ---------- Gallery BGM toggle ---------- */
+    html:not(.js) .bgm-toggle { display: none; }
+    .bgm-toggle {
+      position: fixed; z-index: 210;
+      right: clamp(14px, 3vw, 28px);
+      bottom: calc(clamp(14px, 3vw, 28px) + env(safe-area-inset-bottom, 0px));
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 36px; padding: 0 15px 0 13px;
+      border: 1px solid var(--line-strong); border-radius: 999px;
+      background: rgba(255, 255, 255, .82); color: var(--ink-2);
+      font-size: 12px; font-weight: 400; letter-spacing: .08em; line-height: 1;
+      cursor: pointer;
+      -webkit-backdrop-filter: saturate(1.2) blur(12px); backdrop-filter: saturate(1.2) blur(12px);
+      box-shadow: 0 10px 26px -18px rgba(0, 0, 0, .38);
+      transition: border-color .3s ease, color .3s ease, background .3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bgm-toggle:hover { border-color: var(--ink); color: var(--ink); background: #ffffff; }
+    .bgm-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .bgm-toggle__note {
+      display: inline-block; font-size: 13px; line-height: 1; color: var(--ink-3);
+      transition: color .3s ease;
+    }
+    .bgm-toggle.is-on { color: var(--ink); }
+    .bgm-toggle.is-on .bgm-toggle__note { color: var(--ink); animation: bgm-note 2.6s ease-in-out infinite; }
+    @keyframes bgm-note {
+      0%, 100% { opacity: .55; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-1.5px); }
+    }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 960px) {
       .header-inner { height: auto; flex-wrap: wrap; gap: 2px 20px; padding-top: 12px; }
@@ -396,6 +426,7 @@
       .lb-nav:hover { transform: translateY(-50%); }
       #lb-prev { left: 16px; }
       #lb-next { right: 16px; }
+      .lb-bottom { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
     }
     @media (max-width: 420px) {
       .chapter-index { grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -408,6 +439,7 @@
       html { scroll-behavior: auto; }
       html.js .work { opacity: 1; transform: none; transition: none; }
       .frame, .frame img, .lb-img, .lightbox, .lb-close svg { transition: none; }
+      .bgm-toggle.is-on .bgm-toggle__note { animation: none; }
     }
   </style>
 </head>
@@ -746,6 +778,12 @@
     </div>
   </footer>
 
+  <audio id="bgm" src="audio/gallery-bgm.mp3" loop preload="none" aria-hidden="true"></audio>
+
+  <button class="bgm-toggle" id="bgm-toggle" type="button" aria-pressed="false" aria-label="배경 음악 켜기">
+    <span class="bgm-toggle__note" aria-hidden="true">♪</span><span class="bgm-toggle__label" id="bgm-toggle-label">음악 켜기</span>
+  </button>
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="작품 크게 보기" hidden>
     <div class="lb-top">
       <span class="lb-part" id="lb-part"></span>
@@ -973,6 +1011,116 @@
         if (lb.hidden) openFromHash();
       });
       openFromHash();
+
+      /* ---- Gallery BGM ---- */
+      var bgm = document.getElementById('bgm');
+      var bgmBtn = document.getElementById('bgm-toggle');
+      var bgmLabel = document.getElementById('bgm-toggle-label');
+      var heroCta = document.querySelector('.hero__cta');
+      var BGM_LEVEL = 0.5;
+      var BGM_FADE_IN = 2400;
+      var BGM_FADE_OUT = 600;
+      var bgmOn = false;
+      var bgmUserOff = false;
+      var bgmVol = 0;
+      var bgmTimer = null;
+      var bgmCtx = null;
+      var bgmGain = null;
+
+      function setBgmVolume(v) {
+        bgmVol = v;
+        if (bgmGain) bgmGain.gain.value = v;
+        else { try { bgm.volume = v; } catch (e) {} }
+      }
+
+      function fadeBgm(to, ms, done) {
+        if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+        var from = bgmVol;
+        if (!(ms > 0)) {
+          setBgmVolume(to);
+          if (done) done();
+          return;
+        }
+        var t0 = Date.now();
+        bgmTimer = setInterval(function () {
+          var p = Math.min(1, (Date.now() - t0) / ms);
+          var e = p * p * (3 - 2 * p);
+          setBgmVolume(from + (to - from) * e);
+          if (p >= 1) {
+            clearInterval(bgmTimer); bgmTimer = null;
+            if (done) done();
+          }
+        }, 40);
+      }
+
+      function ensureBgmGraph() {
+        if (bgmCtx) return true;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        try {
+          bgmCtx = new AC();
+          var src = bgmCtx.createMediaElementSource(bgm);
+          bgmGain = bgmCtx.createGain();
+          bgmGain.gain.value = 0;
+          src.connect(bgmGain);
+          bgmGain.connect(bgmCtx.destination);
+          return true;
+        } catch (e) {
+          bgmCtx = null; bgmGain = null;
+          return false;
+        }
+      }
+
+      function renderBgmButton() {
+        bgmBtn.classList.toggle('is-on', bgmOn);
+        bgmBtn.setAttribute('aria-pressed', bgmOn ? 'true' : 'false');
+        bgmBtn.setAttribute('aria-label', bgmOn ? '배경 음악 끄기' : '배경 음악 켜기');
+        bgmLabel.textContent = bgmOn ? '음악 끄기' : '음악 켜기';
+      }
+
+      function startBgm() {
+        if (bgmOn) return;
+        bgmOn = true;
+        renderBgmButton();
+        ensureBgmGraph();
+        if (bgmCtx && bgmCtx.state === 'suspended' && bgmCtx.resume) {
+          try { bgmCtx.resume(); } catch (e) {}
+        }
+        setBgmVolume(0);
+        var kick = function () { if (bgmOn) fadeBgm(BGM_LEVEL, BGM_FADE_IN); };
+        var fail = function () {
+          if (bgm.paused && bgmOn) { bgmOn = false; renderBgmButton(); }
+        };
+        try {
+          var p = bgm.play();
+          if (p && typeof p.then === 'function') p.then(kick, fail);
+          else kick();
+        } catch (e) { fail(); }
+      }
+
+      function stopBgm() {
+        if (!bgmOn) return;
+        bgmOn = false;
+        renderBgmButton();
+        fadeBgm(0, BGM_FADE_OUT, function () {
+          if (!bgmOn) {
+            try { bgm.pause(); } catch (e) {}
+          }
+        });
+      }
+
+      bgmBtn.addEventListener('click', function () {
+        if (bgmOn) { bgmUserOff = true; stopBgm(); }
+        else { bgmUserOff = false; startBgm(); }
+      });
+
+      if (heroCta) {
+        heroCta.addEventListener('click', function () {
+          if (!bgmUserOff && !bgmOn) startBgm();
+        });
+      }
+
+      renderBgmButton();
     })();
   </script>
 </body>
