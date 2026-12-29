@@ -1,10 +1,10 @@
-# 어쩌면… 스쳐지났을지도 모를 — 이지혁 온라인 사진전
+# 어쩌면… 스쳐 지나쳤을지도 모를 — 이지혁 온라인 사진전
 
 **온라인 전시:** https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/
 
 밝은 갤러리 화이트(White Cube) 콘셉트의 원페이지 온라인 사진전입니다.
 이지혁(@jh_lee_photo)이 찍은 서른아홉 장의 사진을 피사체와 색감에 따라 일곱 개의 부로 나누어 담았습니다.
-(영문 부제: *Perhaps, What Passed Us By* — 2026-12-29 사용자가 전시 제목을 《어쩌면… 스쳐지났을지도 모를》로 확정)
+(영문 부제: *Perhaps, What Passed Us By* — 2026-12-29 사용자가 전시 제목을 《어쩌면… 스쳐 지나쳤을지도 모를》로 확정)
 
 ## 전시 구성
 
@@ -91,6 +91,7 @@
 
 ## 기능
 
+- 첫 화면(히어로)은 글귀가 아니라 실제 전시 사진 **No. 29 붉게 타는 저녁**이 흰 벽 위 큰 액자로 먼저 걸려 있고, 그 아래에 전시 제목 `어쩌면… 스쳐 지나쳤을지도 모를` · `이지혁 온라인 사진전 · @jh_lee_photo` · `전시장 둘러보기 ↓`가 이어짐 (사진을 누르면 라이트박스로 크게 감상). 데스크톱은 3:2 와이드 액자, 모바일(720px 이하)은 4:5 세로 크롭으로 첫 화면을 채움
 - 작품을 누르면 **풀스크린 라이트박스**로 크게 감상 (좌우 버튼, 키보드 `←` `→`, `Esc` 닫기, 모바일 스와이프)
 - 작품별 번호(`No. 01`~`No. 39`)·제목·한 줄 단상, 부별 서문
 - 상단 고정 내비게이션(스크롤 위치에 따라 현재 부 표시 — I~VII부 및 작가 소개), 하단 작가 소개·인스타그램 연결
@@ -102,6 +103,7 @@
 
 - **문구 수정:** `index.html`에서 각 `<figure class="work">` 안의 `.work__title`, `.work__text`를 고치면 됩니다. 부 서문은 `.chapter-head__intro`에 있습니다.
 - **사진 교체:** 같은 이름(`photos/NN.jpg`)으로 덮어쓰면 됩니다. 세로 2:3 비율을 권장합니다(가로 3:2 사진은 figure에 `work--wide` 클래스 필요).
+- **첫 화면 대표 사진 교체:** `index.html`의 `.hero__frame img` `src`를 바꾸면 됩니다(현재 `photos/29.jpg`, 가로 3:2 기준. 모바일 크롭 위치는 CSS `.hero__frame img`의 `object-position`으로 조정).
 - **배포 설정:** GitHub 저장소 `ghyuk2-lee/jh-lee-photo-exhibition` → Settings → Pages → Deploy from a branch → `main` / `(root)`
 
 문의: Instagram [@jh_lee_photo](https://www.instagram.com/jh_lee_photo)

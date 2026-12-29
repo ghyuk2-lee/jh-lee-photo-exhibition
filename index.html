@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>어쩌면… 스쳐지났을지도 모를 — 이지혁 온라인 사진전</title>
-  <meta name="description" content="이지혁 온라인 사진전 《어쩌면… 스쳐지났을지도 모를》. 파도의 숨, 항구의 황혼, 도시의 빛과 유리, 모래 위의 오후, 부서지는 물보라, 노을과 하늘, 불 켜지는 저녁 — 서른아홉 장의 사진으로 만나는 빛의 자리.">
+  <title>어쩌면… 스쳐 지나쳤을지도 모를 — 이지혁 온라인 사진전</title>
+  <meta name="description" content="이지혁 온라인 사진전 《어쩌면… 스쳐 지나쳤을지도 모를》. 파도의 숨, 항구의 황혼, 도시의 빛과 유리, 모래 위의 오후, 부서지는 물보라, 노을과 하늘, 불 켜지는 저녁 — 서른아홉 장의 사진으로 만나는 빛의 자리.">
   <meta name="author" content="이지혁">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="어쩌면… 스쳐지났을지도 모를">
-  <meta property="og:title" content="어쩌면… 스쳐지났을지도 모를 — 이지혁 온라인 사진전">
+  <meta property="og:site_name" content="어쩌면… 스쳐 지나쳤을지도 모를">
+  <meta property="og:title" content="어쩌면… 스쳐 지나쳤을지도 모를 — 이지혁 온라인 사진전">
   <meta property="og:description" content="파도의 숨, 항구의 황혼, 도시의 빛과 유리, 모래 위의 오후, 부서지는 물보라, 노을과 하늘, 불 켜지는 저녁 — 서른아홉 장의 사진으로 만나는 빛의 자리. @jh_lee_photo">
   <meta property="og:url" content="https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/">
   <meta property="og:image" content="https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/og.jpg">
@@ -102,46 +102,70 @@
     .site-nav a[aria-current="true"] { color: var(--ink); }
     .nav-divider { width: 1px; height: 13px; background: var(--line-strong); }
 
-    /* ---------- Hero ---------- */
+    /* ---------- Hero : main gallery wall (photo first) ---------- */
     .hero {
-      position: relative; isolation: isolate; overflow: hidden;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; isolation: isolate;
+      display: flex; flex-direction: column; align-items: center;
       text-align: center;
-      min-height: min(88svh, 840px);
-      padding: clamp(84px, 13vh, 140px) 24px clamp(64px, 9vh, 104px);
+      padding: clamp(14px, 2.2vh, 24px) 0 clamp(26px, 4vh, 42px);
       background:
-        radial-gradient(ellipse 62% 52% at 50% 40%, rgba(255, 244, 222, .75) 0%, rgba(255, 244, 222, 0) 68%),
+        radial-gradient(ellipse 58% 46% at 50% 32%, rgba(255, 244, 222, .62) 0%, rgba(255, 244, 222, 0) 70%),
         #ffffff;
     }
-    .hero::after {
-      content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: clamp(36px, 7vh, 72px);
-      background: linear-gradient(to bottom, rgba(22, 22, 22, 0), rgba(22, 22, 22, .22));
-      transform: translateX(-50%);
+    .hero__shot {
+      margin: 0; width: 100%;
+      display: flex; flex-direction: column; align-items: center;
     }
-    .hero__eyebrow {
-      margin: 0 0 clamp(24px, 4vh, 38px);
-      font-size: 10.5px; font-weight: 500; letter-spacing: .46em; text-indent: .46em;
-      color: var(--ink-3); text-transform: uppercase;
+    .hero__open {
+      display: block; width: min(100%, 880px); padding: 0 24px;
+      border: 0; background: none; color: inherit; font: inherit; text-align: inherit;
+      cursor: zoom-in; -webkit-tap-highlight-color: transparent;
+    }
+    .hero__open:focus-visible { outline: none; }
+    .hero__frame {
+      display: block; position: relative; background: #ffffff;
+      padding: clamp(10px, 1.35vw, 19px);
+      border: 1px solid rgba(22, 22, 22, .07);
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, .04),
+        0 22px 46px -24px rgba(0, 0, 0, .28),
+        0 4px 12px rgba(0, 0, 0, .04);
+      transition: transform .65s var(--ease), box-shadow .65s var(--ease);
+    }
+    .hero__frame img {
+      display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+      background: #efede8;
+      transition: transform 1s var(--ease);
+    }
+    .hero__open:hover .hero__frame,
+    .hero__open:focus-visible .hero__frame {
+      transform: translateY(-4px);
+      box-shadow:
+        0 2px 3px rgba(0, 0, 0, .04),
+        0 34px 60px -26px rgba(0, 0, 0, .32),
+        0 6px 14px rgba(0, 0, 0, .05);
+    }
+    .hero__open:hover .hero__frame img { transform: scale(1.01); }
+    .hero__open:focus-visible .hero__frame { outline: 2px solid var(--ink); outline-offset: 6px; }
+    .hero__plate {
+      margin-top: clamp(10px, 1.5vh, 14px);
+      font-size: 10.5px; font-weight: 500; letter-spacing: .28em; text-indent: .28em;
+      color: var(--ink-3);
     }
     .hero__title {
-      margin: 0;
+      margin: clamp(14px, 2.2vh, 22px) 0 0; padding: 0 20px;
       font-family: var(--serif); font-weight: 400;
-      font-size: clamp(1.75rem, 6.2vw, 5.2rem);
+      font-size: clamp(1.42rem, 2.75vw, 2.5rem);
       line-height: 1.32; letter-spacing: .1em; text-indent: .1em;
-      color: var(--ink);
+      color: var(--ink); text-wrap: balance;
     }
-    .hero__rule { display: block; width: 44px; height: 1px; background: var(--line-strong); margin: clamp(26px, 4vh, 40px) auto; }
+    .hero__line { display: inline; }
     .hero__sub {
-      margin: 0;
-      font-size: clamp(.88rem, 1.3vw, 1rem); letter-spacing: .1em; color: var(--ink-2);
-    }
-    .hero__sub .en { display: block; margin-top: 10px; font-family: var(--serif); font-style: italic; font-size: .82em; letter-spacing: .08em; color: var(--ink-3); }
-    .hero__meta {
-      margin: clamp(26px, 4vh, 38px) 0 0;
-      font-size: 12px; letter-spacing: .14em; color: var(--ink-3);
+      margin: clamp(8px, 1.2vh, 12px) 0 0;
+      font-size: clamp(.84rem, 1.1vw, .98rem); letter-spacing: .12em; color: var(--ink-2);
     }
     .hero__cta {
-      margin-top: clamp(30px, 5vh, 48px);
+      margin-top: clamp(14px, 2.2vh, 20px);
       display: inline-flex; align-items: center; gap: 10px;
       font-size: 12.5px; letter-spacing: .18em; text-decoration: none; color: var(--ink);
       padding-bottom: 8px; border-bottom: 1px solid var(--ink);
@@ -412,9 +436,17 @@
     @media (max-width: 720px) {
       .gallery { grid-template-columns: 1fr; gap: 54px; }
       .work__text { max-width: 30ch; }
-      .hero { min-height: 82svh; }
-      .hero__eyebrow { letter-spacing: .34em; text-indent: .34em; }
-      .hero__title { font-size: clamp(1.5rem, 8vw, 3.2rem); letter-spacing: .08em; text-indent: .08em; }
+      .hero { padding: 12px 0 26px; }
+      .hero__open { width: 100%; padding: 0 14px; }
+      .hero__frame { padding: 9px; }
+      .hero__frame img { aspect-ratio: 4 / 5; object-position: 50% 46%; }
+      .hero__plate { margin-top: 9px; letter-spacing: .22em; text-indent: .22em; }
+      .hero__title {
+        margin-top: 12px; padding: 0 14px;
+        font-size: clamp(1.3rem, 6.4vw, 1.7rem); letter-spacing: .08em; text-indent: .08em;
+      }
+      .hero__line { display: block; white-space: nowrap; text-indent: 0; }
+      .hero__sub { margin-top: 7px; letter-spacing: .1em; }
       .lb-hint { display: none; }
       .lb-top { padding-top: 10px; }
       .lb-stage { position: relative; padding: 4px 10px; gap: 0; }
@@ -433,6 +465,7 @@
     @media (max-width: 420px) {
       .chapter-index { grid-template-columns: 1fr 1fr; gap: 14px; }
       .chapter-card__meta { font-size: 10.5px; }
+      .hero__title { letter-spacing: .06em; text-indent: .06em; }
       .hero__meta { letter-spacing: .08em; }
       .site-footer__inner { justify-content: center; text-align: center; }
     }
@@ -450,8 +483,8 @@
 
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="어쩌면… 스쳐지났을지도 모를 — 맨 위로">
-        어쩌면… 스쳐지났을지도 모를 <small>2026</small>
+      <a class="brand" href="#top" aria-label="어쩌면… 스쳐 지나쳤을지도 모를 — 맨 위로">
+        어쩌면… 스쳐 지나쳤을지도 모를 <small>2026</small>
       </a>
       <nav class="site-nav" aria-label="전시 부 및 작가 소개">
           <a href="#part-1" data-nav="part-1"><span class="nav-roman">I.</span> 파도의 숨</a>
@@ -469,17 +502,20 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <p class="hero__eyebrow">Online Photo Exhibition</p>
-      <h1 class="hero__title" id="hero-title">어쩌면… 스쳐지났을지도 모를</h1>
-      <span class="hero__rule" aria-hidden="true"></span>
-      <p class="hero__sub">이지혁 온라인 사진전 · @jh_lee_photo<span class="en">Perhaps, What Passed Us By</span></p>
-      <p class="hero__meta">파도의 숨 · 항구의 황혼 · 도시의 빛과 유리 · 모래 위의 오후 · 부서지는 물보라 · 노을과 하늘 · 불 켜지는 저녁 — <span class="nowrap">총 39점</span></p>
+      <figure class="hero__shot">
+        <button class="hero__open" type="button" aria-label="No. 29 붉게 타는 저녁 — 크게 보기">
+          <span class="hero__frame"><img src="photos/29.jpg" width="1800" height="1200" alt="검은 지붕과 나뭇가지 뒤로 붉은 구름이 타오르는 저녁 하늘 — No. 29 붉게 타는 저녁" loading="eager" fetchpriority="high" decoding="async"></span>
+        </button>
+        <figcaption class="hero__plate">No. 29 · 붉게 타는 저녁</figcaption>
+      </figure>
+      <h1 class="hero__title" id="hero-title"><span class="hero__line">어쩌면…</span> <span class="hero__line">스쳐 지나쳤을지도 모를</span></h1>
+      <p class="hero__sub">이지혁 온라인 사진전 · @jh_lee_photo</p>
       <a class="hero__cta" href="#galleries">전시장 둘러보기 <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="prologue" aria-label="서문">
       <p class="prologue__label">서문 · PROLOGUE</p>
-      <p class="prologue__text">빛은 오래 머물지 않는다. 파도 위에 잠시 내려앉고, 유리창에 부딪혀 부서지고, 모래밭 위에 길게 누웠다가 저녁과 함께 사라진다. 어쩌면 스쳐 지나갔을지도 모를 그 순간들을 붙잡은 서른아홉 장의 사진을, 일곱 개의 장면으로 이어 놓은 온라인 전시 《어쩌면… 스쳐지났을지도 모를》.</p>
+      <p class="prologue__text">빛은 오래 머물지 않는다. 파도 위에 잠시 내려앉고, 유리창에 부딪혀 부서지고, 모래밭 위에 길게 누웠다가 저녁과 함께 사라진다. 스쳐 지나쳤을지도 모를 그 순간들을 붙잡은 서른아홉 장의 사진을, 일곱 개의 장면으로 이어 놓은 온라인 전시 《어쩌면… 스쳐 지나쳤을지도 모를》.</p>
     </section>
 
     <nav class="chapter-index" id="galleries" aria-label="전시 부 바로가기">
@@ -1016,7 +1052,7 @@
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <span>© 2026 이지혁 · 어쩌면… 스쳐지났을지도 모를 — 온라인 사진전</span>
+      <span>© 2026 이지혁 · 어쩌면… 스쳐 지나쳤을지도 모를 — 온라인 사진전</span>
       <span class="site-footer__links">
         <span>사진을 누르면 크게 볼 수 있습니다</span>
         <a href="#top">맨 위로 ↑</a>
@@ -1207,6 +1243,13 @@
       buttons.forEach(function (btn, i) {
         btn.addEventListener('click', function () { openLightbox(i); });
       });
+      var heroOpen = document.querySelector('.hero__open');
+      if (heroOpen) {
+        heroOpen.addEventListener('click', function () {
+          var hi = works.findIndex(function (w) { return w.no === '29'; });
+          if (hi >= 0) openLightbox(hi);
+        });
+      }
       lbClose.addEventListener('click', closeLightbox);
       lbPrev.addEventListener('click', function () { go(-1); });
       lbNext.addEventListener('click', function () { go(1); });
