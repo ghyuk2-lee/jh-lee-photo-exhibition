@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>어쩌면… 스쳐 지나쳤을지도 모를 — 이지혁 온라인 사진전</title>
-  <meta name="description" content="이지혁 온라인 사진전 《어쩌면… 스쳐 지나쳤을지도 모를》. 바다·파도·하늘과 노을·항구·도시와 밤·정원과 숲 — 여섯 개 테마, 백서른여섯 장의 사진으로 만나는 빛의 자리.">
+  <meta name="description" content="이지혁 온라인 사진전 《어쩌면… 스쳐 지나쳤을지도 모를》. 로비에서 여섯 개의 전시실 — 바다·파도·하늘과 노을·항구·도시와 밤·정원과 숲 — 백서른여섯 장의 사진으로 만나는 빛의 자리.">
   <meta name="author" content="이지혁">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="어쩌면… 스쳐 지나쳤을지도 모를">
   <meta property="og:title" content="어쩌면… 스쳐 지나쳤을지도 모를 — 이지혁 온라인 사진전">
-  <meta property="og:description" content="바다에서 정원과 숲까지 — 여섯 개 테마, 백서른여섯 장의 사진으로 만나는 빛의 자리. @jh_lee_photo">
+  <meta property="og:description" content="로비에서 여섯 개의 전시실로 — 바다·파도·하늘과 노을·항구·도시와 밤·정원과 숲, 백서른여섯 장의 사진으로 만나는 빛의 자리. @jh_lee_photo">
   <meta property="og:url" content="https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/">
   <meta property="og:image" content="https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -54,6 +54,7 @@
     button { font-family: inherit; }
     .nowrap { white-space: nowrap; }
     ::selection { background: #f3e7cd; color: #161616; }
+    [hidden] { display: none !important; }
 
     .skip-link {
       position: absolute; left: 12px; top: -60px; z-index: 300;
@@ -164,6 +165,11 @@
       margin: clamp(8px, 1.2vh, 12px) 0 0;
       font-size: clamp(.84rem, 1.1vw, .98rem); letter-spacing: .12em; color: var(--ink-2);
     }
+    .hero__en {
+      margin: clamp(4px, .8vh, 8px) 0 0;
+      font-family: var(--serif); font-style: italic;
+      font-size: clamp(.82rem, 1.05vw, .94rem); letter-spacing: .1em; color: var(--ink-3);
+    }
     .hero__cta {
       margin-top: clamp(14px, 2.2vh, 20px);
       display: inline-flex; align-items: center; gap: 10px;
@@ -174,7 +180,7 @@
     .hero__cta:hover { opacity: .62; gap: 14px; }
     .hero__cta span[aria-hidden] { font-size: 14px; }
 
-    /* ---------- Prologue + chapter index ---------- */
+    /* ---------- Prologue ---------- */
     .prologue {
       max-width: 660px; margin: 0 auto; padding: clamp(34px, 6vw, 58px) 24px clamp(38px, 5vw, 54px);
       text-align: center;
@@ -186,126 +192,118 @@
       margin: 0; font-family: var(--serif); font-weight: 300;
       font-size: clamp(1rem, 1.5vw, 1.1rem); line-height: 2.1; color: var(--ink-2); letter-spacing: .005em;
     }
-    .chapter-index {
-      max-width: 1180px; margin: 0 auto;
-      padding: 0 clamp(20px, 4.5vw, 44px) clamp(78px, 11vw, 132px);
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 34px);
-    }
-    .chapter-card {
-      display: flex; flex-direction: column; gap: 6px;
-      padding: 20px 4px 18px; border-top: 1px solid var(--ink); text-decoration: none;
-      transition: opacity .3s ease;
-    }
-    .chapter-card:hover { opacity: .62; }
-    .chapter-card__num { font-family: var(--serif); font-size: 12px; letter-spacing: .3em; color: var(--ink-3); }
-    .chapter-card__title { font-family: var(--serif); font-size: clamp(1.05rem, 1.5vw, 1.24rem); font-weight: 500; letter-spacing: .08em; color: var(--ink); }
-    .chapter-card__meta { font-size: 11.5px; letter-spacing: .05em; color: var(--ink-3); }
 
-    /* ---------- Chapters ---------- */
-    .chapter {
-      padding: clamp(60px, 7.2vw, 100px) 0 clamp(44px, 5.4vw, 74px);
-      scroll-margin-top: 60px;
-      border-top: 1px solid var(--line);
+    /* ---------- Lobby : six exhibition rooms ---------- */
+    .rooms {
+      max-width: 1240px; margin: 0 auto;
+      padding: 0 clamp(20px, 4.5vw, 44px) clamp(70px, 9vw, 110px);
+      scroll-margin-top: 68px;
     }
-    #galleries, .prologue, #top { scroll-margin-top: 68px; }
-    .chapter--soft { background: var(--bg-soft); }
-    .chapter-head {
-      max-width: 760px; margin: 0 auto clamp(28px, 3.6vw, 50px);
-      padding: 0 24px; text-align: center;
+    .rooms__head { max-width: 660px; margin: 0 auto clamp(34px, 4.4vw, 56px); text-align: center; }
+    .rooms__eyebrow { margin: 0 0 14px; font-size: 10.5px; font-weight: 500; letter-spacing: .42em; text-indent: .42em; color: var(--ink-3); }
+    .rooms__title {
+      margin: 0; font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: .14em; text-indent: .14em; line-height: 1.35;
     }
-    .chapter-head__num { margin: 0; font-size: 10.5px; font-weight: 500; letter-spacing: .42em; text-indent: .42em; color: var(--ink-3); }
-    .chapter-head h2 {
+    .rooms__note {
+      margin: 14px 0 0; font-family: var(--serif); font-weight: 300;
+      font-size: clamp(.92rem, 1.25vw, 1rem); line-height: 1.9; color: var(--ink-2);
+    }
+    .room-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(34px, 4vw, 54px) clamp(22px, 2.8vw, 40px);
+      align-items: stretch;
+    }
+    .room-card { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+    .room-card__frame {
+      display: block; background: #ffffff; padding: clamp(9px, 1vw, 14px);
+      border: 1px solid rgba(22, 22, 22, .07);
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, .04),
+        0 18px 38px -22px rgba(0, 0, 0, .26),
+        0 4px 10px rgba(0, 0, 0, .04);
+      transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+    }
+    .room-card__frame img {
+      display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+      background: #efede8; transition: transform 1s var(--ease);
+    }
+    .room-card:hover .room-card__frame,
+    .room-card:focus-visible .room-card__frame {
+      transform: translateY(-5px);
+      box-shadow:
+        0 2px 3px rgba(0, 0, 0, .04),
+        0 30px 56px -26px rgba(0, 0, 0, .32),
+        0 6px 14px rgba(0, 0, 0, .05);
+    }
+    .room-card:hover .room-card__frame img { transform: scale(1.02); }
+    .room-card:focus-visible .room-card__frame { outline: 2px solid var(--ink); outline-offset: 6px; }
+    .room-card__body { display: flex; flex-direction: column; flex: 1 1 auto; padding: clamp(15px, 1.5vw, 20px) 4px 0; }
+    .room-card__eyebrow { display: flex; align-items: baseline; gap: 9px; }
+    .room-card__num { font-family: var(--serif); font-size: 11.5px; letter-spacing: .26em; color: var(--ink-3); white-space: nowrap; }
+    .room-card__dot { color: var(--ink-3); }
+    .room-card__title { font-family: var(--serif); font-size: clamp(1.28rem, 1.7vw, 1.55rem); font-weight: 500; letter-spacing: .12em; color: var(--ink); line-height: 1.3; }
+    .room-card__sub { display: flex; align-items: baseline; gap: 10px; margin-top: 5px; }
+    .room-card__en { font-family: var(--serif); font-style: italic; font-size: 12px; letter-spacing: .12em; color: var(--ink-3); }
+    .room-card__count { font-size: 11.5px; letter-spacing: .08em; color: var(--ink-3); }
+    .room-card__desc {
+      display: block; margin: 11px 0 0;
+      font-family: var(--serif); font-weight: 300;
+      font-size: .9rem; line-height: 1.85; color: var(--ink-2);
+    }
+    .room-card__enter {
+      display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
+      margin-top: auto; padding-top: 15px; padding-bottom: 5px; border-bottom: 1px solid var(--ink);
+      font-size: 12px; letter-spacing: .16em; color: var(--ink);
+      transition: gap .3s ease, opacity .3s ease;
+    }
+    .room-card__enter span[aria-hidden] { font-size: 13px; }
+    .room-card:hover .room-card__enter { gap: 12px; opacity: .6; }
+
+    /* ---------- Exhibition room view ---------- */
+    .room-view { padding: 0 0 clamp(70px, 9vw, 116px); scroll-margin-top: 100px; }
+    #top:focus, main:focus { outline: none; }
+    .room-bar {
+      max-width: 1280px; margin: 0 auto;
+      padding: clamp(14px, 1.8vw, 22px) clamp(20px, 4.6vw, 48px) 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px;
+      font-size: 12px; letter-spacing: .12em; color: var(--ink-2);
+    }
+    .room-bar a { text-decoration: none; color: inherit; transition: color .25s ease; }
+    .room-bar a:hover { color: var(--ink); }
+    .room-bar a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .room-bar__back, .room-bar__step { display: inline-flex; align-items: center; gap: 7px; padding: 6px 0; }
+    .room-bar__back span[aria-hidden], .room-bar__step span[aria-hidden] { font-size: 13px; }
+    .room-bar__steps { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 28px); }
+
+    .room-head {
+      max-width: 760px; margin: 0 auto;
+      padding: clamp(26px, 3.6vw, 48px) 24px clamp(42px, 5.4vw, 68px);
+      text-align: center;
+    }
+    .room-head__num { margin: 0; font-size: 10.5px; font-weight: 500; letter-spacing: .42em; text-indent: .42em; color: var(--ink-3); }
+    .room-head h2 {
       margin: 16px 0 8px; font-family: var(--serif); font-weight: 400;
       font-size: clamp(2rem, 4.6vw, 3.1rem); letter-spacing: .14em; text-indent: .14em; line-height: 1.32;
     }
-    .chapter-head__en {
-      margin: 0; font-family: var(--serif); font-style: italic;
-      font-size: 12.5px; letter-spacing: .14em; color: var(--ink-3);
-    }
-    .chapter-head__rule { display: block; width: 36px; height: 1px; margin: clamp(24px, 3.4vw, 34px) auto; background: var(--line-strong); }
-    .chapter-head__intro {
+    .room-head__en { margin: 0; font-family: var(--serif); font-style: italic; font-size: 12.5px; letter-spacing: .14em; color: var(--ink-3); }
+    .room-head__rule { display: block; width: 36px; height: 1px; margin: clamp(24px, 3.4vw, 34px) auto; background: var(--line-strong); }
+    .room-head__intro {
       margin: 0; font-family: var(--serif); font-weight: 300;
       font-size: clamp(.96rem, 1.35vw, 1.04rem); line-height: 2.05; color: var(--ink-2);
     }
 
-    /* ---------- Horizontal carousel ---------- */
-    .carousel {
-      --slide-gap: clamp(18px, 2.2vw, 30px);
-      --slide-w: calc((100% - 2 * var(--slide-gap) - 56px) / 3);
-      max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4.6vw, 44px);
+    /* ---------- Room gallery : large framed photos, one by one ---------- */
+    .gallery {
+      max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4.6vw, 48px);
+      column-count: 2; column-gap: clamp(30px, 4.4vw, 68px);
     }
-    .carousel__bar {
-      display: flex; align-items: center; gap: clamp(12px, 2vw, 22px);
-      margin-bottom: clamp(14px, 1.8vw, 22px); padding: 0 2px;
+    .work {
+      margin: 0 0 clamp(54px, 6.2vw, 92px); min-width: 0;
+      break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid;
+      scroll-margin-top: 90px;
     }
-    .carousel__count {
-      flex: 0 0 auto; min-width: 78px; margin: 0;
-      font-size: 11px; font-weight: 500; letter-spacing: .2em; color: var(--ink-3);
-      font-variant-numeric: tabular-nums; white-space: nowrap;
-    }
-    .carousel__count b { color: var(--ink); font-weight: 500; }
-    .carousel__progress { flex: 1 1 auto; height: 1px; background: var(--line); position: relative; overflow: hidden; }
-    .carousel__progress span {
-      position: absolute; inset: 0; background: var(--ink);
-      transform-origin: 0 50%; transform: scaleX(.05);
-      transition: transform .4s var(--ease);
-    }
-    .carousel__btns { flex: 0 0 auto; display: flex; gap: 8px; }
-    .carousel__btn {
-      width: 40px; height: 40px; border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center;
-      border: 1px solid var(--line-strong); background: #ffffff; color: var(--ink); cursor: pointer;
-      transition: border-color .25s ease, opacity .25s ease, transform .25s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .carousel__btn:hover:not(:disabled) { border-color: var(--ink); transform: translateY(-1px); }
-    .carousel__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-    .carousel__btn:disabled { opacity: .26; cursor: default; }
-    .carousel__btn svg { width: 17px; height: 17px; }
-    .carousel__track {
-      display: flex; align-items: flex-start; gap: var(--slide-gap);
-      overflow-x: auto; overflow-y: hidden;
-      scroll-snap-type: x mandatory; scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
-      padding: 4px 4px 24px; margin: -4px -4px -24px;
-      cursor: grab; touch-action: pan-x pan-y;
-      outline: none;
-    }
-    .carousel__track::-webkit-scrollbar { display: none; }
-    .carousel__track:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-    .carousel__track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
-    .carousel__track.is-dragging .work__open { cursor: grabbing; }
-    .carousel .work { flex: 0 0 var(--slide-w); width: var(--slide-w); scroll-snap-align: start; }
-    .carousel .frame {
-      display: flex; align-items: center; justify-content: center;
-      height: clamp(300px, 29vw, 408px);
-      padding: clamp(10px, 1.15vw, 16px);
-    }
-    .carousel .frame img {
-      width: auto; height: auto; max-width: 100%; max-height: 100%;
-      aspect-ratio: auto; object-fit: contain; background: transparent;
-      -webkit-user-drag: none; user-select: none; pointer-events: none;
-    }
-    .carousel .work__open:hover .frame img { transform: none; }
-    .carousel .work__caption { margin-top: clamp(13px, 1.4vw, 18px); }
-    .carousel .work__title { margin: 7px 0 6px; font-size: clamp(1.02rem, 1.15vw, 1.14rem); }
-    .carousel .work__text { font-size: .88rem; line-height: 1.78; }
-    .carousel__end {
-      flex: 0 0 calc(100% - var(--slide-w) - var(--slide-gap));
-      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
-      gap: 12px; padding: 0 clamp(10px, 2vw, 28px); scroll-snap-align: none;
-    }
-    .carousel__end-label { font-size: 10.5px; letter-spacing: .3em; color: var(--ink-3); }
-    .carousel__end-link {
-      display: inline-flex; align-items: baseline; gap: 8px;
-      padding-bottom: 7px; border-bottom: 1px solid var(--ink);
-      font-family: var(--serif); font-size: clamp(1.05rem, 1.5vw, 1.3rem); letter-spacing: .08em;
-      color: var(--ink); text-decoration: none; transition: opacity .3s ease, gap .3s ease;
-    }
-    .carousel__end-link small { font-family: var(--sans); font-size: 10.5px; letter-spacing: .22em; color: var(--ink-3); }
-    .carousel__end-link:hover { opacity: .6; gap: 12px; }
-
-    .work { margin: 0; min-width: 0; }
+    .work:last-child { margin-bottom: 0; }
     .work__open {
       display: block; width: 100%; padding: 0; border: 0; background: none;
       color: inherit; font: inherit; text-align: inherit; cursor: zoom-in;
@@ -323,15 +321,10 @@
       transition: transform .65s var(--ease), box-shadow .65s var(--ease);
     }
     .frame img {
-      display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover;
+      display: block; width: 100%; height: auto;
       background: #efede8;
       transition: transform 1s var(--ease);
     }
-    .work--wide .frame img { aspect-ratio: 3 / 2; }
-    .work--tall .frame img { aspect-ratio: 9 / 16; }
-    .work--solo { grid-column: 1 / -1; width: 100%; max-width: 500px; margin-left: auto; margin-right: auto; }
-    .work--solo.work--wide { max-width: 780px; }
-    .work--full { grid-column: 1 / -1; width: 100%; max-width: 940px; margin-left: auto; margin-right: auto; }
     .work__open:hover .frame,
     .work__open:focus-visible .frame {
       transform: translateY(-5px);
@@ -357,6 +350,31 @@
       font-size: .9125rem; line-height: 1.82; color: var(--ink-2); letter-spacing: .005em;
     }
 
+    /* ---------- Room pager (bottom of a room) ---------- */
+    .room-pager {
+      max-width: 1280px; margin: clamp(56px, 7vw, 96px) auto 0;
+      padding: clamp(26px, 3.4vw, 40px) clamp(20px, 4.6vw, 48px) 0;
+      border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr auto 1fr; grid-template-areas: "prev lobby next";
+      align-items: center; gap: 14px clamp(14px, 2.4vw, 32px);
+    }
+    .room-pager__link { text-decoration: none; color: var(--ink); }
+    .room-pager__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .room-pager__link--prev, .room-pager__link--next { display: inline-flex; flex-direction: column; gap: 6px; padding: 4px 0; }
+    .room-pager__link--prev { grid-area: prev; justify-self: start; text-align: left; }
+    .room-pager__link--next { grid-area: next; justify-self: end; text-align: right; }
+    .room-pager__link--lobby {
+      grid-area: lobby; justify-self: center;
+      display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+      padding: 11px 22px; border: 1px solid var(--ink); border-radius: 999px;
+      font-size: 12px; letter-spacing: .14em; color: var(--ink);
+      transition: background .3s ease, color .3s ease;
+    }
+    .room-pager__link--lobby:hover { background: var(--ink); color: #ffffff; }
+    .room-pager__dir { font-size: 11px; letter-spacing: .16em; color: var(--ink-3); }
+    .room-pager__name { font-family: var(--serif); font-size: clamp(1.02rem, 1.4vw, 1.22rem); font-weight: 500; letter-spacing: .1em; transition: opacity .3s ease; }
+    .room-pager__link--prev:hover .room-pager__name,
+    .room-pager__link--next:hover .room-pager__name { opacity: .55; }
 
     /* ---------- Artist / footer ---------- */
     .artist {
@@ -500,23 +518,16 @@
       .nav-menu::-webkit-scrollbar { display: none; }
       .nav-menu a { flex: 0 0 auto; padding: 4px 0; }
       .nav-menu a::after { bottom: -1px; }
-      .chapter { scroll-margin-top: 98px; }
       .artist { scroll-margin-top: 98px; }
-      #galleries, .prologue, #top { scroll-margin-top: 104px; }
-      .chapter-index { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
+      .rooms { scroll-margin-top: 104px; }
+      .work { scroll-margin-top: 104px; }
+      .room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 1099px) {
-      .carousel { --slide-w: calc((100% - var(--slide-gap) - 48px) / 2); }
+    @media (max-width: 900px) {
+      .gallery { column-gap: clamp(22px, 3.4vw, 40px); }
+      .work { margin-bottom: clamp(44px, 6vw, 72px); }
     }
     @media (max-width: 720px) {
-      .carousel { padding: 0 20px; --slide-w: 76%; --slide-gap: 14px; }
-      .carousel__bar { margin-bottom: 14px; gap: 12px; }
-      .carousel__count { min-width: 70px; }
-      .carousel__btn { width: 36px; height: 36px; }
-      .carousel__end { display: none; }
-      .carousel .frame { height: clamp(260px, 80vw, 400px); }
-      .carousel .work__caption { margin-top: 13px; padding: 0 2px; }
-      .carousel .work__text { max-width: 30ch; }
       .hero { padding: 12px 0 26px; }
       .hero__open { width: 100%; padding: 0 14px; }
       .hero__frame { padding: 9px; }
@@ -528,6 +539,13 @@
       }
       .hero__line { display: block; white-space: nowrap; text-indent: 0; }
       .hero__sub { margin-top: 7px; letter-spacing: .1em; }
+      .hero__en { margin-top: 3px; }
+      .gallery { column-count: 1; padding: 0 18px; }
+      .work { margin-bottom: 46px; }
+      .room-bar { padding-top: 10px; }
+      .room-head { padding-left: 20px; padding-right: 20px; }
+      .room-pager { grid-template-columns: 1fr 1fr; grid-template-areas: "prev next" "lobby lobby"; row-gap: 22px; }
+      .room-pager__link--lobby { justify-self: center; }
       .lb-hint { display: none; }
       .lb-top { padding-top: 10px; }
       .lb-stage { position: relative; padding: 4px 10px; gap: 0; }
@@ -543,37 +561,39 @@
       #lb-next { right: 16px; }
       .lb-bottom { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
     }
+    @media (max-width: 640px) {
+      .room-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
     @media (max-width: 420px) {
-      .chapter-index { grid-template-columns: 1fr 1fr; gap: 14px; }
-      .chapter-card__meta { font-size: 10.5px; }
       .hero__title { letter-spacing: .06em; text-indent: .06em; }
       .site-footer__inner { justify-content: center; text-align: center; }
       .artist__portrait { width: 116px; margin-bottom: 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .frame, .frame img, .lb-img, .lightbox, .lb-close svg, .carousel__progress span { transition: none; }
-      .carousel__track { scroll-behavior: auto; }
+      .frame, .frame img, .room-card__frame, .room-card__frame img, .hero__frame, .hero__frame img, .lb-img, .lightbox, .lb-close svg { transition: none; }
       .bgm-toggle.is-on .bgm-toggle__note { animation: none; }
     }
+
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#galleries">전시장으로 건너뛰기</a>
+  <a class="skip-link" href="#top">본문으로 건너뛰기</a>
 
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="어쩌면… 스쳐 지나쳤을지도 모를 — 맨 위로">
+      <a class="brand" href="#lobby" aria-label="어쩌면… 스쳐 지나쳤을지도 모를 — 로비로">
         어쩌면… 스쳐 지나쳤을지도 모를 <small>2026</small>
       </a>
-      <nav class="site-nav" id="site-nav" aria-label="전시 테마 및 작가 소개">
+      <nav class="site-nav" id="site-nav" aria-label="전시실과 작가 소개">
         <div class="nav-menu" id="nav-menu">
-          <a href="#part-1" data-nav="part-1"><span class="nav-roman">I.</span> 바다</a>
-          <a href="#part-2" data-nav="part-2"><span class="nav-roman">II.</span> 파도</a>
-          <a href="#part-3" data-nav="part-3"><span class="nav-roman">III.</span> 하늘과 노을</a>
-          <a href="#part-4" data-nav="part-4"><span class="nav-roman">IV.</span> 항구</a>
-          <a href="#part-5" data-nav="part-5"><span class="nav-roman">V.</span> 도시와 밤</a>
-          <a href="#part-6" data-nav="part-6"><span class="nav-roman">VI.</span> 정원과 숲</a>
+          <a href="#lobby" data-nav="lobby">로비</a>
+          <a href="#room-1" data-nav="room-1"><span class="nav-roman">I.</span> 바다</a>
+          <a href="#room-2" data-nav="room-2"><span class="nav-roman">II.</span> 파도</a>
+          <a href="#room-3" data-nav="room-3"><span class="nav-roman">III.</span> 하늘과 노을</a>
+          <a href="#room-4" data-nav="room-4"><span class="nav-roman">IV.</span> 항구</a>
+          <a href="#room-5" data-nav="room-5"><span class="nav-roman">V.</span> 도시와 밤</a>
+          <a href="#room-6" data-nav="room-6"><span class="nav-roman">VI.</span> 정원과 숲</a>
           <a href="#artist" data-nav="artist">작가 소개</a>
         </div>
       </nav>
@@ -581,80 +601,134 @@
   </header>
 
   <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <figure class="hero__shot">
-        <button class="hero__open" type="button" aria-label="No. 120 광안리 해변 — 크게 보기">
-          <span class="hero__frame"><img src="photos/120.jpg" width="1800" height="1200" alt="넓은 광안리 해변과 사람들, 뒤로 보이는 고층 건물들" loading="eager" fetchpriority="high" decoding="async"></span>
-        </button>
-        <figcaption class="hero__plate">No. 120 · 광안리 해변</figcaption>
-      </figure>
-      <h1 class="hero__title" id="hero-title"><span class="hero__line">어쩌면…</span> <span class="hero__line">스쳐 지나쳤을지도 모를</span></h1>
-      <p class="hero__sub">이지혁 온라인 사진전 · @jh_lee_photo</p>
-      <a class="hero__cta" href="#galleries">전시장 둘러보기 <span aria-hidden="true">↓</span></a>
-    </section>
+    <!-- ================= LOBBY ================= -->
+    <div class="view view--lobby" id="view-lobby">
+      <section class="hero" aria-labelledby="hero-title">
+        <figure class="hero__shot">
+          <button class="hero__open" type="button" aria-label="No. 120 광안리 해변 — 크게 보기">
+            <span class="hero__frame"><img src="photos/120.jpg" width="1800" height="1200" alt="넓은 광안리 해변과 사람들, 뒤로 보이는 고층 건물들" loading="eager" fetchpriority="high" decoding="async"></span>
+          </button>
+          <figcaption class="hero__plate">No. 120 · 광안리 해변</figcaption>
+        </figure>
+        <h1 class="hero__title" id="hero-title"><span class="hero__line">어쩌면…</span> <span class="hero__line">스쳐 지나쳤을지도 모를</span></h1>
+        <p class="hero__sub">이지혁 온라인 사진전 · @jh_lee_photo</p>
+        <p class="hero__en" lang="en">Perhaps, What Passed Us By</p>
+        <a class="hero__cta" href="#rooms">전시실 둘러보기 <span aria-hidden="true">↓</span></a>
+      </section>
 
-    <section class="prologue" aria-label="사진전 소개">
-      <p class="prologue__label">사진전 소개 · PROLOGUE</p>
-      <p class="prologue__text">카메라를 들면 희한하게 평소에는 스쳐 지나갈지도 모를 것들이 의미 있게 다가옵니다. 평범했던 것들을 특별하게 대하려 카메라를 들었습니다.</p>
-    </section>
+      <section class="prologue" aria-label="사진전 소개">
+        <p class="prologue__label">사진전 소개 · PROLOGUE</p>
+        <p class="prologue__text">카메라를 들면 희한하게 평소에는 스쳐 지나갈지도 모를 것들이 의미 있게 다가옵니다. 평범했던 것들을 특별하게 대하려 카메라를 들었습니다.</p>
+      </section>
 
-    <nav class="chapter-index" id="galleries" aria-label="전시 테마 바로가기">
-      <a class="chapter-card" href="#part-1">
-        <span class="chapter-card__num" aria-hidden="true">I</span>
-        <span class="chapter-card__title">바다</span>
-        <span class="chapter-card__meta">18점 · The Sea</span>
-      </a>
-      <a class="chapter-card" href="#part-2">
-        <span class="chapter-card__num" aria-hidden="true">II</span>
-        <span class="chapter-card__title">파도</span>
-        <span class="chapter-card__meta">26점 · The Waves</span>
-      </a>
-      <a class="chapter-card" href="#part-3">
-        <span class="chapter-card__num" aria-hidden="true">III</span>
-        <span class="chapter-card__title">하늘과 노을</span>
-        <span class="chapter-card__meta">22점 · Sky and Dusk</span>
-      </a>
-      <a class="chapter-card" href="#part-4">
-        <span class="chapter-card__num" aria-hidden="true">IV</span>
-        <span class="chapter-card__title">항구</span>
-        <span class="chapter-card__meta">14점 · The Harbor</span>
-      </a>
-      <a class="chapter-card" href="#part-5">
-        <span class="chapter-card__num" aria-hidden="true">V</span>
-        <span class="chapter-card__title">도시와 밤</span>
-        <span class="chapter-card__meta">45점 · City and Night</span>
-      </a>
-      <a class="chapter-card" href="#part-6">
-        <span class="chapter-card__num" aria-hidden="true">VI</span>
-        <span class="chapter-card__title">정원과 숲</span>
-        <span class="chapter-card__meta">11점 · Garden and Forest</span>
-      </a>
-    </nav>
-
-    <section class="chapter" id="part-1" aria-labelledby="part-1-title">
-      <header class="chapter-head">
-        <p class="chapter-head__num">PART I</p>
-        <h2 id="part-1-title">바다</h2>
-        <p class="chapter-head__en">The Sea</p>
-        <span class="chapter-head__rule" aria-hidden="true"></span>
-        <p class="chapter-head__intro">수평선 너머로 시선을 열면, 바다는 늘 같은 자리에서 다른 빛을 보여 준다. 모래사장에 흩어진 사람들, 광안리 해변의 오후, 돛배가 지나가는 다리 아래—넓고 고요한 바다의 풍경 열여덟 장을 담았다.</p>
-      </header>
-      <div class="carousel" data-carousel>
-        <div class="carousel__bar">
-          <p class="carousel__count" aria-live="polite"><b data-current>01</b> / <span data-total>18</span></p>
-          <span class="carousel__progress" aria-hidden="true"><span data-progress></span></span>
-          <div class="carousel__btns">
-            <button class="carousel__btn" type="button" data-prev aria-label="I. 바다 이전 사진">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-            </button>
-            <button class="carousel__btn" type="button" data-next aria-label="I. 바다 다음 사진">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
+      <section class="rooms" id="rooms" aria-labelledby="rooms-title">
+        <header class="rooms__head">
+          <p class="rooms__eyebrow">전시실 · SIX ROOMS</p>
+          <h2 class="rooms__title" id="rooms-title">여섯 개의 전시실</h2>
+          <p class="rooms__note">방을 누르면 그 테마의 전시실로 들어갑니다.</p>
+        </header>
+        <div class="room-grid">
+        <a class="room-card" href="#room-1" data-room-card="1">
+          <span class="room-card__frame"><img src="photos/75.jpg" width="1800" height="1200" alt="바다 위 긴 다리 아래로 돛단배들이 지나가는 풍경" loading="lazy" decoding="async"></span>
+          <span class="room-card__body">
+            <span class="room-card__eyebrow"><span class="room-card__num">ROOM I</span><span class="room-card__dot" aria-hidden="true">·</span><span class="room-card__title">바다</span></span>
+            <span class="room-card__sub"><span class="room-card__en">The Sea</span><span class="room-card__count">18점</span></span>
+            <span class="room-card__desc">모래사장과 해변의 사람들, 광안리 해변, 돛배가 지나는 다리—넓고 고요한 바다의 풍경 열여덟 장.</span>
+            <span class="room-card__enter">입장하기 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="room-card" href="#room-2" data-room-card="2">
+          <span class="room-card__frame"><img src="photos/21.jpg" width="1800" height="1200" alt="푸른 하늘 아래 수평선을 가로질러 하얗게 부서지는 거대한 파도" loading="lazy" decoding="async"></span>
+          <span class="room-card__body">
+            <span class="room-card__eyebrow"><span class="room-card__num">ROOM II</span><span class="room-card__dot" aria-hidden="true">·</span><span class="room-card__title">파도</span></span>
+            <span class="room-card__sub"><span class="room-card__en">The Waves</span><span class="room-card__count">26점</span></span>
+            <span class="room-card__desc">바위에 부딪혀 하늘로 솟구치는 물보라와 가까이 들여다본 물결의 결—물이 가장 힘차게 숨 쉬는 스물여섯 장면.</span>
+            <span class="room-card__enter">입장하기 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="room-card" href="#room-3" data-room-card="3">
+          <span class="room-card__frame"><img src="photos/29.jpg" width="1800" height="1200" alt="검은 지붕과 나뭇가지 뒤로 붉은 구름이 타오르는 저녁 하늘" loading="lazy" decoding="async"></span>
+          <span class="room-card__body">
+            <span class="room-card__eyebrow"><span class="room-card__num">ROOM III</span><span class="room-card__dot" aria-hidden="true">·</span><span class="room-card__title">하늘과 노을</span></span>
+            <span class="room-card__sub"><span class="room-card__en">Sky and Dusk</span><span class="room-card__count">22점</span></span>
+            <span class="room-card__desc">비행기가 가른 푸른 하늘부터 지붕 위로 번지는 주황빛 노을까지—해가 지기 전후의 하늘 스물두 장면.</span>
+            <span class="room-card__enter">입장하기 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="room-card" href="#room-4" data-room-card="4">
+          <span class="room-card__frame"><img src="photos/78.jpg" width="1800" height="1200" alt="청록빛 항구 물 위에 정박한 어선 한 척과 멀리 늘어선 배들" loading="lazy" decoding="async"></span>
+          <span class="room-card__body">
+            <span class="room-card__eyebrow"><span class="room-card__num">ROOM IV</span><span class="room-card__dot" aria-hidden="true">·</span><span class="room-card__title">항구</span></span>
+            <span class="room-card__sub"><span class="room-card__en">The Harbor</span><span class="room-card__count">14점</span></span>
+            <span class="room-card__desc">어선과 부두, 밧줄과 닻돌, 부표 더미—배가 쉬어 가는 자리에 쌓인 삶의 흔적 열네 장.</span>
+            <span class="room-card__enter">입장하기 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="room-card" href="#room-5" data-room-card="5">
+          <span class="room-card__frame"><img src="photos/130.jpg" width="1800" height="1200" alt="저녁 푸른 빛의 부산 마린시티 고층 빌딩들과 앞바다의 배들" loading="lazy" decoding="async"></span>
+          <span class="room-card__body">
+            <span class="room-card__eyebrow"><span class="room-card__num">ROOM V</span><span class="room-card__dot" aria-hidden="true">·</span><span class="room-card__title">도시와 밤</span></span>
+            <span class="room-card__sub"><span class="room-card__en">City and Night</span><span class="room-card__count">45점</span></span>
+            <span class="room-card__desc">교차로와 유리, 해가 진 뒤 불 켜지는 창과 골목의 등불—도시가 낮에서 밤으로 넘어가는 마흔다섯 장면.</span>
+            <span class="room-card__enter">입장하기 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="room-card" href="#room-6" data-room-card="6">
+          <span class="room-card__frame"><img src="photos/111.jpg" width="1800" height="1200" alt="연못과 회랑, 들풀이 어우러진 전통 정원 풍경" loading="lazy" decoding="async"></span>
+          <span class="room-card__body">
+            <span class="room-card__eyebrow"><span class="room-card__num">ROOM VI</span><span class="room-card__dot" aria-hidden="true">·</span><span class="room-card__title">정원과 숲</span></span>
+            <span class="room-card__sub"><span class="room-card__en">Garden and Forest</span><span class="room-card__count">11점</span></span>
+            <span class="room-card__desc">나무와 잎, 연못과 누각, 바람에 흔들리는 억새—초록으로 머무는 계절의 빛 열한 장면.</span>
+            <span class="room-card__enter">입장하기 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
         </div>
-        <div class="carousel__track" data-track tabindex="0" role="region" aria-roledescription="캐러셀" aria-label="I. 바다 — 가로 슬라이드">
+      </section>
+
+      <section class="artist" id="artist" aria-labelledby="artist-title">
+        <div class="artist__inner">
+          <p class="artist__eyebrow">ABOUT THE ARTIST</p>
+          <figure class="artist__portrait">
+            <img src="photos/artist.jpg" width="600" height="750" alt="책장 앞에서 환하게 웃고 있는 이지혁 — 작가 프로필 사진" loading="lazy" decoding="async">
+          </figure>
+          <h2 id="artist-title">이지혁</h2>
+          <p class="artist__role">배우 · 영상 프로듀서</p>
+          <span class="artist__rule" aria-hidden="true"></span>
+          <p class="artist__bio">
+            <span>연기를 하고, 글을 씁니다. 이렇게 카메라도 듭니다.</span>
+            <span>연기로 커리어를 시작했고, 나 자신을 찾기 위해 글을 썼습니다. 여행을 좋아하는데 그런 환경이 되지 못해 일상 속에서 여행하는 마음으로 살아가자 다짐하고 핸드폰으로 주변을 찍기 시작했습니다.</span>
+            <span>여전히 연기를 가장 사랑하고 글은 호흡이 됐으며 사진은 사랑이 되었습니다.</span>
+            <span>“스토리팜 필름”이란 영상 회사를 운영 중이고, “다행이다. 대단하지 않아서”란 책을 냈습니다.</span>
+            <span>웹드라마 “배우가 가는 길”, “그레이 데이즈”<br>다큐멘터리 “Me:터뷰”, “아이디어는 어떻게 작품이 되는가?”<br>를 연출했습니다.</span>
+          </p>
+          <a class="ig-link" href="https://www.instagram.com/jh_lee_photo" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+            Instagram @jh_lee_photo <span aria-hidden="true">↗</span>
+          </a>
+          <p class="artist__note">전시 및 작품 문의는 인스타그램 DM으로.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= SIX EXHIBITION ROOMS ================= -->
+    <section class="room-view" id="room-1" data-room="1" data-roman="I" data-name="바다" aria-labelledby="room-1-title" hidden>
+      <div class="room-bar">
+        <a class="room-bar__back" href="#lobby"><span aria-hidden="true">←</span> 로비로 돌아가기</a>
+        <nav class="room-bar__steps" aria-label="이전·다음 전시실">
+          <a class="room-bar__step" href="#room-6" aria-label="이전 전시실 — ROOM VI · 정원과 숲"><span aria-hidden="true">←</span> 이전 전시실</a>
+          <a class="room-bar__step" href="#room-2" aria-label="다음 전시실 — ROOM II · 파도">다음 전시실 <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+      <header class="room-head">
+        <p class="room-head__num">ROOM I · 18점</p>
+        <h2 id="room-1-title">바다</h2>
+        <p class="room-head__en">The Sea</p>
+        <span class="room-head__rule" aria-hidden="true"></span>
+        <p class="room-head__intro">수평선 너머로 시선을 열면, 바다는 늘 같은 자리에서 다른 빛을 보여 준다. 모래사장에 흩어진 사람들, 광안리 해변의 오후, 돛배가 지나가는 다리 아래—넓고 고요한 바다의 풍경 열여덟 장을 담았다.</p>
+      </header>
+      <div class="gallery">
         <figure class="work" id="work-01" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="0" aria-label="No. 01 물결 위 갈매기 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 01 물결 위 갈매기 — 크게 보기">
             <span class="frame"><img src="photos/01.jpg" width="1200" height="1800" alt="짙푸른 바다 물결 위를 낮게 날아가는 갈매기 떼" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -664,7 +738,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-02" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="1" aria-label="No. 02 수평선의 흰 숨 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 02 수평선의 흰 숨 — 크게 보기">
             <span class="frame"><img src="photos/02.jpg" width="1200" height="1800" alt="수평선 위로 흰 물결이 부서지는 짙푸른 바다" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -674,7 +748,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-75" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="2" aria-label="No. 75 돛배가 지나는 다리 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 75 돛배가 지나는 다리 — 크게 보기">
             <span class="frame"><img src="photos/75.jpg" width="1800" height="1200" alt="바다 위 긴 다리 아래로 돛단배들이 지나가는 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -684,7 +758,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-65" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="3" aria-label="No. 65 모래톱 너머 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 65 모래톱 너머 — 크게 보기">
             <span class="frame"><img src="photos/65.jpg" width="1200" height="1800" alt="모래톱 너머 짙은 바다와 모래톱 안쪽의 잔잔한 물이 나뉜 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -694,7 +768,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-64" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="4" aria-label="No. 64 모래와 계단 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 64 모래와 계단 — 크게 보기">
             <span class="frame"><img src="photos/64.jpg" width="1200" height="1800" alt="모래사장과 낡은 콘크리트 계단이 바닷물과 만나는 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -704,7 +778,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-19" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="5" aria-label="No. 19 물가의 두 아이 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 19 물가의 두 아이 — 크게 보기">
             <span class="frame"><img src="photos/19.jpg" width="1200" height="1800" alt="모래와 물의 경계에 마주 서 있는 두 아이, 그 뒤로 보이는 도시의 빌딩들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -714,7 +788,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-20" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="6" aria-label="No. 20 해변의 오후 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 20 해변의 오후 — 크게 보기">
             <span class="frame"><img src="photos/20.jpg" width="1200" height="1800" alt="넓은 해변을 걷는 사람들, 뒤로 보이는 건물과 언덕 위의 탑" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -724,7 +798,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-120" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="7" aria-label="No. 120 광안리 해변 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 120 광안리 해변 — 크게 보기">
             <span class="frame"><img src="photos/120.jpg" width="1800" height="1200" alt="넓은 광안리 해변과 사람들, 뒤로 보이는 고층 건물들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -734,7 +808,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-121" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="8" aria-label="No. 121 호텔 앞 해변 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 121 호텔 앞 해변 — 크게 보기">
             <span class="frame"><img src="photos/121.jpg" width="1800" height="1200" alt="광안리 해변 뒤로 늘어선 호텔과 아파트 건물들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -744,7 +818,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-122" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="9" aria-label="No. 122 모래 위의 toot — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 122 모래 위의 toot — 크게 보기">
             <span class="frame"><img src="photos/122.jpg" width="1200" height="1800" alt="푸른 바다와 모래사장 위에 세워진 주황색 &#x27;toot&#x27; 글자 조형물" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -754,7 +828,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-123" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="10" aria-label="No. 123 파라솔 아래 한 사람 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 123 파라솔 아래 한 사람 — 크게 보기">
             <span class="frame"><img src="photos/123.jpg" width="1200" height="1800" alt="짚 파라솔 아래 서 있는 사람과 그 뒤로 보이는 광안대교, 바다" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -764,7 +838,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-124" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="11" aria-label="No. 124 노란 의자 두 개 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 124 노란 의자 두 개 — 크게 보기">
             <span class="frame"><img src="photos/124.jpg" width="1200" height="1800" alt="짚 파라솔 아래 노란 의자에 앉은 두 사람과 광안대교" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -774,7 +848,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-125" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="12" aria-label="No. 125 파라솔 아래 두 사람 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 125 파라솔 아래 두 사람 — 크게 보기">
             <span class="frame"><img src="photos/125.jpg" width="1200" height="1800" alt="파라솔 아래 마주 앉은 두 사람과 멀리 보이는 광안대교" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -784,7 +858,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-126" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="13" aria-label="No. 126 다리를 마주 앉아 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 126 다리를 마주 앉아 — 크게 보기">
             <span class="frame"><img src="photos/126.jpg" width="1200" height="1800" alt="노란 의자에 앉아 바다 건너 광안대교를 바라보는 두 사람" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -794,7 +868,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-127" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="14" aria-label="No. 127 바다로 걷는 두 사람 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 127 바다로 걷는 두 사람 — 크게 보기">
             <span class="frame"><img src="photos/127.jpg" width="1200" height="1800" alt="광안리 해변 모래사장을 걸어가는 두 사람과 그 뒤 광안대교" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -804,7 +878,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-131" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="15" aria-label="No. 131 광안대교와 원두막 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 131 광안대교와 원두막 — 크게 보기">
             <span class="frame"><img src="photos/131.jpg" width="1800" height="1200" alt="광안대교와 바다, 해변의 짚 우산(원두막)들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -814,7 +888,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-128" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="16" aria-label="No. 128 다리의 탑 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 128 다리의 탑 — 크게 보기">
             <span class="frame"><img src="photos/128.jpg" width="1200" height="1800" alt="테트라포드 위로 보이는 광안대교의 주탑과 현수교" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -824,7 +898,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-129" data-part="I. 바다">
-          <button class="work__open" type="button" data-index="17" aria-label="No. 129 쌍둥이 탑 앞의 바다 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 129 쌍둥이 탑 앞의 바다 — 크게 보기">
             <span class="frame"><img src="photos/129.jpg" width="1200" height="1800" alt="바다 건너 우뚝 선 두 개의 높은 탑과 앞바다 바위" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -833,37 +907,38 @@
             <p class="work__text">높은 쌍둥이 탑 두 개가 바다 앞에 나란히 서 있다. 앞바다 바위 위에는 작은 새 한 마리가 앉아 있다.</p>
           </figcaption>
         </figure>
-          <div class="carousel__end">
-            <span class="carousel__end-label">PART I · 바다 끝</span>
-            <a class="carousel__end-link" href="#part-2"><small>NEXT</small> II. 파도 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
       </div>
+      <nav class="room-pager" aria-label="전시실 이동">
+        <a class="room-pager__link room-pager__link--prev" href="#room-6">
+          <span class="room-pager__dir"><span aria-hidden="true">←</span> 이전 전시실</span>
+          <span class="room-pager__name">VI. 정원과 숲</span>
+        </a>
+        <a class="room-pager__link room-pager__link--lobby" href="#lobby"><span aria-hidden="true">↑</span> 로비로 돌아가기</a>
+        <a class="room-pager__link room-pager__link--next" href="#room-2">
+          <span class="room-pager__dir">다음 전시실 <span aria-hidden="true">→</span></span>
+          <span class="room-pager__name">II. 파도</span>
+        </a>
+      </nav>
     </section>
-    <section class="chapter chapter--soft" id="part-2" aria-labelledby="part-2-title">
-      <header class="chapter-head">
-        <p class="chapter-head__num">PART II</p>
-        <h2 id="part-2-title">파도</h2>
-        <p class="chapter-head__en">The Waves</p>
-        <span class="chapter-head__rule" aria-hidden="true"></span>
-        <p class="chapter-head__intro">같은 파도는 두 번 오지 않는다. 바위에 부딪혀 하늘로 솟구치는 물보라, 가까이 들여다본 물결의 결, 부서지기 직전의 순간까지—물이 가장 힘차게 숨 쉬는 자리를 스물여섯 장에 담았다.</p>
+
+    <section class="room-view" id="room-2" data-room="2" data-roman="II" data-name="파도" aria-labelledby="room-2-title" hidden>
+      <div class="room-bar">
+        <a class="room-bar__back" href="#lobby"><span aria-hidden="true">←</span> 로비로 돌아가기</a>
+        <nav class="room-bar__steps" aria-label="이전·다음 전시실">
+          <a class="room-bar__step" href="#room-1" aria-label="이전 전시실 — ROOM I · 바다"><span aria-hidden="true">←</span> 이전 전시실</a>
+          <a class="room-bar__step" href="#room-3" aria-label="다음 전시실 — ROOM III · 하늘과 노을">다음 전시실 <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+      <header class="room-head">
+        <p class="room-head__num">ROOM II · 26점</p>
+        <h2 id="room-2-title">파도</h2>
+        <p class="room-head__en">The Waves</p>
+        <span class="room-head__rule" aria-hidden="true"></span>
+        <p class="room-head__intro">같은 파도는 두 번 오지 않는다. 바위에 부딪혀 하늘로 솟구치는 물보라, 가까이 들여다본 물결의 결, 부서지기 직전의 순간까지—물이 가장 힘차게 숨 쉬는 자리를 스물여섯 장에 담았다.</p>
       </header>
-      <div class="carousel" data-carousel>
-        <div class="carousel__bar">
-          <p class="carousel__count" aria-live="polite"><b data-current>01</b> / <span data-total>26</span></p>
-          <span class="carousel__progress" aria-hidden="true"><span data-progress></span></span>
-          <div class="carousel__btns">
-            <button class="carousel__btn" type="button" data-prev aria-label="II. 파도 이전 사진">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-            </button>
-            <button class="carousel__btn" type="button" data-next aria-label="II. 파도 다음 사진">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="carousel__track" data-track tabindex="0" role="region" aria-roledescription="캐러셀" aria-label="II. 파도 — 가로 슬라이드">
+      <div class="gallery">
         <figure class="work" id="work-21" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="18" aria-label="No. 21 벽처럼 서는 파도 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 21 벽처럼 서는 파도 — 크게 보기">
             <span class="frame"><img src="photos/21.jpg" width="1800" height="1200" alt="푸른 하늘 아래 수평선을 가로질러 하얗게 부서지는 거대한 파도" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -873,7 +948,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-22" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="19" aria-label="No. 22 하얀 소나기 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 22 하얀 소나기 — 크게 보기">
             <span class="frame"><img src="photos/22.jpg" width="1800" height="1201" alt="노란 테트라포드 옆으로 하얀 물보라가 소나기처럼 흩뿌려지는 바다" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -883,7 +958,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-03" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="20" aria-label="No. 03 바위와 파도 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 03 바위와 파도 — 크게 보기">
             <span class="frame"><img src="photos/03.jpg" width="1200" height="1800" alt="까만 바위에 부딪혀 하얗게 부서지는 청록빛 파도" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -893,7 +968,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-05" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="21" aria-label="No. 05 솟구치는 물보라 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 05 솟구치는 물보라 — 크게 보기">
             <span class="frame"><img src="photos/05.jpg" width="1200" height="1800" alt="바위에 부딪혀 하늘로 솟구치는 흰 물보라" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -903,7 +978,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-06" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="22" aria-label="No. 06 밀려드는 흰빛 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 06 밀려드는 흰빛 — 크게 보기">
             <span class="frame"><img src="photos/06.jpg" width="1200" height="1800" alt="하얀 거품을 일으며 밀려드는 푸른 파도" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -913,7 +988,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-07" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="23" aria-label="No. 07 능선 같은 파도 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 07 능선 같은 파도 — 크게 보기">
             <span class="frame"><img src="photos/07.jpg" width="1200" height="1800" alt="청록빛 파도가 산등성이처럼 솟구쳐 부서지는 순간" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -923,7 +998,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-08" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="24" aria-label="No. 08 부서져 내리는 파도 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 08 부서져 내리는 파도 — 크게 보기">
             <span class="frame"><img src="photos/08.jpg" width="1200" height="1800" alt="부서진 파도가 하얀 거품이 되어 쏟아져 내리는 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -933,7 +1008,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-23" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="25" aria-label="No. 23 겹겹의 파도 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 23 겹겹의 파도 — 크게 보기">
             <span class="frame"><img src="photos/23.jpg" width="1200" height="1800" alt="쪽빛과 청록빛이 겹겹이 밀려오며 가운데 파도가 하얗게 부서지는 바다" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -943,7 +1018,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-24" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="26" aria-label="No. 24 구름이 된 물보라 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 24 구름이 된 물보라 — 크게 보기">
             <span class="frame"><img src="photos/24.jpg" width="1200" height="1800" alt="검은 테트라포드 사이로 거대한 흰 물보라가 구름처럼 부풀어 오르는 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -953,7 +1028,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-25" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="27" aria-label="No. 25 두 바위 사이 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 25 두 바위 사이 — 크게 보기">
             <span class="frame"><img src="photos/25.jpg" width="1200" height="1800" alt="두 갈색 바위 사이로 흰 거품이 밀려들며 물방울이 눈처럼 흩날리는 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -963,7 +1038,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-26" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="28" aria-label="No. 26 하얀 불꽃 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 26 하얀 불꽃 — 크게 보기">
             <span class="frame"><img src="photos/26.jpg" width="1200" height="1800" alt="두 바위 사이로 하얀 물보라가 불꽃처럼 솟구치며 물방울이 흩어지는 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -973,7 +1048,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-27" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="29" aria-label="No. 27 바위를 감싼 물 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 27 바위를 감싼 물 — 크게 보기">
             <span class="frame"><img src="photos/27.jpg" width="1200" height="1800" alt="갈색 바위를 감싸며 흐르는 청록빛 물과 그 위로 흩날리는 흰 물방울들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -983,7 +1058,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-28" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="30" aria-label="No. 28 하얗게 끓는 바다 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 28 하얗게 끓는 바다 — 크게 보기">
             <span class="frame"><img src="photos/28.jpg" width="1200" height="1800" alt="바위에 부딪힌 파도가 화면 가득 하얀 거품으로 끓어오르는 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -993,7 +1068,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-66" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="31" aria-label="No. 66 낮은 바위에 부서지는 물 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 66 낮은 바위에 부서지는 물 — 크게 보기">
             <span class="frame"><img src="photos/66.jpg" width="1800" height="1092" alt="바다 위로 낮게 드러난 검은 바위들에 부딪혀 하얗게 부서지는 푸른 파도" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1003,7 +1078,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-67" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="32" aria-label="No. 67 바위를 넘어선 물보라 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 67 바위를 넘어선 물보라 — 크게 보기">
             <span class="frame"><img src="photos/67.jpg" width="1200" height="1800" alt="검은 바위에 부딪혀 햇빛 속에서 하얗게 흩어지는 물보라" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1013,7 +1088,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-68" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="33" aria-label="No. 68 부서지기 직전 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 68 부서지기 직전 — 크게 보기">
             <span class="frame"><img src="photos/68.jpg" width="1158" height="1800" alt="청록빛 파도가 고개를 들어 하얀 거품을 일으키는 순간" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1023,7 +1098,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-69" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="34" aria-label="No. 69 푸른 수평 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 69 푸른 수평 — 크게 보기">
             <span class="frame"><img src="photos/69.jpg" width="1800" height="1185" alt="넓은 푸른 바다 위로 흰 물결 한 줄이 가로로 지나가는 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1033,7 +1108,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-70" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="35" aria-label="No. 70 물결의 자리 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 70 물결의 자리 — 크게 보기">
             <span class="frame"><img src="photos/70.jpg" width="1800" height="1200" alt="청록빛 바다 표면에 바람이 일으킨 잔물결" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1043,7 +1118,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-71" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="36" aria-label="No. 71 푸른 물의 층 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 71 푸른 물의 층 — 크게 보기">
             <span class="frame"><img src="photos/71.jpg" width="1200" height="1800" alt="짙푸른 색에서 연한 하늘색까지 층을 이룬 바다 물결" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1053,7 +1128,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-72" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="37" aria-label="No. 72 빛이 흔드는 물 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 72 빛이 흔드는 물 — 크게 보기">
             <span class="frame"><img src="photos/72.jpg" width="1200" height="1800" alt="햇빛에 반짝이는 청록빛 잔물결과 물 아래 검은 바위" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1063,7 +1138,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-04" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="38" aria-label="No. 04 빛의 조각들 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 04 빛의 조각들 — 크게 보기">
             <span class="frame"><img src="photos/04.jpg" width="932" height="1394" alt="푸른 수면 위로 햇빛이 반짝이는 바다" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1073,7 +1148,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-73" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="39" aria-label="No. 73 얕은 물속의 돌 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 73 얕은 물속의 돌 — 크게 보기">
             <span class="frame"><img src="photos/73.jpg" width="1200" height="1800" alt="맑고 얕은 물속에 잠긴 자갈과 바위가 빛에 일렁이는 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1083,7 +1158,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-74" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="40" aria-label="No. 74 초록 위, 푸른 아래 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 74 초록 위, 푸른 아래 — 크게 보기">
             <span class="frame"><img src="photos/74.jpg" width="1200" height="1800" alt="초록빛 수면 위와 짙푸른 물속을 작은 물고기들이 오가는 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1093,7 +1168,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-62" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="41" aria-label="No. 62 젖은 바위의 빛 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 62 젖은 바위의 빛 — 크게 보기">
             <span class="frame"><img src="photos/62.jpg" width="1200" height="1800" alt="젖은 검은 바위와 해초, 웅덩이에 맺힌 햇빛" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1103,7 +1178,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-63" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="42" aria-label="No. 63 바위에 스민 색 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 63 바위에 스민 색 — 크게 보기">
             <span class="frame"><img src="photos/63.jpg" width="1200" height="1800" alt="물에 젖은 어두운 바위와 해초가 보랏빛과 푸른빛을 띠는 가까운 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1113,7 +1188,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-76" data-part="II. 파도">
-          <button class="work__open" type="button" data-index="43" aria-label="No. 76 다리 아래로 쏟아지는 물 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 76 다리 아래로 쏟아지는 물 — 크게 보기">
             <span class="frame"><img src="photos/76.jpg" width="1200" height="1800" alt="콘크리트 다리 기둥 아래 보(물막이)로 흰 물이 쏟아지는 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1122,37 +1197,38 @@
             <p class="work__text">다리 기둥 사이로 물이 콸콸 쏟아져 내린다. 거대한 구조물 아래에서 강은 제 소리로 흐른다.</p>
           </figcaption>
         </figure>
-          <div class="carousel__end">
-            <span class="carousel__end-label">PART II · 파도 끝</span>
-            <a class="carousel__end-link" href="#part-3"><small>NEXT</small> III. 하늘과 노을 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
       </div>
+      <nav class="room-pager" aria-label="전시실 이동">
+        <a class="room-pager__link room-pager__link--prev" href="#room-1">
+          <span class="room-pager__dir"><span aria-hidden="true">←</span> 이전 전시실</span>
+          <span class="room-pager__name">I. 바다</span>
+        </a>
+        <a class="room-pager__link room-pager__link--lobby" href="#lobby"><span aria-hidden="true">↑</span> 로비로 돌아가기</a>
+        <a class="room-pager__link room-pager__link--next" href="#room-3">
+          <span class="room-pager__dir">다음 전시실 <span aria-hidden="true">→</span></span>
+          <span class="room-pager__name">III. 하늘과 노을</span>
+        </a>
+      </nav>
     </section>
-    <section class="chapter" id="part-3" aria-labelledby="part-3-title">
-      <header class="chapter-head">
-        <p class="chapter-head__num">PART III</p>
-        <h2 id="part-3-title">하늘과 노을</h2>
-        <p class="chapter-head__en">Sky and Dusk</p>
-        <span class="chapter-head__rule" aria-hidden="true"></span>
-        <p class="chapter-head__intro">고개만 들면 하늘은 매일 다른 그림을 걸어 둔다. 비행기가 가른 푸른 하늘, 분홍 구름 한 점, 지붕 위로 번지는 주황빛 노을까지—해가 지기 전후의 하늘 스물두 장면.</p>
+
+    <section class="room-view" id="room-3" data-room="3" data-roman="III" data-name="하늘과 노을" aria-labelledby="room-3-title" hidden>
+      <div class="room-bar">
+        <a class="room-bar__back" href="#lobby"><span aria-hidden="true">←</span> 로비로 돌아가기</a>
+        <nav class="room-bar__steps" aria-label="이전·다음 전시실">
+          <a class="room-bar__step" href="#room-2" aria-label="이전 전시실 — ROOM II · 파도"><span aria-hidden="true">←</span> 이전 전시실</a>
+          <a class="room-bar__step" href="#room-4" aria-label="다음 전시실 — ROOM IV · 항구">다음 전시실 <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+      <header class="room-head">
+        <p class="room-head__num">ROOM III · 22점</p>
+        <h2 id="room-3-title">하늘과 노을</h2>
+        <p class="room-head__en">Sky and Dusk</p>
+        <span class="room-head__rule" aria-hidden="true"></span>
+        <p class="room-head__intro">고개만 들면 하늘은 매일 다른 그림을 걸어 둔다. 비행기가 가른 푸른 하늘, 분홍 구름 한 점, 지붕 위로 번지는 주황빛 노을까지—해가 지기 전후의 하늘 스물두 장면.</p>
       </header>
-      <div class="carousel" data-carousel>
-        <div class="carousel__bar">
-          <p class="carousel__count" aria-live="polite"><b data-current>01</b> / <span data-total>22</span></p>
-          <span class="carousel__progress" aria-hidden="true"><span data-progress></span></span>
-          <div class="carousel__btns">
-            <button class="carousel__btn" type="button" data-prev aria-label="III. 하늘과 노을 이전 사진">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-            </button>
-            <button class="carousel__btn" type="button" data-next aria-label="III. 하늘과 노을 다음 사진">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="carousel__track" data-track tabindex="0" role="region" aria-roledescription="캐러셀" aria-label="III. 하늘과 노을 — 가로 슬라이드">
+      <div class="gallery">
         <figure class="work" id="work-40" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="44" aria-label="No. 40 하늘을 가른 비행기 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 40 하늘을 가른 비행기 — 크게 보기">
             <span class="frame"><img src="photos/40.jpg" width="1200" height="1800" alt="옅은 구름이 흩어진 푸른 하늘을 가로지르는 비행기 실루엣" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1162,7 +1238,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-41" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="45" aria-label="No. 41 분홍 구름 한 점 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 41 분홍 구름 한 점 — 크게 보기">
             <span class="frame"><img src="photos/41.jpg" width="1800" height="1200" alt="넓은 푸른 하늘 가운데 분홍빛으로 물든 구름 한 점" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1172,7 +1248,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-46" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="46" aria-label="No. 46 줄무늬 하늘 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 46 줄무늬 하늘 — 크게 보기">
             <span class="frame"><img src="photos/46.jpg" width="1800" height="1200" alt="회색과 주황빛 구름이 가로로 길게 겹친 하늘" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1182,7 +1258,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-47" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="47" aria-label="No. 47 건물 위의 하늘 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 47 건물 위의 하늘 — 크게 보기">
             <span class="frame"><img src="photos/47.jpg" width="1800" height="1200" alt="어두운 건물과 나무 실루엣 위로 파란 하늘과 오렌지빛 노을 띠가 겹친 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1192,7 +1268,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-42" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="48" aria-label="No. 42 깃털 같은 노을 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 42 깃털 같은 노을 — 크게 보기">
             <span class="frame"><img src="photos/42.jpg" width="1200" height="1800" alt="푸른 하늘 위로 오렌지빛 구름이 깃털처럼 길게 번진 노을" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1202,7 +1278,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-43" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="49" aria-label="No. 43 노을이 타는 하늘 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 43 노을이 타는 하늘 — 크게 보기">
             <span class="frame"><img src="photos/43.jpg" width="1200" height="1800" alt="어두운 지붕 위로 붉은 기둥 같은 구름이 길게 번진 노을 하늘" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1212,7 +1288,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-48" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="50" aria-label="No. 48 노을의 결 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 48 노을의 결 — 크게 보기">
             <span class="frame"><img src="photos/48.jpg" width="1200" height="1800" alt="아파트 실루엣 위로 오렌지빛 구름이 사선으로 길게 번진 노을" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1222,7 +1298,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-50" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="51" aria-label="No. 50 보랏빛과 주황빛 사이 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 50 보랏빛과 주황빛 사이 — 크게 보기">
             <span class="frame"><img src="photos/50.jpg" width="1200" height="1800" alt="보랏빛 구름과 주황빛 노을이 나뉜 하늘 아래 어두운 나무와 건물 실루엣" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1232,7 +1308,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-45" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="52" aria-label="No. 45 지붕 위로 번지는 하늘 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 45 지붕 위로 번지는 하늘 — 크게 보기">
             <span class="frame"><img src="photos/45.jpg" width="1800" height="1200" alt="어두운 지붕 실루엣 위로 오렌지빛과 푸른빛 구름이 길게 뻗은 노을" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1242,7 +1318,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-49" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="53" aria-label="No. 49 해가 누운 자리 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 49 해가 누운 자리 — 크게 보기">
             <span class="frame"><img src="photos/49.jpg" width="1200" height="1800" alt="건물 실루엣 뒤로 주황빛 노을이 하늘에 길게 번진 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1252,7 +1328,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-51" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="54" aria-label="No. 51 지붕 끝의 노을 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 51 지붕 끝의 노을 — 크게 보기">
             <span class="frame"><img src="photos/51.jpg" width="1200" height="1800" alt="어두운 지붕 꼭대기 위로 핑크빛 구름이 길게 걸린 저녁 하늘" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1262,7 +1338,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-44" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="55" aria-label="No. 44 소나무 위의 노을 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 44 소나무 위의 노을 — 크게 보기">
             <span class="frame"><img src="photos/44.jpg" width="1200" height="1800" alt="소나무 가지 실루엣 뒤로 핑크빛과 주황빛이 번진 노을 하늘" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1272,7 +1348,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-29" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="56" aria-label="No. 29 붉게 타는 저녁 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 29 붉게 타는 저녁 — 크게 보기">
             <span class="frame"><img src="photos/29.jpg" width="1800" height="1200" alt="검은 지붕과 나뭇가지 뒤로 붉은 구름이 타오르는 저녁 하늘" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1282,7 +1358,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-30" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="57" aria-label="No. 30 십자가 위의 저녁 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 30 십자가 위의 저녁 — 크게 보기">
             <span class="frame"><img src="photos/30.jpg" width="1200" height="1800" alt="보랏빛과 분홍빛으로 물든 하늘 아래 교회의 첨탑과 십자가, 그 위에 앉은 작은 새" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1292,7 +1368,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-52" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="58" aria-label="No. 52 어린이보호구역의 노을 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 52 어린이보호구역의 노을 — 크게 보기">
             <span class="frame"><img src="photos/52.jpg" width="1200" height="1800" alt="십자가와 전봇줄, 어린이보호구역 표지판이 노을 진 하늘에 실루엣으로 선 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1302,7 +1378,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-31" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="59" aria-label="No. 31 분홍 바다의 물결 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 31 분홍 바다의 물결 — 크게 보기">
             <span class="frame"><img src="photos/31.jpg" width="1200" height="1800" alt="분홍빛 노을 하늘 아래, 쪽빛 바다와 하얗게 부서지는 파도가 맞닿은 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1312,7 +1388,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-32" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="60" aria-label="No. 32 잔물결 위의 분홍 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 32 잔물결 위의 분홍 — 크게 보기">
             <span class="frame"><img src="photos/32.jpg" width="1012" height="1800" alt="옅은 분홍빛 하늘 아래 잔물결이 부서지는 고요한 저녁 바다" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1322,7 +1398,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-58" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="61" aria-label="No. 58 기둥 사이의 노을 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 58 기둥 사이의 노을 — 크게 보기">
             <span class="frame"><img src="photos/58.jpg" width="1800" height="1200" alt="어두운 기둥 사이로 노을 진 하늘과 지붕 장식 실루엣이 보이는 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1332,7 +1408,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-59" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="62" aria-label="No. 59 창틀에 걸린 저녁 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 59 창틀에 걸린 저녁 — 크게 보기">
             <span class="frame"><img src="photos/59.jpg" width="1800" height="1200" alt="어두운 창틀 사이로 보이는 노을 지는 도시 스카이라인" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1342,7 +1418,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-57" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="63" aria-label="No. 57 문 너머의 저녁 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 57 문 너머의 저녁 — 크게 보기">
             <span class="frame"><img src="photos/57.jpg" width="1200" height="1800" alt="어두운 실내 창문 너머로 보이는 노을과 지붕 꼭대기 실루엣, 바닥에 비친 빛" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1352,7 +1428,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-60" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="64" aria-label="No. 60 언덕 위의 세 사람 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 60 언덕 위의 세 사람 — 크게 보기">
             <span class="frame"><img src="photos/60.jpg" width="1200" height="1800" alt="노을 진 하늘 아래 어두운 언덕 위에 나란히 선 세 사람의 실루엣" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1362,7 +1438,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-61" data-part="III. 하늘과 노을">
-          <button class="work__open" type="button" data-index="65" aria-label="No. 61 호수에 내려앉은 해 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 61 호수에 내려앉은 해 — 크게 보기">
             <span class="frame"><img src="photos/61.jpg" width="1200" height="1800" alt="산등성이에 걸린 해와 그 빛이 길게 비친 호수" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1371,37 +1447,38 @@
             <p class="work__text">산등성이 위로 해가 내려앉자 호수 위에 금빛 길이 길게 열린다. 하루의 마지막 빛이 물 위에 머문다.</p>
           </figcaption>
         </figure>
-          <div class="carousel__end">
-            <span class="carousel__end-label">PART III · 하늘과 노을 끝</span>
-            <a class="carousel__end-link" href="#part-4"><small>NEXT</small> IV. 항구 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
       </div>
+      <nav class="room-pager" aria-label="전시실 이동">
+        <a class="room-pager__link room-pager__link--prev" href="#room-2">
+          <span class="room-pager__dir"><span aria-hidden="true">←</span> 이전 전시실</span>
+          <span class="room-pager__name">II. 파도</span>
+        </a>
+        <a class="room-pager__link room-pager__link--lobby" href="#lobby"><span aria-hidden="true">↑</span> 로비로 돌아가기</a>
+        <a class="room-pager__link room-pager__link--next" href="#room-4">
+          <span class="room-pager__dir">다음 전시실 <span aria-hidden="true">→</span></span>
+          <span class="room-pager__name">IV. 항구</span>
+        </a>
+      </nav>
     </section>
-    <section class="chapter chapter--soft" id="part-4" aria-labelledby="part-4-title">
-      <header class="chapter-head">
-        <p class="chapter-head__num">PART IV</p>
-        <h2 id="part-4-title">항구</h2>
-        <p class="chapter-head__en">The Harbor</p>
-        <span class="chapter-head__rule" aria-hidden="true"></span>
-        <p class="chapter-head__intro">배가 쉬어 가는 자리에는 삶의 흔적이 쌓인다. 어선과 부두, 밧줄과 닻돌, 부표 더미, 그리고 흑백으로 남긴 항구의 기록까지—열네 장의 항구.</p>
+
+    <section class="room-view" id="room-4" data-room="4" data-roman="IV" data-name="항구" aria-labelledby="room-4-title" hidden>
+      <div class="room-bar">
+        <a class="room-bar__back" href="#lobby"><span aria-hidden="true">←</span> 로비로 돌아가기</a>
+        <nav class="room-bar__steps" aria-label="이전·다음 전시실">
+          <a class="room-bar__step" href="#room-3" aria-label="이전 전시실 — ROOM III · 하늘과 노을"><span aria-hidden="true">←</span> 이전 전시실</a>
+          <a class="room-bar__step" href="#room-5" aria-label="다음 전시실 — ROOM V · 도시와 밤">다음 전시실 <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+      <header class="room-head">
+        <p class="room-head__num">ROOM IV · 14점</p>
+        <h2 id="room-4-title">항구</h2>
+        <p class="room-head__en">The Harbor</p>
+        <span class="room-head__rule" aria-hidden="true"></span>
+        <p class="room-head__intro">배가 쉬어 가는 자리에는 삶의 흔적이 쌓인다. 어선과 부두, 밧줄과 닻돌, 부표 더미, 그리고 흑백으로 남긴 항구의 기록까지—열네 장의 항구.</p>
       </header>
-      <div class="carousel" data-carousel>
-        <div class="carousel__bar">
-          <p class="carousel__count" aria-live="polite"><b data-current>01</b> / <span data-total>14</span></p>
-          <span class="carousel__progress" aria-hidden="true"><span data-progress></span></span>
-          <div class="carousel__btns">
-            <button class="carousel__btn" type="button" data-prev aria-label="IV. 항구 이전 사진">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-            </button>
-            <button class="carousel__btn" type="button" data-next aria-label="IV. 항구 다음 사진">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="carousel__track" data-track tabindex="0" role="region" aria-roledescription="캐러셀" aria-label="IV. 항구 — 가로 슬라이드">
+      <div class="gallery">
         <figure class="work" id="work-09" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="66" aria-label="No. 09 부두의 숫자 7 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 09 부두의 숫자 7 — 크게 보기">
             <span class="frame"><img src="photos/09.jpg" width="1200" height="1800" alt="해 질 녘 부두, 숫자 7이 적힌 기둥과 검은 차 그림자, 금빛으로 빛나는 물" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1411,7 +1488,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-10" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="67" aria-label="No. 10 배 사이의 금빛 물길 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 10 배 사이의 금빛 물길 — 크게 보기">
             <span class="frame"><img src="photos/10.jpg" width="1200" height="1800" alt="해 질 녘 어선들 사이로 석양이 비치는 황금빛 항구" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1421,7 +1498,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-77" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="68" aria-label="No. 77 부둣가의 아침 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 77 부둣가의 아침 — 크게 보기">
             <span class="frame"><img src="photos/77.jpg" width="1800" height="1200" alt="푸른 하늘 아래 부두에 묶인 배들과 하얀 부표" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1431,7 +1508,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-78" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="69" aria-label="No. 78 배 한 척의 항구 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 78 배 한 척의 항구 — 크게 보기">
             <span class="frame"><img src="photos/78.jpg" width="1800" height="1200" alt="청록빛 항구 물 위에 정박한 어선 한 척과 멀리 늘어선 배들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1441,7 +1518,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-79" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="70" aria-label="No. 79 파란 난간 위의 밧줄 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 79 파란 난간 위의 밧줄 — 크게 보기">
             <span class="frame"><img src="photos/79.jpg" width="1200" height="1800" alt="파란 배 난간 위에 쌓여 있는 밧줄과 장갑" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1451,7 +1528,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-80" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="71" aria-label="No. 80 배 위의 살림 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 80 배 위의 살림 — 크게 보기">
             <span class="frame"><img src="photos/80.jpg" width="1200" height="1800" alt="배의 벽면에 걸린 맥심 커피 상자와 주황색 장갑, 걸어 둔 작업복" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1461,7 +1538,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-81" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="72" aria-label="No. 81 쌓아 둔 그물틀 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 81 쌓아 둔 그물틀 — 크게 보기">
             <span class="frame"><img src="photos/81.jpg" width="1200" height="1800" alt="배 위에 가지런히 쌓아 둔 녹슨 철제 그물틀들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1471,7 +1548,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-82" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="73" aria-label="No. 82 부두의 닻돌 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 82 부두의 닻돌 — 크게 보기">
             <span class="frame"><img src="photos/82.jpg" width="1800" height="1200" alt="밧줄이 감긴 둥근 닻돌이 놓인 부두와 잔잔히 빛나는 청록빛 물" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1481,7 +1558,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-83" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="74" aria-label="No. 83 주황빛 부표들 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 83 주황빛 부표들 — 크게 보기">
             <span class="frame"><img src="photos/83.jpg" width="1800" height="1200" alt="흰 끈으로 묶여 쌓인 주황빛 부표들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1491,7 +1568,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-84" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="75" aria-label="No. 84 하얗게 쌓인 부표 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 84 하얗게 쌓인 부표 — 크게 보기">
             <span class="frame"><img src="photos/84.jpg" width="1800" height="1200" alt="그물에 담겨 쌓인 하얗고 때 묻은 부표들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1501,7 +1578,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-85" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="76" aria-label="No. 85 바다 위의 이랑 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 85 바다 위의 이랑 — 크게 보기">
             <span class="frame"><img src="photos/85.jpg" width="1800" height="1200" alt="위에서 내려다본 푸른 바다 위에 줄지어 떠 있는 배들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1511,7 +1588,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-86" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="77" aria-label="No. 86 항구의 사람 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 86 항구의 사람 — 크게 보기">
             <span class="frame"><img src="photos/86.jpg" width="1200" height="1800" alt="어선 위에 등을 돌리고 앉은 사람과 그 뒤로 늘어선 항구의 배들 (흑백)" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1521,7 +1598,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-87" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="78" aria-label="No. 87 그물통 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 87 그물통 — 크게 보기">
             <span class="frame"><img src="photos/87.jpg" width="1200" height="1800" alt="밧줄에 매달려 물 위에 떠 있는 부표 두른 그물통 (흑백)" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1531,7 +1608,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-88" data-part="IV. 항구">
-          <button class="work__open" type="button" data-index="79" aria-label="No. 88 닻돌과 밧줄 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 88 닻돌과 밧줄 — 크게 보기">
             <span class="frame"><img src="photos/88.jpg" width="1200" height="1800" alt="뱃머리에 놓인 둥근 닻돌을 감싼 굵은 밧줄 (흑백)" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1540,37 +1617,38 @@
             <p class="work__text">뱃머리에서 굵은 밧줄이 둥근 닻돌을 감싸고 있다. 흑백 속에서도 밧줄의 결이 또렷하다.</p>
           </figcaption>
         </figure>
-          <div class="carousel__end">
-            <span class="carousel__end-label">PART IV · 항구 끝</span>
-            <a class="carousel__end-link" href="#part-5"><small>NEXT</small> V. 도시와 밤 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
       </div>
+      <nav class="room-pager" aria-label="전시실 이동">
+        <a class="room-pager__link room-pager__link--prev" href="#room-3">
+          <span class="room-pager__dir"><span aria-hidden="true">←</span> 이전 전시실</span>
+          <span class="room-pager__name">III. 하늘과 노을</span>
+        </a>
+        <a class="room-pager__link room-pager__link--lobby" href="#lobby"><span aria-hidden="true">↑</span> 로비로 돌아가기</a>
+        <a class="room-pager__link room-pager__link--next" href="#room-5">
+          <span class="room-pager__dir">다음 전시실 <span aria-hidden="true">→</span></span>
+          <span class="room-pager__name">V. 도시와 밤</span>
+        </a>
+      </nav>
     </section>
-    <section class="chapter" id="part-5" aria-labelledby="part-5-title">
-      <header class="chapter-head">
-        <p class="chapter-head__num">PART V</p>
-        <h2 id="part-5-title">도시와 밤</h2>
-        <p class="chapter-head__en">City and Night</p>
-        <span class="chapter-head__rule" aria-hidden="true"></span>
-        <p class="chapter-head__intro">위에서 내려다본 서울의 교차로와 횡단보도, 유리와 간판 사이로 스며드는 빛, 해가 진 뒤 불 켜지는 창과 골목의 등불까지—도시가 낮에서 밤으로 넘어가는 마흔다섯 장면.</p>
+
+    <section class="room-view" id="room-5" data-room="5" data-roman="V" data-name="도시와 밤" aria-labelledby="room-5-title" hidden>
+      <div class="room-bar">
+        <a class="room-bar__back" href="#lobby"><span aria-hidden="true">←</span> 로비로 돌아가기</a>
+        <nav class="room-bar__steps" aria-label="이전·다음 전시실">
+          <a class="room-bar__step" href="#room-4" aria-label="이전 전시실 — ROOM IV · 항구"><span aria-hidden="true">←</span> 이전 전시실</a>
+          <a class="room-bar__step" href="#room-6" aria-label="다음 전시실 — ROOM VI · 정원과 숲">다음 전시실 <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+      <header class="room-head">
+        <p class="room-head__num">ROOM V · 45점</p>
+        <h2 id="room-5-title">도시와 밤</h2>
+        <p class="room-head__en">City and Night</p>
+        <span class="room-head__rule" aria-hidden="true"></span>
+        <p class="room-head__intro">위에서 내려다본 서울의 교차로와 횡단보도, 유리와 간판 사이로 스며드는 빛, 해가 진 뒤 불 켜지는 창과 골목의 등불까지—도시가 낮에서 밤으로 넘어가는 마흔다섯 장면.</p>
       </header>
-      <div class="carousel" data-carousel>
-        <div class="carousel__bar">
-          <p class="carousel__count" aria-live="polite"><b data-current>01</b> / <span data-total>45</span></p>
-          <span class="carousel__progress" aria-hidden="true"><span data-progress></span></span>
-          <div class="carousel__btns">
-            <button class="carousel__btn" type="button" data-prev aria-label="V. 도시와 밤 이전 사진">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-            </button>
-            <button class="carousel__btn" type="button" data-next aria-label="V. 도시와 밤 다음 사진">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="carousel__track" data-track tabindex="0" role="region" aria-roledescription="캐러셀" aria-label="V. 도시와 밤 — 가로 슬라이드">
+      <div class="gallery">
         <figure class="work" id="work-11" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="80" aria-label="No. 11 유리에 걸린 해 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 11 유리에 걸린 해 — 크게 보기">
             <span class="frame"><img src="photos/11.jpg" width="1200" height="1800" alt="건물의 유리창에 해가 부딪혀 번지고, 아래로 파란 버스가 지나가는 도시 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1580,7 +1658,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-12" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="81" aria-label="No. 12 돌 난간 너머의 오후 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 12 돌 난간 너머의 오후 — 크게 보기">
             <span class="frame"><img src="photos/12.jpg" width="1200" height="1800" alt="노을빛에 물든 빌딩과 돌 난간, 길게 늘어선 사람들의 그림자" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1590,7 +1668,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-13" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="82" aria-label="No. 13 모서리에 걸린 빛 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 13 모서리에 걸린 빛 — 크게 보기">
             <span class="frame"><img src="photos/13.jpg" width="1200" height="1800" alt="어두운 건물 모서리의 창에 해가 환하게 비치는 풍경과 마른 나무" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1600,7 +1678,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-14" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="83" aria-label="No. 14 가지 사이의 해 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 14 가지 사이의 해 — 크게 보기">
             <span class="frame"><img src="photos/14.jpg" width="1200" height="1800" alt="마른 겨울 나뭇가지 사이로 쏟아지는 해" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1610,7 +1688,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-15" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="84" aria-label="No. 15 창마다 남은 해 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 15 창마다 남은 해 — 크게 보기">
             <span class="frame"><img src="photos/15.jpg" width="1200" height="1800" alt="짙푸른 하늘 아래 창문마다 금빛 노을이 비치는 건물과 겨울 가지" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1620,7 +1698,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-16" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="85" aria-label="No. 16 불 켜진 창처럼 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 16 불 켜진 창처럼 — 크게 보기">
             <span class="frame"><img src="photos/16.jpg" width="1200" height="1800" alt="노을을 머금은 창문들 아래로 상가 간판이 이어지는 건물 외벽" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1630,7 +1708,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-17" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="86" aria-label="No. 17 쌍둥이 빌딩 사이 낮달 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 17 쌍둥이 빌딩 사이 낮달 — 크게 보기">
             <span class="frame"><img src="photos/17.jpg" width="1200" height="1800" alt="금빛 쌍둥이 빌딩 사이 파란 하늘에 떠 있는 낮달" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1640,7 +1718,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-18" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="87" aria-label="No. 18 보랏빛 유리 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 18 보랏빛 유리 — 크게 보기">
             <span class="frame"><img src="photos/18.jpg" width="1200" height="1800" alt="보랏빛과 푸른빛으로 빛나는 저녁의 유리 빌딩들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1650,7 +1728,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-98" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="88" aria-label="No. 98 세 개의 빌딩, 하나의 하늘 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 98 세 개의 빌딩, 하나의 하늘 — 크게 보기">
             <span class="frame"><img src="photos/98.jpg" width="1080" height="1616" alt="위로 올려다본 세 개의 높은 빌딩과 맑고 푸른 하늘" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1660,7 +1738,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-99" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="89" aria-label="No. 99 구름 아래 두 건물 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 99 구름 아래 두 건물 — 크게 보기">
             <span class="frame"><img src="photos/99.jpg" width="938" height="1403" alt="물결처럼 굽은 유리 건물과 오래된 돌 건물, 그 위로 지나는 흰 구름" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1670,7 +1748,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-100" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="90" aria-label="No. 100 기와 지붕의 십자가 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 100 기와 지붕의 십자가 — 크게 보기">
             <span class="frame"><img src="photos/100.jpg" width="1069" height="1600" alt="기와지붕 벽돌 건물의 박공 아래 선 나무 십자가상과 초록 나무들, 푸른 하늘" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1680,7 +1758,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-96" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="91" aria-label="No. 96 모서리의 50 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 96 모서리의 50 — 크게 보기">
             <span class="frame"><img src="photos/96.jpg" width="1200" height="1800" alt="건물 모서리에 붙은 50 속도 표지판과 맑은 푸른 하늘" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1690,7 +1768,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-97" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="92" aria-label="No. 97 해 진 뒤의 F — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 97 해 진 뒤의 F — 크게 보기">
             <span class="frame"><img src="photos/97.jpg" width="1200" height="1800" alt="보랏빛과 푸른빛이 겹친 저녁 하늘 아래 &#x27;F&#x27; 간판이 보이는 건물 모서리" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1700,7 +1778,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-101" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="93" aria-label="No. 101 금빛 유리 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 101 금빛 유리 — 크게 보기">
             <span class="frame"><img src="photos/101.jpg" width="1079" height="1615" alt="금빛으로 반사된 유리 커튼월(건물 외벽)의 격자 무늬" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1710,7 +1788,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-102" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="94" aria-label="No. 102 유리와 유리 사이 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 102 유리와 유리 사이 — 크게 보기">
             <span class="frame"><img src="photos/102.jpg" width="1080" height="1616" alt="유리 빌딩이 다른 유리 빌딩과 하늘을 반사하며 겹쳐 보이는 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1720,7 +1798,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-103" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="95" aria-label="No. 103 주황 벽의 창들 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 103 주황 벽의 창들 — 크게 보기">
             <span class="frame"><img src="photos/103.jpg" width="1080" height="1616" alt="햇빛과 그림자가 갈린 주황빛 건물 벽에 박힌 청록색 창들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1730,7 +1808,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-106" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="96" aria-label="No. 106 바닥에 내려앉은 창살 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 106 바닥에 내려앉은 창살 — 크게 보기">
             <span class="frame"><img src="photos/106.jpg" width="1200" height="1800" alt="금빛으로 빛나는 바닥에 창틀 그림자가 길게 드리운 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1740,7 +1818,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-107" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="97" aria-label="No. 107 마을의 소화전 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 107 마을의 소화전 — 크게 보기">
             <span class="frame"><img src="photos/107.jpg" width="1200" height="1800" alt="마른 풀 사이에 선 빨간 소화전과 뒤로 보이는 시골 마을 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1750,7 +1828,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-108" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="98" aria-label="No. 108 벽의 두 점 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 108 벽의 두 점 — 크게 보기">
             <span class="frame"><img src="photos/108.jpg" width="1800" height="1200" alt="구멍 두 개와 금이 간 회색 콘크리트 벽의 질감" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1760,7 +1838,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-104" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="99" aria-label="No. 104 층층이 켜지는 저녁 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 104 층층이 켜지는 저녁 — 크게 보기">
             <span class="frame"><img src="photos/104.jpg" width="1200" height="1800" alt="해 진 뒤 유리 건물의 층마다 노란 조명과 네온 불빛이 켜진 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1770,7 +1848,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-105" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="100" aria-label="No. 105 불 켜진 간판 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 105 불 켜진 간판 — 크게 보기">
             <span class="frame"><img src="photos/105.jpg" width="1019" height="1525" alt="해 진 뒤 건물 벽에 불이 켜진 맥도날드 대형 간판" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1780,7 +1858,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-89" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="101" aria-label="No. 89 버스가 모이는 교차로 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 89 버스가 모이는 교차로 — 크게 보기">
             <span class="frame"><img src="photos/89.jpg" width="1080" height="1616" alt="위에서 내려다본 큰 사거리와 파란 버스들, 횡단보도" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1790,7 +1868,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-90" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="102" aria-label="No. 90 붉은 길이 지나는 교차로 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 90 붉은 길이 지나는 교차로 — 크게 보기">
             <span class="frame"><img src="photos/90.jpg" width="1080" height="1616" alt="위에서 내려다본 횡단보도와 붉은 차로 위로 차들이 다니는 교차로" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1800,7 +1878,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-91" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="103" aria-label="No. 91 횡단보도 위의 한 사람 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 91 횡단보도 위의 한 사람 — 크게 보기">
             <span class="frame"><img src="photos/91.jpg" width="832" height="1245" alt="위에서 내려다본 횡단보도 위를 가방을 들고 걷는 한 사람" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1810,7 +1888,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-92" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="104" aria-label="No. 92 어린이보호구역 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 92 어린이보호구역 — 크게 보기">
             <span class="frame"><img src="photos/92.jpg" width="1080" height="1616" alt="위에서 내려다본 도로에 쓰인 &#x27;어린이보호구역&#x27; 글씨와 흰 차" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1820,7 +1898,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-93" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="105" aria-label="No. 93 천천히 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 93 천천히 — 크게 보기">
             <span class="frame"><img src="photos/93.jpg" width="1080" height="1616" alt="위에서 내려다본 도로에 쓰인 &#x27;천천히&#x27; 글씨와 흰 차 한 대" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1830,7 +1908,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-94" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="106" aria-label="No. 94 긴 길 위의 도시 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 94 긴 길 위의 도시 — 크게 보기">
             <span class="frame"><img src="photos/94.jpg" width="1080" height="1616" alt="위에서 내려다본 도심의 긴 도로와 차들, 멀리 보이는 산" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1840,7 +1918,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-95" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="107" aria-label="No. 95 밤의 행렬 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 95 밤의 행렬 — 크게 보기">
             <span class="frame"><img src="photos/95.jpg" width="1200" height="1800" alt="밤이 된 도로 위에 헤드라이트와 미등을 켠 차들이 빼곡한 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1850,7 +1928,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-53" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="108" aria-label="No. 53 분홍 구름 아래 귀갓길 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 53 분홍 구름 아래 귀갓길 — 크게 보기">
             <span class="frame"><img src="photos/53.jpg" width="1200" height="1800" alt="분홍빛 구름이 가득한 하늘 아래 아파트와 차들이 늘어선 도시 도로" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1860,7 +1938,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-54" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="109" aria-label="No. 54 노을로 이어지는 길 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 54 노을로 이어지는 길 — 크게 보기">
             <span class="frame"><img src="photos/54.jpg" width="1200" height="1800" alt="노란 중앙선이 있는 곧은 도로가 보랏빛 노을 하늘로 이어지는 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1870,7 +1948,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-55" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="110" aria-label="No. 55 아파트 위의 분홍 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 55 아파트 위의 분홍 — 크게 보기">
             <span class="frame"><img src="photos/55.jpg" width="1200" height="1800" alt="아파트 건물 실루엣 위로 분홍빛과 보랏빛 구름이 길게 번진 노을 하늘" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1880,7 +1958,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-56" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="111" aria-label="No. 56 노을을 받은 빌딩 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 56 노을을 받은 빌딩 — 크게 보기">
             <span class="frame"><img src="photos/56.jpg" width="1200" height="1800" alt="보랏빛 저녁 하늘 아래 금빛 노을을 받은 빌딩들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1890,7 +1968,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-130" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="112" aria-label="No. 130 마린시티의 저녁 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 130 마린시티의 저녁 — 크게 보기">
             <span class="frame"><img src="photos/130.jpg" width="1800" height="1200" alt="저녁 푸른 빛의 부산 마린시티 고층 빌딩들과 앞바다의 배들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1900,7 +1978,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-33" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="113" aria-label="No. 33 분홍 하늘 아래 거리 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 33 분홍 하늘 아래 거리 — 크게 보기">
             <span class="frame"><img src="photos/33.jpg" width="1200" height="1800" alt="진분홍빛으로 물든 저녁 하늘 아래, 가게 불빛이 켜진 거리와 걸어가는 사람들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1910,7 +1988,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-34" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="114" aria-label="No. 34 기와 위의 HOTEL — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 34 기와 위의 HOTEL — 크게 보기">
             <span class="frame"><img src="photos/34.jpg" width="1200" height="1800" alt="분홍빛 하늘 아래 기와지붕 위로 금빛 HOTEL 글자가 빛나는 호텔 건물" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1920,7 +1998,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-35" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="115" aria-label="No. 35 기와 아래 저녁 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 35 기와 아래 저녁 — 크게 보기">
             <span class="frame"><img src="photos/35.jpg" width="1200" height="1800" alt="분홍빛 하늘 아래 기와지붕과 돌담, 어두운 창 안에 켜진 작은 등" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1930,7 +2008,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-36" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="116" aria-label="No. 36 테라스의 저녁 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 36 테라스의 저녁 — 크게 보기">
             <span class="frame"><img src="photos/36.jpg" width="1200" height="1800" alt="하얀 파라솔이 놓인 옥상 테라스의 사람들과 노란 불이 새어 나오는 창" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1940,7 +2018,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-37" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="117" aria-label="No. 37 창마다 켜진 불 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 37 창마다 켜진 불 — 크게 보기">
             <span class="frame"><img src="photos/37.jpg" width="1200" height="1800" alt="붉은 벽돌집의 커다란 창마다 노란 불이 켜지고 창 안의 사람들이 보이는 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1950,7 +2028,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-38" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="118" aria-label="No. 38 타코빌의 불빛 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 38 타코빌의 불빛 — 크게 보기">
             <span class="frame"><img src="photos/38.jpg" width="1200" height="1800" alt="파란 저녁 하늘 아래 불 켜진 타코빌 간판과 가게 앞에 선 사람들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1960,7 +2038,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-39" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="119" aria-label="No. 39 골목의 헤드라이트 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 39 골목의 헤드라이트 — 크게 보기">
             <span class="frame"><img src="photos/39.jpg" width="1200" height="1800" alt="전선이 얽힌 좁은 골목을 헤드라이트를 켠 오토바이가 다가오는 저녁 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1970,7 +2048,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-132" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="120" aria-label="No. 132 골목의 저녁 불빛 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 132 골목의 저녁 불빛 — 크게 보기">
             <span class="frame"><img src="photos/132.jpg" width="1200" height="1800" alt="해 진 뒤 간판 불이 켜진 부산의 번화가 골목과 사람들" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1980,7 +2058,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-133" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="121" aria-label="No. 133 해변의 가로등 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 133 해변의 가로등 — 크게 보기">
             <span class="frame"><img src="photos/133.jpg" width="1200" height="1800" alt="해 질 녘 해변에 서 있는 가로등과 모래 위 사람들의 실루엣" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -1990,7 +2068,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-134" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="122" aria-label="No. 134 담장 안의 저녁 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 134 담장 안의 저녁 — 크게 보기">
             <span class="frame"><img src="photos/134.jpg" width="1200" height="1800" alt="해 진 뒤 기와집 담장 안 테라스에 불이 켜지고 사람들이 앉아 있는 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2000,7 +2078,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-135" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="123" aria-label="No. 135 불 켜진 가게 앞 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 135 불 켜진 가게 앞 — 크게 보기">
             <span class="frame"><img src="photos/135.jpg" width="1200" height="1800" alt="붉은 조명이 켜진 가게 앞을 지나가는 사람의 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2010,7 +2088,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-136" data-part="V. 도시와 밤">
-          <button class="work__open" type="button" data-index="124" aria-label="No. 136 둥근 등 하나 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 136 둥근 등 하나 — 크게 보기">
             <span class="frame"><img src="photos/136.jpg" width="1200" height="1800" alt="어두운 저녁 하늘 아래 건물 사이로 둥글게 빛나는 가로등" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2019,37 +2097,38 @@
             <p class="work__text">어두운 저녁 하늘에 둥근 등 하나가 달처럼 떠 있다. 아래로 차 그림자가 조용히 지나간다.</p>
           </figcaption>
         </figure>
-          <div class="carousel__end">
-            <span class="carousel__end-label">PART V · 도시와 밤 끝</span>
-            <a class="carousel__end-link" href="#part-6"><small>NEXT</small> VI. 정원과 숲 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
       </div>
+      <nav class="room-pager" aria-label="전시실 이동">
+        <a class="room-pager__link room-pager__link--prev" href="#room-4">
+          <span class="room-pager__dir"><span aria-hidden="true">←</span> 이전 전시실</span>
+          <span class="room-pager__name">IV. 항구</span>
+        </a>
+        <a class="room-pager__link room-pager__link--lobby" href="#lobby"><span aria-hidden="true">↑</span> 로비로 돌아가기</a>
+        <a class="room-pager__link room-pager__link--next" href="#room-6">
+          <span class="room-pager__dir">다음 전시실 <span aria-hidden="true">→</span></span>
+          <span class="room-pager__name">VI. 정원과 숲</span>
+        </a>
+      </nav>
     </section>
-    <section class="chapter chapter--soft" id="part-6" aria-labelledby="part-6-title">
-      <header class="chapter-head">
-        <p class="chapter-head__num">PART VI</p>
-        <h2 id="part-6-title">정원과 숲</h2>
-        <p class="chapter-head__en">Garden and Forest</p>
-        <span class="chapter-head__rule" aria-hidden="true"></span>
-        <p class="chapter-head__intro">나무와 잎, 연못과 누각, 바람에 흔들리는 억새. 숲과 창을 통과한 계절의 빛이 초록으로 머무는 열한 장면.</p>
+
+    <section class="room-view" id="room-6" data-room="6" data-roman="VI" data-name="정원과 숲" aria-labelledby="room-6-title" hidden>
+      <div class="room-bar">
+        <a class="room-bar__back" href="#lobby"><span aria-hidden="true">←</span> 로비로 돌아가기</a>
+        <nav class="room-bar__steps" aria-label="이전·다음 전시실">
+          <a class="room-bar__step" href="#room-5" aria-label="이전 전시실 — ROOM V · 도시와 밤"><span aria-hidden="true">←</span> 이전 전시실</a>
+          <a class="room-bar__step" href="#room-1" aria-label="다음 전시실 — ROOM I · 바다">다음 전시실 <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+      <header class="room-head">
+        <p class="room-head__num">ROOM VI · 11점</p>
+        <h2 id="room-6-title">정원과 숲</h2>
+        <p class="room-head__en">Garden and Forest</p>
+        <span class="room-head__rule" aria-hidden="true"></span>
+        <p class="room-head__intro">나무와 잎, 연못과 누각, 바람에 흔들리는 억새. 숲과 창을 통과한 계절의 빛이 초록으로 머무는 열한 장면.</p>
       </header>
-      <div class="carousel" data-carousel>
-        <div class="carousel__bar">
-          <p class="carousel__count" aria-live="polite"><b data-current>01</b> / <span data-total>11</span></p>
-          <span class="carousel__progress" aria-hidden="true"><span data-progress></span></span>
-          <div class="carousel__btns">
-            <button class="carousel__btn" type="button" data-prev aria-label="VI. 정원과 숲 이전 사진">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-            </button>
-            <button class="carousel__btn" type="button" data-next aria-label="VI. 정원과 숲 다음 사진">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="carousel__track" data-track tabindex="0" role="region" aria-roledescription="캐러셀" aria-label="VI. 정원과 숲 — 가로 슬라이드">
+      <div class="gallery">
         <figure class="work" id="work-109" data-part="VI. 정원과 숲">
-          <button class="work__open" type="button" data-index="125" aria-label="No. 109 억새의 언덕 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 109 억새의 언덕 — 크게 보기">
             <span class="frame"><img src="photos/109.jpg" width="1200" height="1800" alt="억새가 무성한 언덕과 그 사이로 난 산책로, 가로등" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2059,7 +2138,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-113" data-part="VI. 정원과 숲">
-          <button class="work__open" type="button" data-index="126" aria-label="No. 113 초록 길의 의자 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 113 초록 길의 의자 — 크게 보기">
             <span class="frame"><img src="photos/113.jpg" width="1201" height="1800" alt="키 큰 메타세쿼이아 나무들이 덮은 오솔길과 하얀 의자 두 개" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2069,7 +2148,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-114" data-part="VI. 정원과 숲">
-          <button class="work__open" type="button" data-index="127" aria-label="No. 114 초록 잎 사이로 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 114 초록 잎 사이로 — 크게 보기">
             <span class="frame"><img src="photos/114.jpg" width="1200" height="1800" alt="위로 올려다본 초록 나뭇잎과 가지, 그 사이로 비치는 햇빛" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2079,7 +2158,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-116" data-part="VI. 정원과 숲">
-          <button class="work__open" type="button" data-index="128" aria-label="No. 116 하늘로 뻗은 가지 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 116 하늘로 뻗은 가지 — 크게 보기">
             <span class="frame"><img src="photos/116.jpg" width="1200" height="1800" alt="연초록 잎이 돋은 나뭇가지가 푸른 하늘과 흰 구름을 배경으로 뻗은 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2089,7 +2168,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-117" data-part="VI. 정원과 숲">
-          <button class="work__open" type="button" data-index="129" aria-label="No. 117 초록 물결 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 117 초록 물결 — 크게 보기">
             <span class="frame"><img src="photos/117.jpg" width="1200" height="1800" alt="햇빛을 받아 노랗게 빛나는 초록 나뭇잎이 무리 지어 겹친 모습" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2099,7 +2178,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-115" data-part="VI. 정원과 숲">
-          <button class="work__open" type="button" data-index="130" aria-label="No. 115 노란 잎의 나무 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 115 노란 잎의 나무 — 크게 보기">
             <span class="frame"><img src="photos/115.jpg" width="1200" height="1800" alt="어두운 숲 속에서 노랗게 물든 잎을 단 나무" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2109,7 +2188,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-119" data-part="VI. 정원과 숲">
-          <button class="work__open" type="button" data-index="131" aria-label="No. 119 해를 품은 나무 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 119 해를 품은 나무 — 크게 보기">
             <span class="frame"><img src="photos/119.jpg" width="1012" height="1800" alt="잎이 진 키 큰 나무에 걸린 해와 땅에 길게 드리운 그림자" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2119,7 +2198,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-118" data-part="VI. 정원과 숲">
-          <button class="work__open" type="button" data-index="132" aria-label="No. 118 기와 위로 쏟아지는 해 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 118 기와 위로 쏟아지는 해 — 크게 보기">
             <span class="frame"><img src="photos/118.jpg" width="1063" height="1591" alt="나뭇가지 사이로 비치는 햇빛과 기와 담장" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2129,7 +2208,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-110" data-part="VI. 정원과 숲">
-          <button class="work__open" type="button" data-index="133" aria-label="No. 110 연못가 누각 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 110 연못가 누각 — 크게 보기">
             <span class="frame"><img src="photos/110.jpg" width="1200" height="1800" alt="버드나무와 연못 너머로 보이는 전통 누각" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2139,7 +2218,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-111" data-part="VI. 정원과 숲">
-          <button class="work__open" type="button" data-index="134" aria-label="No. 111 정원의 물가 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 111 정원의 물가 — 크게 보기">
             <span class="frame"><img src="photos/111.jpg" width="1800" height="1200" alt="연못과 회랑, 들풀이 어우러진 전통 정원 풍경" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2149,7 +2228,7 @@
           </figcaption>
         </figure>
         <figure class="work" id="work-112" data-part="VI. 정원과 숲">
-          <button class="work__open" type="button" data-index="135" aria-label="No. 112 누각과 작은 폭포 — 크게 보기">
+          <button class="work__open" type="button" aria-label="No. 112 누각과 작은 폭포 — 크게 보기">
             <span class="frame"><img src="photos/112.jpg" width="1200" height="1800" alt="초록 나무 사이로 보이는 누각과 그 아래 작은 폭포" loading="lazy" decoding="async"></span>
           </button>
           <figcaption class="work__caption">
@@ -2158,39 +2237,20 @@
             <p class="work__text">돌계단 위 누각으로 물이 가늘게 떨어진다. 초록 사이로 고즈넉한 지붕이 하늘을 받들고 있다.</p>
           </figcaption>
         </figure>
-          <div class="carousel__end">
-            <span class="carousel__end-label">PART VI · 정원과 숲 끝</span>
-            <a class="carousel__end-link" href="#artist"><small>NEXT</small> 작가 소개 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
       </div>
+      <nav class="room-pager" aria-label="전시실 이동">
+        <a class="room-pager__link room-pager__link--prev" href="#room-5">
+          <span class="room-pager__dir"><span aria-hidden="true">←</span> 이전 전시실</span>
+          <span class="room-pager__name">V. 도시와 밤</span>
+        </a>
+        <a class="room-pager__link room-pager__link--lobby" href="#lobby"><span aria-hidden="true">↑</span> 로비로 돌아가기</a>
+        <a class="room-pager__link room-pager__link--next" href="#room-1">
+          <span class="room-pager__dir">다음 전시실 <span aria-hidden="true">→</span></span>
+          <span class="room-pager__name">I. 바다</span>
+        </a>
+      </nav>
     </section>
-
   </main>
-
-  <section class="artist" id="artist" aria-labelledby="artist-title">
-    <div class="artist__inner">
-      <p class="artist__eyebrow">ABOUT THE ARTIST</p>
-      <figure class="artist__portrait">
-        <img src="photos/artist.jpg" width="600" height="750" alt="책장 앞에서 환하게 웃고 있는 이지혁 — 작가 프로필 사진" loading="lazy" decoding="async">
-      </figure>
-      <h2 id="artist-title">이지혁</h2>
-      <p class="artist__role">배우 · 영상 프로듀서</p>
-      <span class="artist__rule" aria-hidden="true"></span>
-      <p class="artist__bio">
-        <span>연기를 하고, 글을 씁니다. 이렇게 카메라도 듭니다.</span>
-        <span>연기로 커리어를 시작했고, 나 자신을 찾기 위해 글을 썼습니다. 여행을 좋아하는데 그런 환경이 되지 못해 일상 속에서 여행하는 마음으로 살아가자 다짐하고 핸드폰으로 주변을 찍기 시작했습니다.</span>
-        <span>여전히 연기를 가장 사랑하고 글은 호흡이 됐으며 사진은 사랑이 되었습니다.</span>
-        <span>“스토리팜 필름”이란 영상 회사를 운영 중이고, “다행이다. 대단하지 않아서”란 책을 냈습니다.</span>
-        <span>웹드라마 “배우가 가는 길”, “그레이 데이즈”<br>다큐멘터리 “Me:터뷰”, “아이디어는 어떻게 작품이 되는가?”<br>를 연출했습니다.</span>
-      </p>
-      <a class="ig-link" href="https://www.instagram.com/jh_lee_photo" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-        Instagram @jh_lee_photo <span aria-hidden="true">↗</span>
-      </a>
-      <p class="artist__note">전시 및 작품 문의는 인스타그램 DM으로.</p>
-    </div>
-  </section>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
@@ -2234,26 +2294,51 @@
       <p class="lb-hint">← → 키로 이동 · Esc 닫기 · 사진 바깥을 눌러도 닫힙니다</p>
     </div>
   </div>
+
   <script>
     (function () {
       'use strict';
 
       var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var HERO_NO = '120';
+      var BASE_TITLE = document.title;
 
-      /* ---- Collect works from the static markup (DOM order = exhibition walk order) ---- */
-      var buttons = Array.prototype.slice.call(document.querySelectorAll('.work__open'));
-      var works = buttons.map(function (btn) {
-        var fig = btn.closest('.work');
-        var img = btn.querySelector('img');
-        return {
-          no: fig.querySelector('.work__no').textContent.replace(/[^0-9]/g, ''),
-          title: fig.querySelector('.work__title').textContent.trim(),
-          caption: fig.querySelector('.work__text').textContent.trim(),
-          part: fig.getAttribute('data-part'),
-          src: img.getAttribute('src'),
-          alt: img.getAttribute('alt'),
-          btn: btn
+      if ('scrollRestoration' in history) {
+        try { history.scrollRestoration = 'manual'; } catch (e) {}
+      }
+
+      /* ---- Collect rooms and works from the static markup ---- */
+      var roomSections = Array.prototype.slice.call(document.querySelectorAll('.room-view[data-room]'));
+      var works = [];
+      var rooms = [];
+      var workByNo = {};
+
+      roomSections.forEach(function (sec) {
+        var num = parseInt(sec.getAttribute('data-room'), 10);
+        var list = [];
+        Array.prototype.forEach.call(sec.querySelectorAll('.work'), function (fig) {
+          var btn = fig.querySelector('.work__open');
+          var img = fig.querySelector('img');
+          var item = {
+            no: fig.querySelector('.work__no').textContent.replace(/[^0-9]/g, ''),
+            title: fig.querySelector('.work__title').textContent.trim(),
+            caption: fig.querySelector('.work__text').textContent.trim(),
+            part: fig.getAttribute('data-part'),
+            src: img.getAttribute('src'),
+            alt: img.getAttribute('alt'),
+            btn: btn,
+            room: num,
+            idx: works.length
+          };
+          works.push(item);
+          list.push(item.idx);
+          workByNo[item.no] = item;
+        });
+        rooms[num] = {
+          num: num,
+          roman: sec.getAttribute('data-roman'),
+          name: sec.getAttribute('data-name'),
+          list: list
         };
       });
       var total = works.length;
@@ -2266,144 +2351,56 @@
       window.addEventListener('scroll', onScrollHeader, { passive: true });
       onScrollHeader();
 
-      /* ---- Scrollspy for section nav ---- */
+      /* ---- Views: lobby <-> room ---- */
+      var lobbyView = document.getElementById('view-lobby');
+      var roomsEl = document.getElementById('rooms');
+      var artistEl = document.getElementById('artist');
       var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[data-nav]'));
-      var spyTargets = navLinks.map(function (a) {
-        return document.getElementById(a.getAttribute('data-nav'));
-      }).filter(Boolean);
+      var currentRoom = 0;
 
-      function setActiveNav(id) {
+      function setActiveNav(key) {
         navLinks.forEach(function (a) {
-          if (a.getAttribute('data-nav') === id) a.setAttribute('aria-current', 'true');
+          if (a.getAttribute('data-nav') === key) a.setAttribute('aria-current', 'true');
           else a.removeAttribute('aria-current');
         });
       }
 
-      if ('IntersectionObserver' in window && spyTargets.length) {
-        var spy = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) setActiveNav(entry.target.id);
-          });
-        }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
-        spyTargets.forEach(function (el) { spy.observe(el); });
+      function jumpTop() {
+        try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+        catch (e) { window.scrollTo(0, 0); }
+      }
+      function jumpTo(el) {
+        if (!el) return;
+        try { el.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+        catch (e) { el.scrollIntoView(true); }
       }
 
-      /* ---- Horizontal carousels (one per theme) ---- */
-      var carousels = Array.prototype.slice.call(document.querySelectorAll('[data-carousel]'));
-      carousels.forEach(function (root) {
-        var track = root.querySelector('[data-track]');
-        if (!track) return;
-        var slides = Array.prototype.slice.call(track.querySelectorAll('.work'));
-        var n = slides.length;
-        if (!n) return;
-        var prevBtn = root.querySelector('[data-prev]');
-        var nextBtn = root.querySelector('[data-next]');
-        var curEl = root.querySelector('[data-current]');
-        var totalEl = root.querySelector('[data-total]');
-        var barEl = root.querySelector('[data-progress]');
-        if (totalEl) totalEl.textContent = pad(n);
-
-        function pad(num) { return (num < 10 ? '0' : '') + num; }
-
-        function metrics() {
-          var s = slides[0].getBoundingClientRect().width;
-          var cs = window.getComputedStyle(track);
-          var gap = parseFloat(cs.columnGap || cs.gap) || 0;
-          var padLeft = parseFloat(cs.paddingLeft) || 0;
-          var step = s + gap;
-          var max = Math.max(0, track.scrollWidth - track.clientWidth);
-          return { step: step, max: max, padLeft: padLeft };
-        }
-
-        function currentIndex() {
-          var m = metrics();
-          if (m.step <= 0) return 0;
-          var idx = Math.round(Math.max(0, track.scrollLeft - m.padLeft) / m.step);
-          if (m.max > 0 && track.scrollLeft >= m.max - 2) idx = n - 1;
-          return Math.max(0, Math.min(n - 1, idx));
-        }
-
-        var rafId = null;
-        function update() {
-          rafId = null;
-          var m = metrics();
-          var idx = currentIndex();
-          if (curEl) curEl.textContent = pad(idx + 1);
-          if (barEl) barEl.style.transform = 'scaleX(' + ((idx + 1) / n).toFixed(4) + ')';
-          if (prevBtn) prevBtn.disabled = track.scrollLeft <= m.padLeft + 2;
-          if (nextBtn) nextBtn.disabled = track.scrollLeft >= m.max - 2;
-        }
-        function requestUpdate() {
-          if (rafId) return;
-          rafId = window.requestAnimationFrame(update);
-        }
-
-        function goTo(idx, smooth) {
-          var m = metrics();
-          var left = m.padLeft + idx * m.step;
-          if (left > m.max) left = m.max;
-          if (left < 0) left = 0;
-          track.scrollTo({ left: left, behavior: (smooth && !reduceMotion) ? 'smooth' : 'auto' });
-        }
-        function stepBy(dir) { goTo(currentIndex() + dir, true); }
-
-        track.addEventListener('scroll', requestUpdate, { passive: true });
-        window.addEventListener('resize', requestUpdate);
-        if (prevBtn) prevBtn.addEventListener('click', function () { stepBy(-1); });
-        if (nextBtn) nextBtn.addEventListener('click', function () { stepBy(1); });
-
-        track.addEventListener('keydown', function (e) {
-          if (e.key === 'ArrowLeft') { e.preventDefault(); stepBy(-1); }
-          else if (e.key === 'ArrowRight') { e.preventDefault(); stepBy(1); }
-          else if (e.key === 'Home') { e.preventDefault(); goTo(0, true); }
-          else if (e.key === 'End') { e.preventDefault(); goTo(n - 1, true); }
+      function showRoom(num) {
+        currentRoom = num;
+        roomSections.forEach(function (sec) {
+          sec.hidden = (parseInt(sec.getAttribute('data-room'), 10) !== num);
         });
+        lobbyView.hidden = true;
+        document.body.setAttribute('data-view', 'room-' + num);
+        setActiveNav('room-' + num);
+        document.title = 'ROOM ' + rooms[num].roman + ' · ' + rooms[num].name + ' — 어쩌면… 스쳐 지나쳤을지도 모를';
+        jumpTop();
+      }
 
-        /* mouse drag / swipe-to-scroll (touch uses native momentum scrolling) */
-        var drag = null;
-        var suppressClick = false;
-        track.addEventListener('pointerdown', function (e) {
-          if (e.pointerType !== 'mouse' || e.button !== 0) return;
-          drag = { x: e.clientX, left: track.scrollLeft, moved: false };
-        });
-        window.addEventListener('pointermove', function (e) {
-          if (!drag) return;
-          var dx = e.clientX - drag.x;
-          if (!drag.moved && Math.abs(dx) > 5) {
-            drag.moved = true;
-            track.classList.add('is-dragging');
-          }
-          if (drag.moved) {
-            e.preventDefault();
-            track.scrollLeft = drag.left - dx;
-          }
-        });
-        function endDrag(snap) {
-          if (!drag) return;
-          var moved = drag.moved;
-          drag = null;
-          track.classList.remove('is-dragging');
-          if (moved && snap) {
-            var m = metrics();
-            var idx = m.step > 0 ? Math.round(Math.max(0, track.scrollLeft - m.padLeft) / m.step) : 0;
-            goTo(Math.max(0, Math.min(n - 1, idx)), true);
-          }
-          if (moved) {
-            suppressClick = true;
-            window.setTimeout(function () { suppressClick = false; }, 140);
-          }
-        }
-        window.addEventListener('pointerup', function () { endDrag(true); });
-        window.addEventListener('pointercancel', function () { endDrag(false); });
-        track.addEventListener('click', function (e) {
-          if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
-        }, true);
+      function showLobby(opts) {
+        opts = opts || {};
+        currentRoom = 0;
+        lobbyView.hidden = false;
+        roomSections.forEach(function (sec) { sec.hidden = true; });
+        document.body.setAttribute('data-view', 'lobby');
+        setActiveNav(opts.nav || 'lobby');
+        document.title = BASE_TITLE;
+        if (opts.scroll === 'artist') jumpTo(artistEl);
+        else if (opts.scroll === 'rooms') jumpTo(roomsEl);
+        else jumpTop();
+      }
 
-        update();
-        window.addEventListener('load', update);
-      });
-
-      /* ---- Lightbox ---- */
+      /* ---- Lightbox (walks the works of the current room) ---- */
       var lb = document.getElementById('lightbox');
       var lbImg = document.getElementById('lb-img');
       var lbTitle = document.getElementById('lb-title');
@@ -2415,27 +2412,31 @@
       var lbNext = document.getElementById('lb-next');
       var lbStage = document.getElementById('lb-stage');
 
-      var current = -1;
+      var lbScope = [];
+      var lbPos = -1;
       var lastFocus = null;
       var closeTimer = null;
       var fadeSafety = null;
       var preloaded = {};
 
-      function preload(i) {
-        var w = works[(i + total) % total];
+      function preloadPos(pos) {
+        var gi = lbScope[(pos + lbScope.length) % lbScope.length];
+        if (gi === undefined) return;
+        var w = works[gi];
         if (!w || preloaded[w.src]) return;
         var im = new Image();
         im.src = w.src;
         preloaded[w.src] = true;
       }
 
-      function render(i) {
-        current = (i + total) % total;
-        var w = works[current];
+      function render(pos) {
+        lbPos = (pos + lbScope.length) % lbScope.length;
+        var w = works[lbScope[lbPos]];
+        var room = rooms[w.room];
         lbTitle.textContent = w.title;
         lbText.textContent = w.caption;
-        lbCount.textContent = w.no + ' / ' + total;
-        lbPart.textContent = w.part;
+        lbCount.textContent = 'No. ' + w.no + ' · ' + (lbPos + 1) + ' / ' + lbScope.length;
+        lbPart.textContent = 'ROOM ' + room.roman + ' · ' + room.name;
 
         if (fadeSafety) clearTimeout(fadeSafety);
         lbImg.classList.add('is-switching');
@@ -2449,17 +2450,20 @@
           if (lbImg.complete && lbImg.naturalWidth > 0) reveal();
           else lbImg.onload = reveal;
         };
-        // decode next image, then swap for a soft fade
+        // decode the image first, then swap for a soft fade
         var next = new Image();
-        next.onload = function () { show(); preload(current + 1); preload(current - 1); };
+        next.onload = function () { show(); preloadPos(lbPos + 1); preloadPos(lbPos - 1); };
         next.onerror = function () { show(); };
         next.src = w.src;
       }
 
-      function openLightbox(i) {
+      function openLightbox(globalIdx) {
+        var w = works[globalIdx];
+        if (!w) return;
+        lbScope = rooms[w.room].list;
         if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
         lastFocus = document.activeElement;
-        render(i);
+        render(lbScope.indexOf(globalIdx));
         lb.hidden = false;
         document.body.classList.add('no-scroll');
         requestAnimationFrame(function () {
@@ -2468,41 +2472,49 @@
         lbClose.focus({ preventScroll: true });
       }
 
-      function closeLightbox() {
+      function closeLightbox(immediate) {
+        if (lb.hidden) return;
         lb.classList.remove('is-open');
         document.body.classList.remove('no-scroll');
         var finish = function () {
           lb.hidden = true;
-          if (lastFocus && typeof lastFocus.focus === 'function') {
+          if (lastFocus && typeof lastFocus.focus === 'function' && document.body.contains(lastFocus)) {
             lastFocus.focus({ preventScroll: true });
           }
         };
-        if (reduceMotion) finish();
+        if (immediate || reduceMotion) finish();
         else closeTimer = setTimeout(finish, 280);
       }
 
-      function go(step) { render(current + step); }
+      function userCloseLightbox() {
+        closeLightbox(false);
+        var m = /^#work-(\d{2,3})$/.exec(window.location.hash || '');
+        if (m && workByNo[m[1]] && history.replaceState) {
+          try { history.replaceState(null, '', '#room-' + workByNo[m[1]].room); } catch (e) {}
+        }
+      }
 
-      buttons.forEach(function (btn, i) {
-        btn.addEventListener('click', function () { openLightbox(i); });
+      function go(step) { render(lbPos + step); }
+
+      works.forEach(function (w) {
+        w.btn.addEventListener('click', function () { openLightbox(w.idx); });
       });
       var heroOpen = document.querySelector('.hero__open');
       if (heroOpen) {
         heroOpen.addEventListener('click', function () {
-          var hi = works.findIndex(function (w) { return w.no === HERO_NO; });
-          if (hi >= 0) openLightbox(hi);
+          if (workByNo[HERO_NO]) openLightbox(workByNo[HERO_NO].idx);
         });
       }
-      lbClose.addEventListener('click', closeLightbox);
+      lbClose.addEventListener('click', userCloseLightbox);
       lbPrev.addEventListener('click', function () { go(-1); });
       lbNext.addEventListener('click', function () { go(1); });
       lbStage.addEventListener('click', function (e) {
-        if (e.target === lbStage) closeLightbox();
+        if (e.target === lbStage) userCloseLightbox();
       });
 
       document.addEventListener('keydown', function (e) {
         if (lb.hidden) return;
-        if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+        if (e.key === 'Escape') { e.preventDefault(); userCloseLightbox(); }
         else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
         else if (e.key === 'Tab') {
@@ -2532,17 +2544,86 @@
         }
       }, { passive: true });
 
-      /* deep link support: #work-07 opens that work in the lightbox */
-      function openFromHash() {
-        var m = /^#work-(\d{2,3})$/.exec(window.location.hash || '');
-        if (!m) return;
-        var i = works.findIndex(function (w) { return w.no === m[1]; });
-        if (i >= 0) openLightbox(i);
+      /* ---- Hash routing: #lobby | #room-N | #work-NN | #artist | #rooms ---- */
+      var lastHash = null;
+
+      function handleRoute(force) {
+        var h = window.location.hash || '';
+        if (!force && h === lastHash) return;
+        lastHash = h;
+        var m;
+
+        if ((m = /^#work-(\d{2,3})$/.exec(h))) {
+          var w = workByNo[m[1]];
+          if (w) {
+            closeLightbox(true);
+            if (currentRoom !== w.room) showRoom(w.room);
+            openLightbox(w.idx);
+            return;
+          }
+        }
+        if ((m = /^#room-(\d)$/.exec(h)) || (m = /^#part-(\d+)$/.exec(h))) {
+          var num = parseInt(m[1], 10);
+          if (rooms[num]) {
+            closeLightbox(true);
+            showRoom(num);
+            return;
+          }
+        }
+        if (h === '#artist') {
+          closeLightbox(true);
+          showLobby({ scroll: 'artist', nav: 'artist' });
+          return;
+        }
+        if (h === '#rooms' || h === '#galleries') {
+          closeLightbox(true);
+          showLobby({ scroll: 'rooms', nav: 'lobby' });
+          return;
+        }
+        if (h === '#top' && currentRoom > 0) {
+          closeLightbox(true);
+          jumpTop();
+          return;
+        }
+        closeLightbox(true);
+        showLobby({ scroll: 'top' });
       }
-      window.addEventListener('hashchange', function () {
-        if (lb.hidden) openFromHash();
+
+      window.addEventListener('hashchange', function () { handleRoute(); });
+      window.addEventListener('popstate', function () { handleRoute(); });
+
+      /* Link handling: route links switch views in place (pushState), so the browser's own
+         scroll-to-fragment never fights the view switch; #top and the skip link stay put. */
+      var ROUTE_RE = /^#(?:room-\d|lobby|artist|rooms|galleries|work-\d{2,3}|part-\d+)$/;
+
+      document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href');
+        if (a.classList.contains('skip-link')) {
+          e.preventDefault();
+          var mainEl = document.getElementById('top');
+          if (mainEl) { mainEl.setAttribute('tabindex', '-1'); mainEl.focus({ preventScroll: true }); }
+          jumpTop();
+          return;
+        }
+        if (href === '#top') { e.preventDefault(); jumpTop(); return; }
+        if (ROUTE_RE.test(href)) {
+          e.preventDefault();
+          if (href !== (window.location.hash || '')) {
+            try { history.pushState(null, '', href); } catch (err) { window.location.hash = href; }
+          }
+          handleRoute(true);
+        }
       });
-      openFromHash();
+
+      /* after fonts/images settle, re-align anchor targets for #artist / #rooms */
+      window.addEventListener('load', function () {
+        var h = window.location.hash || '';
+        if (h === '#artist') jumpTo(artistEl);
+        else if (h === '#rooms' || h === '#galleries') jumpTo(roomsEl);
+      });
 
       /* ---- Gallery BGM ---- */
       var bgm = document.getElementById('bgm');
@@ -2653,6 +2734,9 @@
       }
 
       renderBgmButton();
+
+      /* ---- initial route (direct #room-N / #work-NN links included) ---- */
+      handleRoute(true);
     })();
   </script>
 </body>
