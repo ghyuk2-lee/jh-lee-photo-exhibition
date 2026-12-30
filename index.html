@@ -400,8 +400,10 @@
       margin: 0; font-family: var(--serif); font-weight: 300;
       font-size: clamp(.97rem, 1.35vw, 1.04rem); line-height: 2.1; color: var(--ink-2);
     }
-    .artist__bio span { display: block; }
-    .artist__bio span + span { margin-top: 16px; }
+    .artist__bio > span { display: block; }
+    .artist__bio > span + span { margin-top: 16px; }
+    .artist__works { word-break: keep-all; }
+    .artist__works .artist__line { display: block; white-space: nowrap; }
     .ig-link {
       display: inline-flex; align-items: center; gap: 10px; margin-top: 38px;
       padding: 13px 26px; border: 1px solid var(--ink); border-radius: 999px;
@@ -569,6 +571,10 @@
       .site-footer__inner { justify-content: center; text-align: center; }
       .artist__portrait { width: 116px; margin-bottom: 24px; }
     }
+    /* 작품 목록: 가장 긴 한 줄(제목+마무리)이 좁은 화면에서도 한 줄에 들어오도록 비례 축소 */
+    @media (max-width: 410px) {
+      .artist__works { font-size: 3.5vw; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .frame, .frame img, .room-card__frame, .room-card__frame img, .hero__frame, .hero__frame img, .lb-img, .lightbox, .lb-close svg { transition: none; }
@@ -698,8 +704,8 @@
             <span>연기를 하고, 글을 씁니다. 이렇게 카메라도 듭니다.</span>
             <span>연기로 커리어를 시작했고, 나 자신을 찾기 위해 글을 썼습니다. 여행을 좋아하는데 그런 환경이 되지 못해 일상 속에서 여행하는 마음으로 살아가자 다짐하고 핸드폰으로 주변을 찍기 시작했습니다.</span>
             <span>여전히 연기를 가장 사랑하고 글은 호흡이 됐으며 사진은 사랑이 되었습니다.</span>
-            <span>“스토리팜 필름”이란 영상 회사를 운영 중이고, “다행이다. 대단하지 않아서”란 책을 냈습니다.</span>
-            <span>웹드라마 “배우가 가는 길”, “그레이 데이즈”<br>다큐멘터리 “Me:터뷰”, “아이디어는 어떻게 작품이 되는가?”<br>를 연출했습니다.</span>
+            <span>“스토리팜 필름”이란 영상 회사를 운영 중이고,<br>“다행이다. 대단하지 않아서”란 책을 냈습니다.</span>
+            <span class="artist__works"><span class="artist__line">웹드라마 “배우가 가는 길”, “그레이 데이즈”</span><span class="artist__line">다큐멘터리 “Me:터뷰”,</span><span class="artist__line">“아이디어는 어떻게 작품이 되는가?”를 연출했습니다.</span></span>
           </p>
           <a class="ig-link" href="https://www.instagram.com/jh_lee_photo" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
