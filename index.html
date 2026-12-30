@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>어쩌면… 스쳐 지나쳤을지도 모를 — 이지혁 온라인 사진전</title>
-  <meta name="description" content="이지혁 온라인 사진전 《어쩌면… 스쳐 지나쳤을지도 모를》. 파도의 숨, 항구의 황혼, 도시의 빛과 유리, 모래 위의 오후, 부서지는 물보라, 노을과 하늘, 불 켜지는 저녁 — 서른아홉 장의 사진으로 만나는 빛의 자리.">
+  <meta name="description" content="이지혁 온라인 사진전 《어쩌면… 스쳐 지나쳤을지도 모를》. 파도의 숨에서 해 진 뒤의 등불까지 — 열일곱 부, 백서른여섯 장의 사진으로 만나는 빛의 자리.">
   <meta name="author" content="이지혁">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="어쩌면… 스쳐 지나쳤을지도 모를">
   <meta property="og:title" content="어쩌면… 스쳐 지나쳤을지도 모를 — 이지혁 온라인 사진전">
-  <meta property="og:description" content="파도의 숨, 항구의 황혼, 도시의 빛과 유리, 모래 위의 오후, 부서지는 물보라, 노을과 하늘, 불 켜지는 저녁 — 서른아홉 장의 사진으로 만나는 빛의 자리. @jh_lee_photo">
+  <meta property="og:description" content="파도의 숨에서 해 진 뒤의 등불까지 — 열일곱 부, 백서른여섯 장의 사진으로 만나는 빛의 자리. @jh_lee_photo">
   <meta property="og:url" content="https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/">
   <meta property="og:image" content="https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -101,6 +101,36 @@
     .site-nav a:hover::after, .site-nav a[aria-current="true"]::after { right: 0; }
     .site-nav a[aria-current="true"] { color: var(--ink); }
     .nav-divider { width: 1px; height: 13px; background: var(--line-strong); }
+    .site-nav { position: relative; display: flex; align-items: center; }
+    .nav-toggle {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 2px; border: 0; background: transparent;
+      font: inherit; font-size: 12.5px; letter-spacing: .04em; color: var(--ink);
+      cursor: pointer; white-space: nowrap;
+    }
+    .nav-toggle svg { width: 14px; height: 14px; color: var(--ink-3); transition: transform .3s var(--ease), color .3s ease; }
+    .nav-toggle:hover svg { color: var(--ink); }
+    .nav-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .site-nav.is-open .nav-toggle svg { transform: rotate(180deg); }
+    .nav-menu {
+      position: absolute; top: calc(100% + 16px); right: 0; z-index: 80;
+      width: min(520px, calc(100vw - 36px));
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(9, auto); grid-auto-flow: column; column-gap: 28px;
+      padding: 16px 24px 14px;
+      background: #ffffff; border: 1px solid var(--line);
+      box-shadow: 0 26px 60px -30px rgba(0, 0, 0, .38), 0 4px 12px rgba(0, 0, 0, .05);
+      opacity: 0; visibility: hidden; transform: translateY(-6px);
+      transition: opacity .22s var(--ease), transform .22s var(--ease), visibility .22s;
+    }
+    .site-nav.is-open .nav-menu { opacity: 1; visibility: visible; transform: none; }
+    .nav-menu a {
+      display: flex; align-items: baseline; gap: 7px; padding: 9px 0;
+      border-bottom: 1px solid var(--line); font-size: 12.5px;
+    }
+    .nav-menu a::after { display: none; }
+    .nav-menu a:last-child { border-bottom: 0; }
+    .nav-menu .nav-roman { color: var(--ink-3); }
+    .nav-menu a[aria-current="true"], .nav-menu a[aria-current="true"] .nav-roman { color: var(--ink); }
 
     /* ---------- Hero : main gallery wall (photo first) ---------- */
     .hero {
@@ -259,6 +289,9 @@
       transition: transform 1s var(--ease);
     }
     .work--wide .frame img { aspect-ratio: 3 / 2; }
+    .work--tall .frame img { aspect-ratio: 9 / 16; }
+    .work--solo { grid-column: 1 / -1; width: 100%; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .work--solo.work--wide { max-width: 780px; }
     .work--full { grid-column: 1 / -1; width: 100%; max-width: 940px; margin-left: auto; margin-right: auto; }
     .work__open:hover .frame,
     .work__open:focus-visible .frame {
@@ -300,6 +333,12 @@
     }
     .artist__inner { max-width: 700px; margin: 0 auto; text-align: center; }
     .artist__eyebrow { margin: 0 0 20px; font-size: 10.5px; letter-spacing: .42em; text-indent: .42em; color: var(--ink-3); }
+    .artist__portrait {
+      width: clamp(120px, 11vw, 150px); margin: 0 auto 30px; padding: 7px;
+      background: #ffffff; border: 1px solid rgba(22, 22, 22, .07);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 16px 34px -20px rgba(0, 0, 0, .28), 0 3px 9px rgba(0, 0, 0, .05);
+    }
+    .artist__portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; background: #e9e6e0; }
     .artist h2 {
       margin: 0; font-family: var(--serif); font-weight: 400;
       font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: .2em; text-indent: .2em;
@@ -420,14 +459,17 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 1240px) {
       .header-inner { height: auto; flex-wrap: wrap; gap: 2px 20px; padding-top: 12px; }
-      .site-nav {
-        width: 100%; overflow-x: auto; gap: 20px; font-size: 12.5px;
-        padding: 2px 0 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      .site-nav { width: 100%; display: block; }
+      .nav-toggle { display: none; }
+      .nav-menu {
+        position: static; width: 100%; display: flex; overflow-x: auto; column-gap: 0; gap: 20px; font-size: 12.5px;
+        padding: 2px 0 10px; background: transparent; border: 0; box-shadow: none;
+        opacity: 1; visibility: visible; transform: none; transition: none;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
       }
-      .site-nav::-webkit-scrollbar { display: none; }
-      .site-nav a { padding: 4px 0; }
-      .site-nav a::after { bottom: -1px; }
-      .nav-divider { display: none; }
+      .nav-menu::-webkit-scrollbar { display: none; }
+      .nav-menu a { padding: 4px 0; border-bottom: 0; flex: 0 0 auto; }
+      .nav-menu a::after { display: block; bottom: -1px; }
       .chapter { scroll-margin-top: 96px; }
       .artist { scroll-margin-top: 96px; }
       #galleries, .prologue, #top { scroll-margin-top: 100px; }
@@ -468,6 +510,7 @@
       .hero__title { letter-spacing: .06em; text-indent: .06em; }
       .hero__meta { letter-spacing: .08em; }
       .site-footer__inner { justify-content: center; text-align: center; }
+      .artist__portrait { width: 116px; margin-bottom: 24px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -486,7 +529,12 @@
       <a class="brand" href="#top" aria-label="어쩌면… 스쳐 지나쳤을지도 모를 — 맨 위로">
         어쩌면… 스쳐 지나쳤을지도 모를 <small>2026</small>
       </a>
-      <nav class="site-nav" aria-label="전시 부 및 작가 소개">
+      <nav class="site-nav" id="site-nav" aria-label="전시 부 및 작가 소개">
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+          <span class="nav-toggle__label" id="nav-toggle-label">전시 부 목차</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-menu" id="nav-menu">
           <a href="#part-1" data-nav="part-1"><span class="nav-roman">I.</span> 파도의 숨</a>
           <a href="#part-2" data-nav="part-2"><span class="nav-roman">II.</span> 항구의 황혼</a>
           <a href="#part-3" data-nav="part-3"><span class="nav-roman">III.</span> 도시의 빛과 유리</a>
@@ -494,8 +542,18 @@
           <a href="#part-5" data-nav="part-5"><span class="nav-roman">V.</span> 부서지는 물보라</a>
           <a href="#part-6" data-nav="part-6"><span class="nav-roman">VI.</span> 노을과 하늘</a>
           <a href="#part-7" data-nav="part-7"><span class="nav-roman">VII.</span> 불 켜지는 저녁</a>
-          <span class="nav-divider" aria-hidden="true"></span>
+          <a href="#part-8" data-nav="part-8"><span class="nav-roman">VIII.</span> 하늘의 시간</a>
+          <a href="#part-9" data-nav="part-9"><span class="nav-roman">IX.</span> 해 질 녘의 도시</a>
+          <a href="#part-10" data-nav="part-10"><span class="nav-roman">X.</span> 물의 결</a>
+          <a href="#part-11" data-nav="part-11"><span class="nav-roman">XI.</span> 항구의 낮</a>
+          <a href="#part-12" data-nav="part-12"><span class="nav-roman">XII.</span> 흑백 항구</a>
+          <a href="#part-13" data-nav="part-13"><span class="nav-roman">XIII.</span> 서울, 위에서</a>
+          <a href="#part-14" data-nav="part-14"><span class="nav-roman">XIV.</span> 도시의 결</a>
+          <a href="#part-15" data-nav="part-15"><span class="nav-roman">XV.</span> 정원과 숲의 빛</a>
+          <a href="#part-16" data-nav="part-16"><span class="nav-roman">XVI.</span> 부산 광안리의 오후</a>
+          <a href="#part-17" data-nav="part-17"><span class="nav-roman">XVII.</span> 해 진 뒤의 등불</a>
           <a href="#artist" data-nav="artist">작가 소개</a>
+        </div>
       </nav>
     </div>
   </header>
@@ -513,9 +571,9 @@
       <a class="hero__cta" href="#galleries">전시장 둘러보기 <span aria-hidden="true">↓</span></a>
     </section>
 
-    <section class="prologue" aria-label="서문">
-      <p class="prologue__label">서문 · PROLOGUE</p>
-      <p class="prologue__text">빛은 오래 머물지 않는다. 파도 위에 잠시 내려앉고, 유리창에 부딪혀 부서지고, 모래밭 위에 길게 누웠다가 저녁과 함께 사라진다. 스쳐 지나쳤을지도 모를 그 순간들을 붙잡은 서른아홉 장의 사진을, 일곱 개의 장면으로 이어 놓은 온라인 전시 《어쩌면… 스쳐 지나쳤을지도 모를》.</p>
+    <section class="prologue" aria-label="사진전 소개">
+      <p class="prologue__label">사진전 소개 · PROLOGUE</p>
+      <p class="prologue__text">카메라를 들면 희한하게 평소에는 스쳐 지나갈지도 모를 것들이 의미 있게 다가옵니다. 평범했던 것들을 특별하게 대하려 카메라를 들었습니다.</p>
     </section>
 
     <nav class="chapter-index" id="galleries" aria-label="전시 부 바로가기">
@@ -553,6 +611,56 @@
         <span class="chapter-card__num" aria-hidden="true">VII</span>
         <span class="chapter-card__title">불 켜지는 저녁</span>
         <span class="chapter-card__meta">4점 · Evening Lights</span>
+      </a>
+      <a class="chapter-card" href="#part-8">
+        <span class="chapter-card__num" aria-hidden="true">VIII</span>
+        <span class="chapter-card__title">하늘의 시간</span>
+        <span class="chapter-card__meta">12점 · Hours of the Sky</span>
+      </a>
+      <a class="chapter-card" href="#part-9">
+        <span class="chapter-card__num" aria-hidden="true">IX</span>
+        <span class="chapter-card__title">해 질 녘의 도시</span>
+        <span class="chapter-card__meta">10점 · City at Dusk</span>
+      </a>
+      <a class="chapter-card" href="#part-10">
+        <span class="chapter-card__num" aria-hidden="true">X</span>
+        <span class="chapter-card__title">물의 결</span>
+        <span class="chapter-card__meta">15점 · The Grain of Water</span>
+      </a>
+      <a class="chapter-card" href="#part-11">
+        <span class="chapter-card__num" aria-hidden="true">XI</span>
+        <span class="chapter-card__title">항구의 낮</span>
+        <span class="chapter-card__meta">9점 · Harbor by Day</span>
+      </a>
+      <a class="chapter-card" href="#part-12">
+        <span class="chapter-card__num" aria-hidden="true">XII</span>
+        <span class="chapter-card__title">흑백 항구</span>
+        <span class="chapter-card__meta">3점 · Harbor in Black and White</span>
+      </a>
+      <a class="chapter-card" href="#part-13">
+        <span class="chapter-card__num" aria-hidden="true">XIII</span>
+        <span class="chapter-card__title">서울, 위에서</span>
+        <span class="chapter-card__meta">7점 · Seoul from Above</span>
+      </a>
+      <a class="chapter-card" href="#part-14">
+        <span class="chapter-card__num" aria-hidden="true">XIV</span>
+        <span class="chapter-card__title">도시의 결</span>
+        <span class="chapter-card__meta">13점 · The Grain of the City</span>
+      </a>
+      <a class="chapter-card" href="#part-15">
+        <span class="chapter-card__num" aria-hidden="true">XV</span>
+        <span class="chapter-card__title">정원과 숲의 빛</span>
+        <span class="chapter-card__meta">11점 · Light in the Garden and Forest</span>
+      </a>
+      <a class="chapter-card" href="#part-16">
+        <span class="chapter-card__num" aria-hidden="true">XVI</span>
+        <span class="chapter-card__title">부산 광안리의 오후</span>
+        <span class="chapter-card__meta">13점 · Afternoon at Gwangalli</span>
+      </a>
+      <a class="chapter-card" href="#part-17">
+        <span class="chapter-card__num" aria-hidden="true">XVII</span>
+        <span class="chapter-card__title">해 진 뒤의 등불</span>
+        <span class="chapter-card__meta">4점 · Lamps After Dusk</span>
       </a>
     </nav>
 
@@ -1030,17 +1138,1114 @@
       </div>
     </section>
 
+
+    <section class="chapter chapter--soft" id="part-8" aria-labelledby="part-8-title">
+      <header class="chapter-head">
+        <p class="chapter-head__num">PART VIII</p>
+        <h2 id="part-8-title">하늘의 시간</h2>
+        <p class="chapter-head__en">Hours of the Sky</p>
+        <span class="chapter-head__rule" aria-hidden="true"></span>
+        <p class="chapter-head__intro">해가 지기 전 하늘은 한 가지 색으로 머물지 않는다. 푸른 하늘에 구름 한 점 떠 있다가, 붉은 기가 번지고, 보랏빛으로 식어 간다. 고개를 들면 매일 다른 하늘이 오늘의 얼굴로 서 있다. 열두 장면으로 하늘의 시간을 좇았다.</p>
+      </header>
+      <div class="gallery">
+        <figure class="work" id="work-40" data-part="VIII. 하늘의 시간">
+          <button class="work__open" type="button" data-index="39" aria-label="No. 40 하늘을 가른 비행기 — 크게 보기">
+            <span class="frame"><img src="photos/40.jpg" width="1200" height="1800" alt="옅은 구름이 흩어진 푸른 하늘을 가로지르는 비행기 실루엣" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 40</span>
+            <h3 class="work__title">하늘을 가른 비행기</h3>
+            <p class="work__text">옅은 구름이 흩어진 푸른 하늘, 비행기 한 대가 작게 지나간다. 어디로 가는지는 하늘만 안다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-41" data-part="VIII. 하늘의 시간">
+          <button class="work__open" type="button" data-index="40" aria-label="No. 41 분홍 구름 한 점 — 크게 보기">
+            <span class="frame"><img src="photos/41.jpg" width="1800" height="1200" alt="넓은 푸른 하늘 가운데 분홍빛으로 물든 구름 한 점" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 41</span>
+            <h3 class="work__title">분홍 구름 한 점</h3>
+            <p class="work__text">넓은 푸른 하늘에 분홍빛 구름 한 점이 떠 있다. 다른 구름도 없이, 그저 그 한 점만 제 색을 지킨다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-42" data-part="VIII. 하늘의 시간">
+          <button class="work__open" type="button" data-index="41" aria-label="No. 42 깃털 같은 노을 — 크게 보기">
+            <span class="frame"><img src="photos/42.jpg" width="1200" height="1800" alt="푸른 하늘 위로 오렌지빛 구름이 깃털처럼 길게 번진 노을" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 42</span>
+            <h3 class="work__title">깃털 같은 노을</h3>
+            <p class="work__text">오렌지빛 구름이 깃털을 펼친 것처럼 하늘을 가로지른다. 해가 막 저물기 시작한 순간이다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-43" data-part="VIII. 하늘의 시간">
+          <button class="work__open" type="button" data-index="42" aria-label="No. 43 노을이 타는 하늘 — 크게 보기">
+            <span class="frame"><img src="photos/43.jpg" width="1200" height="1800" alt="어두운 지붕 위로 붉은 기둥 같은 구름이 길게 번진 노을 하늘" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 43</span>
+            <h3 class="work__title">노을이 타는 하늘</h3>
+            <p class="work__text">지붕 아래로 해가 진 뒤, 하늘은 한참 동안 주황빛 획으로 타오른다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-44" data-part="VIII. 하늘의 시간">
+          <button class="work__open" type="button" data-index="43" aria-label="No. 44 소나무 위의 노을 — 크게 보기">
+            <span class="frame"><img src="photos/44.jpg" width="1200" height="1800" alt="소나무 가지 실루엣 뒤로 핑크빛과 주황빛이 번진 노을 하늘" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 44</span>
+            <h3 class="work__title">소나무 위의 노을</h3>
+            <p class="work__text">소나무 가지가 검게 선 위로 분홍과 주황이 번진다. 나무 뒤로 해가 지고 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-45" data-part="VIII. 하늘의 시간">
+          <button class="work__open" type="button" data-index="44" aria-label="No. 45 지붕 위로 번지는 하늘 — 크게 보기">
+            <span class="frame"><img src="photos/45.jpg" width="1800" height="1200" alt="어두운 지붕 실루엣 위로 오렌지빛과 푸른빛 구름이 길게 뻗은 노을" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 45</span>
+            <h3 class="work__title">지붕 위로 번지는 하늘</h3>
+            <p class="work__text">낮게 깔린 지붕들이 검게 멈춘 자리 위로, 하늘은 오렌지빛 줄무늬를 끝까지 펼쳐 놓았다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-46" data-part="VIII. 하늘의 시간">
+          <button class="work__open" type="button" data-index="45" aria-label="No. 46 줄무늬 하늘 — 크게 보기">
+            <span class="frame"><img src="photos/46.jpg" width="1800" height="1200" alt="회색과 주황빛 구름이 가로로 길게 겹친 하늘" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 46</span>
+            <h3 class="work__title">줄무늬 하늘</h3>
+            <p class="work__text">구름이 회색과 주황의 띠로 길게 겹쳐 있다. 바람이 쓸고 간 자국 같다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-47" data-part="VIII. 하늘의 시간">
+          <button class="work__open" type="button" data-index="46" aria-label="No. 47 건물 위의 하늘 — 크게 보기">
+            <span class="frame"><img src="photos/47.jpg" width="1800" height="1200" alt="어두운 건물과 나무 실루엣 위로 파란 하늘과 오렌지빛 노을 띠가 겹친 모습" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 47</span>
+            <h3 class="work__title">건물 위의 하늘</h3>
+            <p class="work__text">지붕 위로 솟은 나뭇가지들과 낮게 선 건물 위로, 하늘은 파랑과 주황을 나란히 얹었다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-48" data-part="VIII. 하늘의 시간">
+          <button class="work__open" type="button" data-index="47" aria-label="No. 48 노을의 결 — 크게 보기">
+            <span class="frame"><img src="photos/48.jpg" width="1200" height="1800" alt="아파트 실루엣 위로 오렌지빛 구름이 사선으로 길게 번진 노을" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 48</span>
+            <h3 class="work__title">노을의 결</h3>
+            <p class="work__text">주황빛 구름이 아래에서 위로 사선을 그리며 번진다. 서쪽 하늘이 저녁의 결을 보여 준다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-49" data-part="VIII. 하늘의 시간">
+          <button class="work__open" type="button" data-index="48" aria-label="No. 49 해가 누운 자리 — 크게 보기">
+            <span class="frame"><img src="photos/49.jpg" width="1200" height="1800" alt="건물 실루엣 뒤로 주황빛 노을이 하늘에 길게 번진 풍경" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 49</span>
+            <h3 class="work__title">해가 누운 자리</h3>
+            <p class="work__text">건물 지붕 너머로 해가 내려앉은 자리에서 주황빛이 하늘 가득 퍼져 나간다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-50" data-part="VIII. 하늘의 시간">
+          <button class="work__open" type="button" data-index="49" aria-label="No. 50 보랏빛과 주황빛 사이 — 크게 보기">
+            <span class="frame"><img src="photos/50.jpg" width="1200" height="1800" alt="보랏빛 구름과 주황빛 노을이 나뉜 하늘 아래 어두운 나무와 건물 실루엣" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 50</span>
+            <h3 class="work__title">보랏빛과 주황빛 사이</h3>
+            <p class="work__text">위쪽은 보랏빛으로 가라앉고 아래쪽은 주황빛으로 타오른다. 하늘은 그 사이에서 저녁을 완성한다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-51" data-part="VIII. 하늘의 시간">
+          <button class="work__open" type="button" data-index="50" aria-label="No. 51 지붕 끝의 노을 — 크게 보기">
+            <span class="frame"><img src="photos/51.jpg" width="1200" height="1800" alt="어두운 지붕 꼭대기 위로 핑크빛 구름이 길게 걸린 저녁 하늘" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 51</span>
+            <h3 class="work__title">지붕 끝의 노을</h3>
+            <p class="work__text">지붕 꼭대기 위로 분홍빛과 파란빛이 가로로 길게 걸려 있다. 고개만 들면 하늘은 그렇게 저문다.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="part-9" aria-labelledby="part-9-title">
+      <header class="chapter-head">
+        <p class="chapter-head__num">PART IX</p>
+        <h2 id="part-9-title">해 질 녘의 도시</h2>
+        <p class="chapter-head__en">City at Dusk</p>
+        <span class="chapter-head__rule" aria-hidden="true"></span>
+        <p class="chapter-head__intro">해가 넘어가는 시간, 도시는 하늘을 거울처럼 받아 낸다. 골목과 큰길, 아파트와 빌딩 위로 같은 노을이 다르게 내려앉는다. 문 너머와 창틀 너머, 기둥 사이로 저녁을 들여다본 열 장면.</p>
+      </header>
+      <div class="gallery">
+        <figure class="work" id="work-52" data-part="IX. 해 질 녘의 도시">
+          <button class="work__open" type="button" data-index="51" aria-label="No. 52 어린이보호구역의 노을 — 크게 보기">
+            <span class="frame"><img src="photos/52.jpg" width="1200" height="1800" alt="십자가와 전봇줄, 어린이보호구역 표지판이 노을 진 하늘에 실루엣으로 선 풍경" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 52</span>
+            <h3 class="work__title">어린이보호구역의 노을</h3>
+            <p class="work__text">십자가와 전봇줄이 검게 선 위로 하늘은 노랗게 물들어 간다. 어린이보호구역 표지판도 함께 저물어 간다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-53" data-part="IX. 해 질 녘의 도시">
+          <button class="work__open" type="button" data-index="52" aria-label="No. 53 분홍 구름 아래 귀갓길 — 크게 보기">
+            <span class="frame"><img src="photos/53.jpg" width="1200" height="1800" alt="분홍빛 구름이 가득한 하늘 아래 아파트와 차들이 늘어선 도시 도로" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 53</span>
+            <h3 class="work__title">분홍 구름 아래 귀갓길</h3>
+            <p class="work__text">분홍빛 구름이 도시 위에 낮게 깔린다. 차들이 헤드라이트를 켜며 집으로 향한다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-54" data-part="IX. 해 질 녘의 도시">
+          <button class="work__open" type="button" data-index="53" aria-label="No. 54 노을로 이어지는 길 — 크게 보기">
+            <span class="frame"><img src="photos/54.jpg" width="1200" height="1800" alt="노란 중앙선이 있는 곧은 도로가 보랏빛 노을 하늘로 이어지는 풍경" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 54</span>
+            <h3 class="work__title">노을로 이어지는 길</h3>
+            <p class="work__text">노란 중앙선을 따라 길이 곧게 뻗어 저녁 하늘로 이어진다. 도시의 끝에서 해가 지고 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-55" data-part="IX. 해 질 녘의 도시">
+          <button class="work__open" type="button" data-index="54" aria-label="No. 55 아파트 위의 분홍 — 크게 보기">
+            <span class="frame"><img src="photos/55.jpg" width="1200" height="1800" alt="아파트 건물 실루엣 위로 분홍빛과 보랏빛 구름이 길게 번진 노을 하늘" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 55</span>
+            <h3 class="work__title">아파트 위의 분홍</h3>
+            <p class="work__text">아파트 계단실 꼭대기 위로 분홍빛 노을 띠가 길게 얹혀 있다. 도시의 저녁은 그렇게 이어진다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-56" data-part="IX. 해 질 녘의 도시">
+          <button class="work__open" type="button" data-index="55" aria-label="No. 56 노을을 받은 빌딩 — 크게 보기">
+            <span class="frame"><img src="photos/56.jpg" width="1200" height="1800" alt="보랏빛 저녁 하늘 아래 금빛 노을을 받은 빌딩들" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 56</span>
+            <h3 class="work__title">노을을 받은 빌딩</h3>
+            <p class="work__text">보랏빛 하늘 아래, 빌딩의 창 하나하나가 금빛으로 남아 있다. 해의 마지막 빛이 벽에 걸린 것이다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-57" data-part="IX. 해 질 녘의 도시">
+          <button class="work__open" type="button" data-index="56" aria-label="No. 57 문 너머의 저녁 — 크게 보기">
+            <span class="frame"><img src="photos/57.jpg" width="1200" height="1800" alt="어두운 실내 창문 너머로 보이는 노을과 지붕 꼭대기 실루엣, 바닥에 비친 빛" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 57</span>
+            <h3 class="work__title">문 너머의 저녁</h3>
+            <p class="work__text">어둠 속 창틀 너머로 노을이 걸려 있다. 바닥에 고인 물이 그 빛을 받아 한 겹 더 번뜩인다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-58" data-part="IX. 해 질 녘의 도시">
+          <button class="work__open" type="button" data-index="57" aria-label="No. 58 기둥 사이의 노을 — 크게 보기">
+            <span class="frame"><img src="photos/58.jpg" width="1800" height="1200" alt="어두운 기둥 사이로 노을 진 하늘과 지붕 장식 실루엣이 보이는 풍경" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 58</span>
+            <h3 class="work__title">기둥 사이의 노을</h3>
+            <p class="work__text">기둥과 기둥 사이로 노을이 액자처럼 끼어 있다. 지붕 위 장식이 검게 그 안에 서 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-59" data-part="IX. 해 질 녘의 도시">
+          <button class="work__open" type="button" data-index="58" aria-label="No. 59 창틀에 걸린 저녁 — 크게 보기">
+            <span class="frame"><img src="photos/59.jpg" width="1800" height="1200" alt="어두운 창틀 사이로 보이는 노을 지는 도시 스카이라인" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 59</span>
+            <h3 class="work__title">창틀에 걸린 저녁</h3>
+            <p class="work__text">어두운 창틀이 도시의 저녁을 한 폭의 그림처럼 잘라 놓았다. 해가 지는 도시가 그 안에 담겼다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-60" data-part="IX. 해 질 녘의 도시">
+          <button class="work__open" type="button" data-index="59" aria-label="No. 60 언덕 위의 세 사람 — 크게 보기">
+            <span class="frame"><img src="photos/60.jpg" width="1200" height="1800" alt="노을 진 하늘 아래 어두운 언덕 위에 나란히 선 세 사람의 실루엣" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 60</span>
+            <h3 class="work__title">언덕 위의 세 사람</h3>
+            <p class="work__text">노을이 번진 하늘 아래, 세 사람이 어두운 언덕에 나란히 서 있다. 말없이 서쪽을 바라보는 것 같다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-61" data-part="IX. 해 질 녘의 도시">
+          <button class="work__open" type="button" data-index="60" aria-label="No. 61 호수에 내려앉은 해 — 크게 보기">
+            <span class="frame"><img src="photos/61.jpg" width="1200" height="1800" alt="산등성이에 걸린 해와 그 빛이 길게 비친 호수" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 61</span>
+            <h3 class="work__title">호수에 내려앉은 해</h3>
+            <p class="work__text">산등성이 위로 해가 내려앉자 호수 위에 금빛 길이 길게 열린다. 하루의 마지막 빛이 물 위에 머문다.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter chapter--soft" id="part-10" aria-labelledby="part-10-title">
+      <header class="chapter-head">
+        <p class="chapter-head__num">PART X</p>
+        <h2 id="part-10-title">물의 결</h2>
+        <p class="chapter-head__en">The Grain of Water</p>
+        <span class="chapter-head__rule" aria-hidden="true"></span>
+        <p class="chapter-head__intro">물은 같은 모습으로 있지 않는다. 젖은 바위 위로 스며들고, 낮은 바위에 부서지고, 잔잔히 수평을 그리다가, 얕은 곳에서는 돌멩이 하나하나를 비춘다. 바다와 강물의 결을 가까이에서 들여다본 열다섯 장면.</p>
+      </header>
+      <div class="gallery">
+        <figure class="work" id="work-62" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="61" aria-label="No. 62 젖은 바위의 빛 — 크게 보기">
+            <span class="frame"><img src="photos/62.jpg" width="1200" height="1800" alt="젖은 검은 바위와 해초, 웅덩이에 맺힌 햇빛" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 62</span>
+            <h3 class="work__title">젖은 바위의 빛</h3>
+            <p class="work__text">물이 빠져나간 바위 위로 햇빛이 맺혀 반짝인다. 해초와 물기가 남긴 자리가 작은 바다처럼 보인다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-63" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="62" aria-label="No. 63 바위에 스민 색 — 크게 보기">
+            <span class="frame"><img src="photos/63.jpg" width="1200" height="1800" alt="물에 젖은 어두운 바위와 해초가 보랏빛과 푸른빛을 띠는 가까운 풍경" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 63</span>
+            <h3 class="work__title">바위에 스민 색</h3>
+            <p class="work__text">젖은 바위의 갈라진 틈마다 보랏빛과 푸른빛이 스며 있다. 바다는 이렇게 조용히 색을 남긴다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-64" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="63" aria-label="No. 64 모래와 계단 — 크게 보기">
+            <span class="frame"><img src="photos/64.jpg" width="1200" height="1800" alt="모래사장과 낡은 콘크리트 계단이 바닷물과 만나는 풍경" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 64</span>
+            <h3 class="work__title">모래와 계단</h3>
+            <p class="work__text">모래사장 끝, 오래된 계단이 물가로 이어진다. 짙푸른 물결이 계단 곁으로 밀려든다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-65" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="64" aria-label="No. 65 모래톱 너머 — 크게 보기">
+            <span class="frame"><img src="photos/65.jpg" width="1200" height="1800" alt="모래톱 너머 짙은 바다와 모래톱 안쪽의 잔잔한 물이 나뉜 풍경" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 65</span>
+            <h3 class="work__title">모래톱 너머</h3>
+            <p class="work__text">모래톱이 바다를 반으로 갈라 놓았다. 너머에는 짙푸른 바다, 안쪽에는 하늘빛을 담은 고요한 물.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-66" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="65" aria-label="No. 66 낮은 바위에 부서지는 물 — 크게 보기">
+            <span class="frame"><img src="photos/66.jpg" width="1800" height="1092" alt="바다 위로 낮게 드러난 검은 바위들에 부딪혀 하얗게 부서지는 푸른 파도" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 66</span>
+            <h3 class="work__title">낮은 바위에 부서지는 물</h3>
+            <p class="work__text">낮게 누운 검은 바위들 위로 푸른 물결이 부딪혀 하얗게 흩어진다. 멀리서 보면 파도는 그냥 길을 지나간다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-67" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="66" aria-label="No. 67 바위를 넘어선 물보라 — 크게 보기">
+            <span class="frame"><img src="photos/67.jpg" width="1200" height="1800" alt="검은 바위에 부딪혀 햇빛 속에서 하얗게 흩어지는 물보라" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 67</span>
+            <h3 class="work__title">바위를 넘어선 물보라</h3>
+            <p class="work__text">물결이 검은 바위를 넘어서며 햇빛을 등에 진 물보라를 흩뿌린다. 가까이서 보면 파도는 매 순간 다르게 부서진다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-68" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="67" aria-label="No. 68 부서지기 직전 — 크게 보기">
+            <span class="frame"><img src="photos/68.jpg" width="1158" height="1800" alt="청록빛 파도가 고개를 들어 하얀 거품을 일으키는 순간" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 68</span>
+            <h3 class="work__title">부서지기 직전</h3>
+            <p class="work__text">파도가 고개를 들며 하얀 거품을 일으킨다. 청록과 하양이 엇갈리는 가장 눈부신 순간.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-69" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="68" aria-label="No. 69 푸른 수평 — 크게 보기">
+            <span class="frame"><img src="photos/69.jpg" width="1800" height="1185" alt="넓은 푸른 바다 위로 흰 물결 한 줄이 가로로 지나가는 모습" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 69</span>
+            <h3 class="work__title">푸른 수평</h3>
+            <p class="work__text">짙푸른 물 위로 흰 물결 한 줄이 낮게 지나간다. 바다의 수평선은 멀리서 천천히 움직인다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-70" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="69" aria-label="No. 70 물결의 자리 — 크게 보기">
+            <span class="frame"><img src="photos/70.jpg" width="1800" height="1200" alt="청록빛 바다 표면에 바람이 일으킨 잔물결" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 70</span>
+            <h3 class="work__title">물결의 자리</h3>
+            <p class="work__text">연한 청록빛 물결이 바람을 따라 촘촘히 잔물결을 일으킨다. 아무것도 없는 물이 한 폭의 무늬가 된다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-71" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="70" aria-label="No. 71 푸른 물의 층 — 크게 보기">
+            <span class="frame"><img src="photos/71.jpg" width="1200" height="1800" alt="짙푸른 색에서 연한 하늘색까지 층을 이룬 바다 물결" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 71</span>
+            <h3 class="work__title">푸른 물의 층</h3>
+            <p class="work__text">짙은 쪽빛에서 연한 하늘빛까지, 물이 층을 지어 번진다. 물결 하나하나가 빛을 달리 받는다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-72" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="71" aria-label="No. 72 빛이 흔드는 물 — 크게 보기">
+            <span class="frame"><img src="photos/72.jpg" width="1200" height="1800" alt="햇빛에 반짝이는 청록빛 잔물결과 물 아래 검은 바위" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 72</span>
+            <h3 class="work__title">빛이 흔드는 물</h3>
+            <p class="work__text">햇빛이 잔물결에 부서져 반짝인다. 물밑에 누운 바윗돌 하나가 그 빛을 받고 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-73" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="72" aria-label="No. 73 얕은 물속의 돌 — 크게 보기">
+            <span class="frame"><img src="photos/73.jpg" width="1200" height="1800" alt="맑고 얕은 물속에 잠긴 자갈과 바위가 빛에 일렁이는 모습" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 73</span>
+            <h3 class="work__title">얕은 물속의 돌</h3>
+            <p class="work__text">발밑으로 맑은 물이 흐른다. 물속의 돌멩이들이 빛을 굴절시켜 제각기 다른 무늬로 흔들린다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-74" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="73" aria-label="No. 74 초록 위, 푸른 아래 — 크게 보기">
+            <span class="frame"><img src="photos/74.jpg" width="1200" height="1800" alt="초록빛 수면 위와 짙푸른 물속을 작은 물고기들이 오가는 모습" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 74</span>
+            <h3 class="work__title">초록 위, 푸른 아래</h3>
+            <p class="work__text">수면 위로는 초록빛이 일고, 그 아래로는 짙푸른 물이 깊다. 작은 물고기들이 두 빛 사이를 오간다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-75" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="74" aria-label="No. 75 돛배가 지나는 다리 — 크게 보기">
+            <span class="frame"><img src="photos/75.jpg" width="1800" height="1200" alt="바다 위 긴 다리 아래로 돛단배들이 지나가는 풍경" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 75</span>
+            <h3 class="work__title">돛배가 지나는 다리</h3>
+            <p class="work__text">흐린 하늘 아래 다리가 바다를 건넌다. 흰 돛단배 세 척이 그 다리 아래를 천천히 지난다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--solo" id="work-76" data-part="X. 물의 결">
+          <button class="work__open" type="button" data-index="75" aria-label="No. 76 다리 아래로 쏟아지는 물 — 크게 보기">
+            <span class="frame"><img src="photos/76.jpg" width="1200" height="1800" alt="콘크리트 다리 기둥 아래 보(물막이)로 흰 물이 쏟아지는 풍경" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 76</span>
+            <h3 class="work__title">다리 아래로 쏟아지는 물</h3>
+            <p class="work__text">다리 기둥 사이로 물이 콸콸 쏟아져 내린다. 거대한 구조물 아래에서 강은 제 소리로 흐른다.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="part-11" aria-labelledby="part-11-title">
+      <header class="chapter-head">
+        <p class="chapter-head__num">PART XI</p>
+        <h2 id="part-11-title">항구의 낮</h2>
+        <p class="chapter-head__en">Harbor by Day</p>
+        <span class="chapter-head__rule" aria-hidden="true"></span>
+        <p class="chapter-head__intro">낮의 항구는 파도보다 사람과 사물로 말한다. 밧줄과 부표, 낡은 그물틀, 배 위의 커피 한 통까지—배들이 묶여 있는 자리마다 하루의 흔적이 쌓여 있다. 바다로 나가는 사람들의 아침을 아홉 장면에 담았다.</p>
+      </header>
+      <div class="gallery">
+        <figure class="work work--wide" id="work-77" data-part="XI. 항구의 낮">
+          <button class="work__open" type="button" data-index="76" aria-label="No. 77 부둣가의 아침 — 크게 보기">
+            <span class="frame"><img src="photos/77.jpg" width="1800" height="1200" alt="푸른 하늘 아래 부두에 묶인 배들과 하얀 부표" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 77</span>
+            <h3 class="work__title">부둣가의 아침</h3>
+            <p class="work__text">파란 하늘 아래 배들이 나란히 묶여 있다. 흰 부표가 햇빛을 받아 커다랗게 빛난다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-78" data-part="XI. 항구의 낮">
+          <button class="work__open" type="button" data-index="77" aria-label="No. 78 배 한 척의 항구 — 크게 보기">
+            <span class="frame"><img src="photos/78.jpg" width="1800" height="1200" alt="청록빛 항구 물 위에 정박한 어선 한 척과 멀리 늘어선 배들" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 78</span>
+            <h3 class="work__title">배 한 척의 항구</h3>
+            <p class="work__text">오른쪽에 선 배 한 척, 너머로는 어선들이 줄지어 서 있다. 짙푸른 물빛이 항구를 조용히 채운다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-79" data-part="XI. 항구의 낮">
+          <button class="work__open" type="button" data-index="78" aria-label="No. 79 파란 난간 위의 밧줄 — 크게 보기">
+            <span class="frame"><img src="photos/79.jpg" width="1200" height="1800" alt="파란 배 난간 위에 쌓여 있는 밧줄과 장갑" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 79</span>
+            <h3 class="work__title">파란 난간 위의 밧줄</h3>
+            <p class="work__text">파란 난간 위에 굵은 밧줄이 어지럽게 감겨 있다. 흰 장갑 한 켤레가 그 옆에 놓여 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-80" data-part="XI. 항구의 낮">
+          <button class="work__open" type="button" data-index="79" aria-label="No. 80 배 위의 살림 — 크게 보기">
+            <span class="frame"><img src="photos/80.jpg" width="1200" height="1800" alt="배의 벽면에 걸린 맥심 커피 상자와 주황색 장갑, 걸어 둔 작업복" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 80</span>
+            <h3 class="work__title">배 위의 살림</h3>
+            <p class="work__text">파란 선반 위 접어 놓은 담요, 벽에 걸린 커피 믹스 한 통, 주황 장갑과 작업복. 배는 이렇게 누군가의 집이 된다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-81" data-part="XI. 항구의 낮">
+          <button class="work__open" type="button" data-index="80" aria-label="No. 81 쌓아 둔 그물틀 — 크게 보기">
+            <span class="frame"><img src="photos/81.jpg" width="1200" height="1800" alt="배 위에 가지런히 쌓아 둔 녹슨 철제 그물틀들" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 81</span>
+            <h3 class="work__title">쌓아 둔 그물틀</h3>
+            <p class="work__text">녹슨 철제 그물틀을 가지런히 쌓아 올렸다. 하늘로 뻗은 손잡이들이 오밀조밀 기대어 서 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-82" data-part="XI. 항구의 낮">
+          <button class="work__open" type="button" data-index="81" aria-label="No. 82 부두의 닻돌 — 크게 보기">
+            <span class="frame"><img src="photos/82.jpg" width="1800" height="1200" alt="밧줄이 감긴 둥근 닻돌이 놓인 부두와 잔잔히 빛나는 청록빛 물" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 82</span>
+            <h3 class="work__title">부두의 닻돌</h3>
+            <p class="work__text">부두 위에 놓인 둥근 돌에 밧줄이 묶여 있다. 물빛이 찰랑거리며 밧줄 끝을 흔들고 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-83" data-part="XI. 항구의 낮">
+          <button class="work__open" type="button" data-index="82" aria-label="No. 83 주황빛 부표들 — 크게 보기">
+            <span class="frame"><img src="photos/83.jpg" width="1800" height="1200" alt="흰 끈으로 묶여 쌓인 주황빛 부표들" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 83</span>
+            <h3 class="work__title">주황빛 부표들</h3>
+            <p class="work__text">주황빛 부표들이 흰 끈으로 묶인 채 한 무더기 쌓여 있다. 물에서 나온 색이 유독 곱다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-84" data-part="XI. 항구의 낮">
+          <button class="work__open" type="button" data-index="83" aria-label="No. 84 하얗게 쌓인 부표 — 크게 보기">
+            <span class="frame"><img src="photos/84.jpg" width="1800" height="1200" alt="그물에 담겨 쌓인 하얗고 때 묻은 부표들" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 84</span>
+            <h3 class="work__title">하얗게 쌓인 부표</h3>
+            <p class="work__text">쓰임이 닳아 회색빛이 된 부표들이 그물 안에 가득하다. 세월을 견딘 흔적이 자국마다 남아 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide work--solo" id="work-85" data-part="XI. 항구의 낮">
+          <button class="work__open" type="button" data-index="84" aria-label="No. 85 바다 위의 이랑 — 크게 보기">
+            <span class="frame"><img src="photos/85.jpg" width="1800" height="1200" alt="위에서 내려다본 푸른 바다 위에 줄지어 떠 있는 배들" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 85</span>
+            <h3 class="work__title">바다 위의 이랑</h3>
+            <p class="work__text">위에서 내려다보니 넓은 바다 위에 배들이 줄지어 밭이랑처럼 서 있다. 바다도 누군가의 일터다.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter chapter--soft" id="part-12" aria-labelledby="part-12-title">
+      <header class="chapter-head">
+        <p class="chapter-head__num">PART XII</p>
+        <h2 id="part-12-title">흑백 항구</h2>
+        <p class="chapter-head__en">Harbor in Black and White</p>
+        <span class="chapter-head__rule" aria-hidden="true"></span>
+        <p class="chapter-head__intro">색을 걷어 내면 항구의 뼈대가 보인다. 밧줄과 닻돌, 그물통, 그리고 배 위에 앉은 사람. 흑백으로 남긴 세 장면은 오히려 더 오래 남는다.</p>
+      </header>
+      <div class="gallery">
+        <figure class="work" id="work-86" data-part="XII. 흑백 항구">
+          <button class="work__open" type="button" data-index="85" aria-label="No. 86 항구의 사람 — 크게 보기">
+            <span class="frame"><img src="photos/86.jpg" width="1200" height="1800" alt="어선 위에 등을 돌리고 앉은 사람과 그 뒤로 늘어선 항구의 배들 (흑백)" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 86</span>
+            <h3 class="work__title">항구의 사람</h3>
+            <p class="work__text">어선의 돛대 사이에 한 사람이 등을 돌리고 앉아 있다. 멀리 항구의 건물과 배들이 잔뜩 늘어서 있다. 바다 사람의 잠깐의 쉼.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-87" data-part="XII. 흑백 항구">
+          <button class="work__open" type="button" data-index="86" aria-label="No. 87 그물통 — 크게 보기">
+            <span class="frame"><img src="photos/87.jpg" width="1200" height="1800" alt="밧줄에 매달려 물 위에 떠 있는 부표 두른 그물통 (흑백)" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 87</span>
+            <h3 class="work__title">그물통</h3>
+            <p class="work__text">부표를 두른 그물통이 줄에 매달려 물 위에 떠 있다. 그림자가 물결 위에 잠겨 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--solo" id="work-88" data-part="XII. 흑백 항구">
+          <button class="work__open" type="button" data-index="87" aria-label="No. 88 닻돌과 밧줄 — 크게 보기">
+            <span class="frame"><img src="photos/88.jpg" width="1200" height="1800" alt="뱃머리에 놓인 둥근 닻돌을 감싼 굵은 밧줄 (흑백)" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 88</span>
+            <h3 class="work__title">닻돌과 밧줄</h3>
+            <p class="work__text">뱃머리에서 굵은 밧줄이 둥근 닻돌을 감싸고 있다. 흑백 속에서도 밧줄의 결이 또렷하다.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="part-13" aria-labelledby="part-13-title">
+      <header class="chapter-head">
+        <p class="chapter-head__num">PART XIII</p>
+        <h2 id="part-13-title">서울, 위에서</h2>
+        <p class="chapter-head__en">Seoul from Above</p>
+        <span class="chapter-head__rule" aria-hidden="true"></span>
+        <p class="chapter-head__intro">높은 곳에서 내려다보면 서울은 선과 칸으로 그려진다. 횡단보도의 흰 줄, 도로 위의 글씨, 신호를 기다리는 차들, 그 사이를 지나는 한 사람. 오가는 사람들의 하루가 바닥에 무늬처럼 깔려 있다.</p>
+      </header>
+      <div class="gallery">
+        <figure class="work" id="work-89" data-part="XIII. 서울, 위에서">
+          <button class="work__open" type="button" data-index="88" aria-label="No. 89 버스가 모이는 교차로 — 크게 보기">
+            <span class="frame"><img src="photos/89.jpg" width="1080" height="1616" alt="위에서 내려다본 큰 사거리와 파란 버스들, 횡단보도" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 89</span>
+            <h3 class="work__title">버스가 모이는 교차로</h3>
+            <p class="work__text">큰 사거리에 파란 버스들이 줄지어 서 있다. 길 위의 흰 선들이 사람들의 동선을 또박또박 이어 놓았다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-90" data-part="XIII. 서울, 위에서">
+          <button class="work__open" type="button" data-index="89" aria-label="No. 90 붉은 길이 지나는 교차로 — 크게 보기">
+            <span class="frame"><img src="photos/90.jpg" width="1080" height="1616" alt="위에서 내려다본 횡단보도와 붉은 차로 위로 차들이 다니는 교차로" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 90</span>
+            <h3 class="work__title">붉은 길이 지나는 교차로</h3>
+            <p class="work__text">횡단보도와 붉은 차로가 십자로 엇갈린다. 차들은 흰 줄 앞에서 잠깐씩 멈춰 서 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-91" data-part="XIII. 서울, 위에서">
+          <button class="work__open" type="button" data-index="90" aria-label="No. 91 횡단보도 위의 한 사람 — 크게 보기">
+            <span class="frame"><img src="photos/91.jpg" width="832" height="1245" alt="위에서 내려다본 횡단보도 위를 가방을 들고 걷는 한 사람" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 91</span>
+            <h3 class="work__title">횡단보도 위의 한 사람</h3>
+            <p class="work__text">하얀 줄이 그어진 횡단보도를 한 사람이 가방을 들고 건넌다. 도심 한가운데, 꼭 필요한 만큼의 사람.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-92" data-part="XIII. 서울, 위에서">
+          <button class="work__open" type="button" data-index="91" aria-label="No. 92 어린이보호구역 — 크게 보기">
+            <span class="frame"><img src="photos/92.jpg" width="1080" height="1616" alt="위에서 내려다본 도로에 쓰인 &#x27;어린이보호구역&#x27; 글씨와 흰 차" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 92</span>
+            <h3 class="work__title">어린이보호구역</h3>
+            <p class="work__text">도로 위에 크게 쓰인 글씨가 위에서 보이면 더 또렷하다. 흰 차 한 대가 그 옆을 천천히 지난다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-93" data-part="XIII. 서울, 위에서">
+          <button class="work__open" type="button" data-index="92" aria-label="No. 93 천천히 — 크게 보기">
+            <span class="frame"><img src="photos/93.jpg" width="1080" height="1616" alt="위에서 내려다본 도로에 쓰인 &#x27;천천히&#x27; 글씨와 흰 차 한 대" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 93</span>
+            <h3 class="work__title">천천히</h3>
+            <p class="work__text">도로 위의 &#x27;천천히&#x27;라는 글씨 위로 차가 지나간다. 재촉하는 것처럼 보여도, 사실은 늦추라는 말.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-94" data-part="XIII. 서울, 위에서">
+          <button class="work__open" type="button" data-index="93" aria-label="No. 94 긴 길 위의 도시 — 크게 보기">
+            <span class="frame"><img src="photos/94.jpg" width="1080" height="1616" alt="위에서 내려다본 도심의 긴 도로와 차들, 멀리 보이는 산" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 94</span>
+            <h3 class="work__title">긴 길 위의 도시</h3>
+            <p class="work__text">도심 한가운데로 긴 길이 뻗어 있다. 차와 사람과 가로수가 줄지어 이어지고, 길 끝에 산이 걸려 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--solo" id="work-95" data-part="XIII. 서울, 위에서">
+          <button class="work__open" type="button" data-index="94" aria-label="No. 95 밤의 행렬 — 크게 보기">
+            <span class="frame"><img src="photos/95.jpg" width="1200" height="1800" alt="밤이 된 도로 위에 헤드라이트와 미등을 켠 차들이 빼곡한 모습" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 95</span>
+            <h3 class="work__title">밤의 행렬</h3>
+            <p class="work__text">어두워진 도로 위에 차들이 불을 켜고 길게 이어진다. 저녁이 되면 도시는 불빛으로 제 길을 그린다.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter chapter--soft" id="part-14" aria-labelledby="part-14-title">
+      <header class="chapter-head">
+        <p class="chapter-head__num">PART XIV</p>
+        <h2 id="part-14-title">도시의 결</h2>
+        <p class="chapter-head__en">The Grain of the City</p>
+        <span class="chapter-head__rule" aria-hidden="true"></span>
+        <p class="chapter-head__intro">도시는 크게만 보이지만, 가까이 대면 작은 것들이 촘촘히 짜여 있다. 유리의 격자, 주황 벽의 창, 층층이 켜지는 불, 바닥에 내려앉은 창살, 그리고 간판과 소화전 하나까지. 도시를 이루는 열세 가지 결.</p>
+      </header>
+      <div class="gallery">
+        <figure class="work" id="work-96" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="95" aria-label="No. 96 모서리의 50 — 크게 보기">
+            <span class="frame"><img src="photos/96.jpg" width="1200" height="1800" alt="건물 모서리에 붙은 50 속도 표지판과 맑은 푸른 하늘" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 96</span>
+            <h3 class="work__title">모서리의 50</h3>
+            <p class="work__text">건물 모서리에 붙은 속도 표지판이 푸른 하늘을 등지고 빛난다. 빌딩의 수직선이 하늘을 길게 가른다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-97" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="96" aria-label="No. 97 해 진 뒤의 F — 크게 보기">
+            <span class="frame"><img src="photos/97.jpg" width="1200" height="1800" alt="보랏빛과 푸른빛이 겹친 저녁 하늘 아래 &#x27;F&#x27; 간판이 보이는 건물 모서리" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 97</span>
+            <h3 class="work__title">해 진 뒤의 F</h3>
+            <p class="work__text">해가 진 뒤에도 하늘은 보랏빛으로 한참 남아 있다. 건물 모서리의 &#x27;F&#x27; 하나만이 조용히 빛을 받고 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-98" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="97" aria-label="No. 98 세 개의 빌딩, 하나의 하늘 — 크게 보기">
+            <span class="frame"><img src="photos/98.jpg" width="1080" height="1616" alt="위로 올려다본 세 개의 높은 빌딩과 맑고 푸른 하늘" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 98</span>
+            <h3 class="work__title">세 개의 빌딩, 하나의 하늘</h3>
+            <p class="work__text">흰 빌딩 두 개 사이로 푸른 유리 건물이 끼어 있다. 곧추 올려다본 하늘은 구름 한 점 없이 맑다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-99" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="98" aria-label="No. 99 구름 아래 두 건물 — 크게 보기">
+            <span class="frame"><img src="photos/99.jpg" width="938" height="1403" alt="물결처럼 굽은 유리 건물과 오래된 돌 건물, 그 위로 지나는 흰 구름" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 99</span>
+            <h3 class="work__title">구름 아래 두 건물</h3>
+            <p class="work__text">물결처럼 굽은 유리 건물과 오래된 돌 건물이 나란히 서 있다. 그 위로 커다란 흰 구름이 지나간다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-100" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="99" aria-label="No. 100 기와 지붕의 십자가 — 크게 보기">
+            <span class="frame"><img src="photos/100.jpg" width="1069" height="1600" alt="기와지붕 벽돌 건물의 박공 아래 선 나무 십자가상과 초록 나무들, 푸른 하늘" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 100</span>
+            <h3 class="work__title">기와 지붕의 십자가</h3>
+            <p class="work__text">기와지붕을 올린 벽돌 건물 정면에 나무 십자가상이 서 있다. 초록 나뭇잎 사이로 푸른 하늘이 맑다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-101" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="100" aria-label="No. 101 금빛 유리 — 크게 보기">
+            <span class="frame"><img src="photos/101.jpg" width="1079" height="1615" alt="금빛으로 반사된 유리 커튼월(건물 외벽)의 격자 무늬" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 101</span>
+            <h3 class="work__title">금빛 유리</h3>
+            <p class="work__text">해가 부딪힌 유리창들이 금빛과 검은빛 조각으로 촘촘히 나뉘어 있다. 한 채의 건물이 거대한 모자이크가 된다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-102" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="101" aria-label="No. 102 유리와 유리 사이 — 크게 보기">
+            <span class="frame"><img src="photos/102.jpg" width="1080" height="1616" alt="유리 빌딩이 다른 유리 빌딩과 하늘을 반사하며 겹쳐 보이는 모습" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 102</span>
+            <h3 class="work__title">유리와 유리 사이</h3>
+            <p class="work__text">유리가 유리를 비추고, 그 안에 다른 빌딩이 다시 비친다. 도시는 이렇게 겹겹의 창으로 서 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-103" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="102" aria-label="No. 103 주황 벽의 창들 — 크게 보기">
+            <span class="frame"><img src="photos/103.jpg" width="1080" height="1616" alt="햇빛과 그림자가 갈린 주황빛 건물 벽에 박힌 청록색 창들" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 103</span>
+            <h3 class="work__title">주황 벽의 창들</h3>
+            <p class="work__text">햇빛을 받은 주황빛 벽에 청록빛 창이 네모나게 박혀 있다. 그림자가 벽을 대각선으로 갈라 놓았다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-104" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="103" aria-label="No. 104 층층이 켜지는 저녁 — 크게 보기">
+            <span class="frame"><img src="photos/104.jpg" width="1200" height="1800" alt="해 진 뒤 유리 건물의 층마다 노란 조명과 네온 불빛이 켜진 모습" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 104</span>
+            <h3 class="work__title">층층이 켜지는 저녁</h3>
+            <p class="work__text">유리로 된 건물의 층마다 다른 불빛이 켜진다. 노란 창, 붉은 네온, 푸른 간판이 한 건물 안에서 저녁을 이룬다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-105" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="104" aria-label="No. 105 불 켜진 간판 — 크게 보기">
+            <span class="frame"><img src="photos/105.jpg" width="1019" height="1525" alt="해 진 뒤 건물 벽에 불이 켜진 맥도날드 대형 간판" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 105</span>
+            <h3 class="work__title">불 켜진 간판</h3>
+            <p class="work__text">건물 벽에 큰 간판이 불을 켰다. 햄버거 사진 아래로 저녁 하늘이 파랗게 내려앉는다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-106" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="105" aria-label="No. 106 바닥에 내려앉은 창살 — 크게 보기">
+            <span class="frame"><img src="photos/106.jpg" width="1200" height="1800" alt="금빛으로 빛나는 바닥에 창틀 그림자가 길게 드리운 모습" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 106</span>
+            <h3 class="work__title">바닥에 내려앉은 창살</h3>
+            <p class="work__text">창문으로 들어온 햇빛이 금빛 바닥 위에 길고 검은 줄을 그어 놓았다. 빛도 그림자도 한낮의 모양을 하고 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-107" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="106" aria-label="No. 107 마을의 소화전 — 크게 보기">
+            <span class="frame"><img src="photos/107.jpg" width="1200" height="1800" alt="마른 풀 사이에 선 빨간 소화전과 뒤로 보이는 시골 마을 풍경" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 107</span>
+            <h3 class="work__title">마을의 소화전</h3>
+            <p class="work__text">벽이 벗겨진 빨간 소화전이 마른 풀 사이에 서 있다. 뒤로는 조용한 마을 풍경이 흐리게 번진다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide work--solo" id="work-108" data-part="XIV. 도시의 결">
+          <button class="work__open" type="button" data-index="107" aria-label="No. 108 벽의 두 점 — 크게 보기">
+            <span class="frame"><img src="photos/108.jpg" width="1800" height="1200" alt="구멍 두 개와 금이 간 회색 콘크리트 벽의 질감" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 108</span>
+            <h3 class="work__title">벽의 두 점</h3>
+            <p class="work__text">회색 콘크리트 벽에 구멍 두 개가 나란히 뚫려 있다. 그 사이로 가느다란 금이 비스듬히 이어져 있다.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="part-15" aria-labelledby="part-15-title">
+      <header class="chapter-head">
+        <p class="chapter-head__num">PART XV</p>
+        <h2 id="part-15-title">정원과 숲의 빛</h2>
+        <p class="chapter-head__en">Light in the Garden and Forest</p>
+        <span class="chapter-head__rule" aria-hidden="true"></span>
+        <p class="chapter-head__intro">정원은 빛을 오래 붙들어 두는 곳이다. 연못 위 누각에 걸리고, 낮게 깔린 잔디와 기와 위에 내려앉고, 나뭇잎 사이로 스며든다. 숨을 고르고 걸어 다니는 동안 스치는 초록과 빛 열한 장면.</p>
+      </header>
+      <div class="gallery">
+        <figure class="work" id="work-109" data-part="XV. 정원과 숲의 빛">
+          <button class="work__open" type="button" data-index="108" aria-label="No. 109 억새의 언덕 — 크게 보기">
+            <span class="frame"><img src="photos/109.jpg" width="1200" height="1800" alt="억새가 무성한 언덕과 그 사이로 난 산책로, 가로등" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 109</span>
+            <h3 class="work__title">억새의 언덕</h3>
+            <p class="work__text">언덕을 가득 채운 억새가 바람에 흔들린다. 오솔길을 따라 낮은 가로등과 사람이 보인다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-110" data-part="XV. 정원과 숲의 빛">
+          <button class="work__open" type="button" data-index="109" aria-label="No. 110 연못가 누각 — 크게 보기">
+            <span class="frame"><img src="photos/110.jpg" width="1200" height="1800" alt="버드나무와 연못 너머로 보이는 전통 누각" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 110</span>
+            <h3 class="work__title">연못가 누각</h3>
+            <p class="work__text">버드나무 가지가 내려앉은 연못 너머로 누각이 서 있다. 물에 비친 누각마저 초록빛에 잠겨 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-111" data-part="XV. 정원과 숲의 빛">
+          <button class="work__open" type="button" data-index="110" aria-label="No. 111 정원의 물가 — 크게 보기">
+            <span class="frame"><img src="photos/111.jpg" width="1800" height="1200" alt="연못과 회랑, 들풀이 어우러진 전통 정원 풍경" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 111</span>
+            <h3 class="work__title">정원의 물가</h3>
+            <p class="work__text">연못을 둘러싼 회랑과 들풀, 작은 섬 위 나무까지. 고요한 정원의 물가가 한눈에 들어온다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-112" data-part="XV. 정원과 숲의 빛">
+          <button class="work__open" type="button" data-index="111" aria-label="No. 112 누각과 작은 폭포 — 크게 보기">
+            <span class="frame"><img src="photos/112.jpg" width="1200" height="1800" alt="초록 나무 사이로 보이는 누각과 그 아래 작은 폭포" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 112</span>
+            <h3 class="work__title">누각과 작은 폭포</h3>
+            <p class="work__text">돌계단 위 누각으로 물이 가늘게 떨어진다. 초록 사이로 고즈넉한 지붕이 하늘을 받들고 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-113" data-part="XV. 정원과 숲의 빛">
+          <button class="work__open" type="button" data-index="112" aria-label="No. 113 초록 길의 의자 — 크게 보기">
+            <span class="frame"><img src="photos/113.jpg" width="1201" height="1800" alt="키 큰 메타세쿼이아 나무들이 덮은 오솔길과 하얀 의자 두 개" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 113</span>
+            <h3 class="work__title">초록 길의 의자</h3>
+            <p class="work__text">메타세쿼이아가 하늘을 덮은 길, 그늘 끝에 하얀 의자 두 개가 놓여 있다. 누군가 앉아 쉬어 가라고.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-114" data-part="XV. 정원과 숲의 빛">
+          <button class="work__open" type="button" data-index="113" aria-label="No. 114 초록 잎 사이로 — 크게 보기">
+            <span class="frame"><img src="photos/114.jpg" width="1200" height="1800" alt="위로 올려다본 초록 나뭇잎과 가지, 그 사이로 비치는 햇빛" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 114</span>
+            <h3 class="work__title">초록 잎 사이로</h3>
+            <p class="work__text">고개를 들자 나뭇잎이 하늘을 덮고 있다. 잎 사이로 햇빛이 점점이 새어 든다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-115" data-part="XV. 정원과 숲의 빛">
+          <button class="work__open" type="button" data-index="114" aria-label="No. 115 노란 잎의 나무 — 크게 보기">
+            <span class="frame"><img src="photos/115.jpg" width="1200" height="1800" alt="어두운 숲 속에서 노랗게 물든 잎을 단 나무" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 115</span>
+            <h3 class="work__title">노란 잎의 나무</h3>
+            <p class="work__text">어두운 숲 속에서 한 나무만 노랗게 불을 켰다. 계절이 저무는 소리가 잎에서 들린다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-116" data-part="XV. 정원과 숲의 빛">
+          <button class="work__open" type="button" data-index="115" aria-label="No. 116 하늘로 뻗은 가지 — 크게 보기">
+            <span class="frame"><img src="photos/116.jpg" width="1200" height="1800" alt="연초록 잎이 돋은 나뭇가지가 푸른 하늘과 흰 구름을 배경으로 뻗은 모습" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 116</span>
+            <h3 class="work__title">하늘로 뻗은 가지</h3>
+            <p class="work__text">연초록 잎이 돋은 가지가 푸른 하늘을 향해 길게 뻗어 있다. 흰 구름이 그 뒤로 흐른다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-117" data-part="XV. 정원과 숲의 빛">
+          <button class="work__open" type="button" data-index="116" aria-label="No. 117 초록 물결 — 크게 보기">
+            <span class="frame"><img src="photos/117.jpg" width="1200" height="1800" alt="햇빛을 받아 노랗게 빛나는 초록 나뭇잎이 무리 지어 겹친 모습" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 117</span>
+            <h3 class="work__title">초록 물결</h3>
+            <p class="work__text">햇빛을 받은 나뭇잎들이 물결처럼 잔뜩 겹쳐 있다. 그 포개진 사이로 바람이 지나간다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-118" data-part="XV. 정원과 숲의 빛">
+          <button class="work__open" type="button" data-index="117" aria-label="No. 118 기와 위로 쏟아지는 해 — 크게 보기">
+            <span class="frame"><img src="photos/118.jpg" width="1063" height="1591" alt="나뭇가지 사이로 비치는 햇빛과 기와 담장" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 118</span>
+            <h3 class="work__title">기와 위로 쏟아지는 해</h3>
+            <p class="work__text">담장 기와 위로 햇빛이 쏟아져 내린다. 나뭇가지 사이의 해가 별처럼 반짝인다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--tall work--solo" id="work-119" data-part="XV. 정원과 숲의 빛">
+          <button class="work__open" type="button" data-index="118" aria-label="No. 119 해를 품은 나무 — 크게 보기">
+            <span class="frame"><img src="photos/119.jpg" width="1012" height="1800" alt="잎이 진 키 큰 나무에 걸린 해와 땅에 길게 드리운 그림자" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 119</span>
+            <h3 class="work__title">해를 품은 나무</h3>
+            <p class="work__text">잎이 진 나무 끝에 해가 걸려 반짝인다. 긴 그림자가 바닥에 길게 누워 있다.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter chapter--soft" id="part-16" aria-labelledby="part-16-title">
+      <header class="chapter-head">
+        <p class="chapter-head__num">PART XVI</p>
+        <h2 id="part-16-title">부산 광안리의 오후</h2>
+        <p class="chapter-head__en">Afternoon at Gwangalli</p>
+        <span class="chapter-head__rule" aria-hidden="true"></span>
+        <p class="chapter-head__intro">오후의 광안리 바다는 바다를 앞에 두고 사람들을 내려놓는다. 노란 의자에 나란히 앉은 두 사람, 파라솔 아래 멈춰 선 한 사람, 다리를 향해 걸어가는 발걸음. 광안대교가 긴 숨을 고르며 그 뒤에 누워 있다. 열세 장면의 부산.</p>
+      </header>
+      <div class="gallery">
+        <figure class="work work--wide" id="work-120" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="119" aria-label="No. 120 광안리 해변 — 크게 보기">
+            <span class="frame"><img src="photos/120.jpg" width="1800" height="1200" alt="넓은 광안리 해변과 사람들, 뒤로 보이는 고층 건물들" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 120</span>
+            <h3 class="work__title">광안리 해변</h3>
+            <p class="work__text">넓은 모래밭 위로 사람들이 저마다의 속도로 흩어져 있다. 뒤로는 고층 아파트와 호텔들이 높이 솟아 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-121" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="120" aria-label="No. 121 호텔 앞 해변 — 크게 보기">
+            <span class="frame"><img src="photos/121.jpg" width="1800" height="1200" alt="광안리 해변 뒤로 늘어선 호텔과 아파트 건물들" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 121</span>
+            <h3 class="work__title">호텔 앞 해변</h3>
+            <p class="work__text">호텔과 아파트가 줄지어 선 앞으로 해변이 길게 이어진다. 모래 위 사람들은 작게, 건물들은 높게.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-122" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="121" aria-label="No. 122 모래 위의 toot — 크게 보기">
+            <span class="frame"><img src="photos/122.jpg" width="1200" height="1800" alt="푸른 바다와 모래사장 위에 세워진 주황색 &#x27;toot&#x27; 글자 조형물" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 122</span>
+            <h3 class="work__title">모래 위의 toot</h3>
+            <p class="work__text">푸른 바다를 등지고 모래 위에 주황빛 글씨가 켜져 있다. &#x27;toot&#x27;이라는 글자만큼은 유독 환하다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-123" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="122" aria-label="No. 123 파라솔 아래 한 사람 — 크게 보기">
+            <span class="frame"><img src="photos/123.jpg" width="1200" height="1800" alt="짚 파라솔 아래 서 있는 사람과 그 뒤로 보이는 광안대교, 바다" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 123</span>
+            <h3 class="work__title">파라솔 아래 한 사람</h3>
+            <p class="work__text">짚으로 엮은 파라솔 아래 한 사람이 서서 바다를 본다. 뒤로 광안대교가 길게 걸려 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-124" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="123" aria-label="No. 124 노란 의자 두 개 — 크게 보기">
+            <span class="frame"><img src="photos/124.jpg" width="1200" height="1800" alt="짚 파라솔 아래 노란 의자에 앉은 두 사람과 광안대교" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 124</span>
+            <h3 class="work__title">노란 의자 두 개</h3>
+            <p class="work__text">노란 의자 두 개에 사람들이 나란히 앉아 있다. 광안대교의 긴 몸체가 그 뒤로 누워 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-125" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="124" aria-label="No. 125 파라솔 아래 두 사람 — 크게 보기">
+            <span class="frame"><img src="photos/125.jpg" width="1200" height="1800" alt="파라솔 아래 마주 앉은 두 사람과 멀리 보이는 광안대교" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 125</span>
+            <h3 class="work__title">파라솔 아래 두 사람</h3>
+            <p class="work__text">파라솔 그늘 안에 두 사람이 마주 앉아 있다. 하늘은 흐리고 다리는 멀리 흐릿하다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-126" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="125" aria-label="No. 126 다리를 마주 앉아 — 크게 보기">
+            <span class="frame"><img src="photos/126.jpg" width="1200" height="1800" alt="노란 의자에 앉아 바다 건너 광안대교를 바라보는 두 사람" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 126</span>
+            <h3 class="work__title">다리를 마주 앉아</h3>
+            <p class="work__text">노란 의자에 나란히 앉은 두 사람이 다리를 보고 있다. 파라솔 하나가 옆에서 그네들을 지켜 준다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-127" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="126" aria-label="No. 127 바다로 걷는 두 사람 — 크게 보기">
+            <span class="frame"><img src="photos/127.jpg" width="1200" height="1800" alt="광안리 해변 모래사장을 걸어가는 두 사람과 그 뒤 광안대교" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 127</span>
+            <h3 class="work__title">바다로 걷는 두 사람</h3>
+            <p class="work__text">두 사람이 나란히 모래를 밟으며 파도 쪽으로 걸어간다. 그 앞으로 광안대교가 바다를 가로지른다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-128" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="127" aria-label="No. 128 다리의 탑 — 크게 보기">
+            <span class="frame"><img src="photos/128.jpg" width="1200" height="1800" alt="테트라포드 위로 보이는 광안대교의 주탑과 현수교" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 128</span>
+            <h3 class="work__title">다리의 탑</h3>
+            <p class="work__text">콘크리트 테트라포드 위로 광안대교의 탑이 우뚝 서 있다. 흐린 하늘을 배경으로 다리가 길게 뻗어 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-129" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="128" aria-label="No. 129 쌍둥이 탑 앞의 바다 — 크게 보기">
+            <span class="frame"><img src="photos/129.jpg" width="1200" height="1800" alt="바다 건너 우뚝 선 두 개의 높은 탑과 앞바다 바위" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 129</span>
+            <h3 class="work__title">쌍둥이 탑 앞의 바다</h3>
+            <p class="work__text">높은 쌍둥이 탑 두 개가 바다 앞에 나란히 서 있다. 앞바다 바위 위에는 작은 새 한 마리가 앉아 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-130" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="129" aria-label="No. 130 마린시티의 저녁 — 크게 보기">
+            <span class="frame"><img src="photos/130.jpg" width="1800" height="1200" alt="저녁 푸른 빛의 부산 마린시티 고층 빌딩들과 앞바다의 배들" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 130</span>
+            <h3 class="work__title">마린시티의 저녁</h3>
+            <p class="work__text">해 질 녘 푸른 빛으로 물든 고층 빌딩들이 바다 앞에 줄지어 있다. 아래로 배들이 정박해 있다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--wide" id="work-131" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="130" aria-label="No. 131 광안대교와 원두막 — 크게 보기">
+            <span class="frame"><img src="photos/131.jpg" width="1800" height="1200" alt="광안대교와 바다, 해변의 짚 우산(원두막)들" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 131</span>
+            <h3 class="work__title">광안대교와 원두막</h3>
+            <p class="work__text">바다 위로 광안대교가 길게 걸려 있다. 모래 위 짚 우산 몇 개가 그 위로 흔들린다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work work--solo" id="work-132" data-part="XVI. 부산 광안리의 오후">
+          <button class="work__open" type="button" data-index="131" aria-label="No. 132 골목의 저녁 불빛 — 크게 보기">
+            <span class="frame"><img src="photos/132.jpg" width="1200" height="1800" alt="해 진 뒤 간판 불이 켜진 부산의 번화가 골목과 사람들" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 132</span>
+            <h3 class="work__title">골목의 저녁 불빛</h3>
+            <p class="work__text">해가 진 뒤 부산의 골목에 간판 불이 하나둘 켜진다. 사람들과 오토바이가 좁은 길을 오간다.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="part-17" aria-labelledby="part-17-title">
+      <header class="chapter-head">
+        <p class="chapter-head__num">PART XVII</p>
+        <h2 id="part-17-title">해 진 뒤의 등불</h2>
+        <p class="chapter-head__en">Lamps After Dusk</p>
+        <span class="chapter-head__rule" aria-hidden="true"></span>
+        <p class="chapter-head__intro">해가 진 뒤에도 세상은 완전히 어두워지지 않는다. 해변의 가로등, 담장 안의 불빛, 가게의 창, 길 위에 둥둥 뜬 등 하나. 누군가 켜 둔 불빛이 남아 하루를 천천히 닫아 준다.</p>
+      </header>
+      <div class="gallery">
+        <figure class="work" id="work-133" data-part="XVII. 해 진 뒤의 등불">
+          <button class="work__open" type="button" data-index="132" aria-label="No. 133 해변의 가로등 — 크게 보기">
+            <span class="frame"><img src="photos/133.jpg" width="1200" height="1800" alt="해 질 녘 해변에 서 있는 가로등과 모래 위 사람들의 실루엣" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 133</span>
+            <h3 class="work__title">해변의 가로등</h3>
+            <p class="work__text">어스름한 해변에 가로등이 서 있다. 그 아래로 사람들의 그림자가 모래 위에 길게 늘어선다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-134" data-part="XVII. 해 진 뒤의 등불">
+          <button class="work__open" type="button" data-index="133" aria-label="No. 134 담장 안의 저녁 — 크게 보기">
+            <span class="frame"><img src="photos/134.jpg" width="1200" height="1800" alt="해 진 뒤 기와집 담장 안 테라스에 불이 켜지고 사람들이 앉아 있는 모습" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 134</span>
+            <h3 class="work__title">담장 안의 저녁</h3>
+            <p class="work__text">기와집 담장 안 작은 마당에 불이 켜졌다. 하얀 울타리 너머로 사람들의 저녁이 시작된다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-135" data-part="XVII. 해 진 뒤의 등불">
+          <button class="work__open" type="button" data-index="134" aria-label="No. 135 불 켜진 가게 앞 — 크게 보기">
+            <span class="frame"><img src="photos/135.jpg" width="1200" height="1800" alt="붉은 조명이 켜진 가게 앞을 지나가는 사람의 모습" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 135</span>
+            <h3 class="work__title">불 켜진 가게 앞</h3>
+            <p class="work__text">붉은 불빛이 새어 나오는 가게 앞을 한 사람이 지나간다. 어두운 골목에 가게만 환하다.</p>
+          </figcaption>
+        </figure>
+        <figure class="work" id="work-136" data-part="XVII. 해 진 뒤의 등불">
+          <button class="work__open" type="button" data-index="135" aria-label="No. 136 둥근 등 하나 — 크게 보기">
+            <span class="frame"><img src="photos/136.jpg" width="1200" height="1800" alt="어두운 저녁 하늘 아래 건물 사이로 둥글게 빛나는 가로등" loading="lazy" decoding="async"></span>
+          </button>
+          <figcaption class="work__caption">
+            <span class="work__no">No. 136</span>
+            <h3 class="work__title">둥근 등 하나</h3>
+            <p class="work__text">어두운 저녁 하늘에 둥근 등 하나가 달처럼 떠 있다. 아래로 차 그림자가 조용히 지나간다.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
   </main>
 
   <section class="artist" id="artist" aria-labelledby="artist-title">
     <div class="artist__inner">
       <p class="artist__eyebrow">ABOUT THE ARTIST</p>
+      <figure class="artist__portrait">
+        <img src="photos/artist.jpg" width="600" height="750" alt="책장 앞에서 환하게 웃고 있는 이지혁 — 작가 프로필 사진" loading="lazy" decoding="async">
+      </figure>
       <h2 id="artist-title">이지혁</h2>
       <p class="artist__role">배우 · 영상 프로듀서</p>
       <span class="artist__rule" aria-hidden="true"></span>
       <p class="artist__bio">
-        <span>연극·영화·드라마에서 배우로 활동하며, 영상 제작사 ‘스토리팜 필름’을 운영하고 있다.</span>
-        <span>카메라 앞과 뒤를 오가며 오래 바라본 것은 언제나 빛이었다. 파도 위에 잠시 머물고, 유리창에 부딪혀 부서지고, 모래 위에 길게 누운 빛의 자리를 사진으로 기록한다.</span>
+        <span>연기를 하고, 글을 씁니다. 이렇게 카메라도 듭니다.</span>
+        <span>연기로 커리어를 시작했고, 나 자신을 찾기 위해 글을 썼습니다. 여행을 좋아하는데 그런 환경이 되지 못해 일상 속에서 여행하는 마음으로 살아가자 다짐하고 핸드폰으로 주변을 찍기 시작했습니다.</span>
+        <span>여전히 연기를 가장 사랑하고 글은 호흡이 됐으며 사진은 사랑이 되었습니다.</span>
+        <span>“스토리팜 필름”이란 영상 회사를 운영 중이고, “다행이다. 대단하지 않아서”란 책을 냈습니다.</span>
+        <span>웹드라마 “배우가 가는 길”, “그레이 데이즈”<br>다큐멘터리 “Me:터뷰”, “아이디어는 어떻게 작품이 되는가?”<br>를 연출했습니다.</span>
       </p>
       <a class="ig-link" href="https://www.instagram.com/jh_lee_photo" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
@@ -1126,22 +2331,56 @@
 
       /* ---- Scrollspy for section nav ---- */
       var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[data-nav]'));
-      var spyTargets = ['part-1', 'part-2', 'part-3', 'part-4', 'part-5', 'part-6', 'part-7', 'artist'].map(function (id) {
-        return document.getElementById(id);
+      var siteNav = document.getElementById('site-nav');
+      var navToggle = document.getElementById('nav-toggle');
+      var navToggleLabel = document.getElementById('nav-toggle-label');
+      var navDefaultLabel = navToggleLabel ? navToggleLabel.textContent : '';
+      var spyTargets = navLinks.map(function (a) {
+        return document.getElementById(a.getAttribute('data-nav'));
       }).filter(Boolean);
+
+      function setActiveNav(id) {
+        var activeText = null;
+        navLinks.forEach(function (a) {
+          if (a.getAttribute('data-nav') === id) {
+            a.setAttribute('aria-current', 'true');
+            activeText = a.textContent.replace(/\s+/g, ' ').trim();
+          } else {
+            a.removeAttribute('aria-current');
+          }
+        });
+        if (navToggleLabel) navToggleLabel.textContent = activeText || navDefaultLabel;
+      }
 
       if ('IntersectionObserver' in window && spyTargets.length) {
         var spy = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
-            var id = entry.target.id;
-            navLinks.forEach(function (a) {
-              if (a.getAttribute('data-nav') === id) a.setAttribute('aria-current', 'true');
-              else a.removeAttribute('aria-current');
-            });
+            setActiveNav(entry.target.id);
           });
         }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
         spyTargets.forEach(function (el) { spy.observe(el); });
+      }
+
+      /* ---- Chapter menu (desktop) ---- */
+      function closeNavMenu() {
+        if (!siteNav || !siteNav.classList.contains('is-open')) return;
+        siteNav.classList.remove('is-open');
+        if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (navToggle && siteNav) {
+        navToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = siteNav.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        navLinks.forEach(function (a) { a.addEventListener('click', closeNavMenu); });
+        document.addEventListener('click', function (e) {
+          if (siteNav.classList.contains('is-open') && !siteNav.contains(e.target)) closeNavMenu();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeNavMenu();
+        });
       }
 
       /* ---- Reveal works on scroll ---- */
@@ -1291,7 +2530,7 @@
 
       /* deep link support: #work-07 opens that work in the lightbox */
       function openFromHash() {
-        var m = /^#work-(\d{2})$/.exec(window.location.hash || '');
+        var m = /^#work-(\d{2,3})$/.exec(window.location.hash || '');
         if (!m) return;
         var i = works.findIndex(function (w) { return w.no === m[1]; });
         if (i >= 0) openLightbox(i);
