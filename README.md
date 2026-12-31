@@ -205,6 +205,7 @@
 ## 파일
 
 - `index.html` — 전시 페이지 (HTML·CSS·JS 한 파일, 외부 라이브러리 없음)
+- `guestbook.html` — 방명록 페이지 (전시와 같은 화이트 큐브 톤, Guestbook World 임베드)
 - `photos/01.jpg` ~ `photos/136.jpg` — 웹 최적화 사진 (긴 변 최대 1800px, JPEG quality 86 progressive, EXIF 방향 보정)
 - `photos/artist.jpg` — 작가 프로필 사진 (600×750, 4:5)
 - `og.jpg` — 카카오톡·SNS 공유용 대표 이미지 (1200×630, 히어로 사진 No. 120 「광안리 해변」에서 크롭)
@@ -227,10 +228,11 @@
   - 하단: `← 이전 전시실`(방 이름) · `↑ 로비로 돌아가기` · `다음 전시실 →`(방 이름)
 - 작품을 누르면 **풀스크린 라이트박스**로 크게 감상 — **그 방 안의 작품끼리** 좌우로 이동(`No. 75 · 3 / 18`처럼 방 안 위치 표시), 왼쪽 위에 `ROOM I · 바다`, 키보드 `←` `→`, `Esc` 닫기, 모바일 스와이프
 - **주소(해시) 라우팅**: `#lobby`, `#room-1`~`#room-6`, `#artist`, `#rooms`, `#work-NN` 딥링크. 카드·내비·이전/다음 클릭은 `history.pushState`로 처리해 브라우저 **뒤로/앞으로 가기**가 방 이동 기록을 그대로 따라감. `#work-100`처럼 주소 끝에 번호를 붙이면 그 작품이 속한 전시실이 열리고 라이트박스가 바로 뜸(닫으면 주소가 `#room-N`으로 바뀜). 예전 `#part-1`~`#part-6` 주소도 각 전시실로 연결됨
-- 상단 고정 내비게이션: `로비`, `I. 바다` ~ `VI. 정원과 숲`, `작가 소개` 8개 항목(현재 보고 있는 방에 밑줄). 1240px 이하에서는 가로 스크롤 한 줄 내비게이션
+- 상단 고정 내비게이션: `로비`, `I. 바다` ~ `VI. 정원과 숲`, `작가 소개`, `방명록` 9개 항목(현재 보고 있는 방에 밑줄). 1240px 이하에서는 가로 스크롤 한 줄 내비게이션
 - 모바일·태블릿·PC 반응형 (전시실 2열 → 720px 이하 1열, 전시실 카드 3열 → 2열 → 1열)
 - 첫 화면의 **전시실 둘러보기 ↓**를 누르면 배경 음악이 잔잔하게 페이드인되어 재생되고, 오른쪽 아래 `♪ 음악 켜기 / 음악 끄기` 버튼으로 언제든 켜고 끌 수 있음 (한 번 끄면 둘러보기 버튼으로 다시 자동 재생되지 않음). **음악은 방을 오가도 끊기지 않고 계속 이어짐** (오디오 요소가 화면 전환 밖에 있음)
 - **방문객 수 카운터** — 로비 맨 아래(작가 소개 아래)에 `방문자 N명` 한 줄이 조용히 표시됨. 페이지가 열릴 때 [SmallEasyTools Hit Counter](https://smalleasytools.com/hit-counter)의 JSON API(`https://smalleasytools.com/hit/jh-lee-photo-exhibition-2026.json`)를 한 번 호출해 **하루에 방문자 한 명당 1회**만 집계하고(같은 사람이 새로고침해도 늘지 않음) 전체 누적 수를 받아 표시함. 서비스에 닿지 않거나 차단된 경우에는 그 줄이 숨겨지고 페이지의 다른 기능은 그대로 동작함. 카운터를 붙인 2026-12-31부터 세므로 **그 이전 방문은 소급되지 않음**
+- **방명록 (`guestbook.html`)** — 헤더 내비 마지막 `방명록` 링크와 푸터의 `방명록` 링크로 들어감. 방문자는 로그인·가입 없이 이름과 한 마디만 남기면 됨. 2026-12-31에 무료·광고 없는 [Guestbook World](https://guestbookworld.com)에 만든 방명록(`guestbookworld.com/g/jhleephoto`)을 `guestbook.html` 안에 `embed.js` 스크립트로 임베드했고(높이는 글이 쌓이면 자동으로 늘어남), 방명록 상자 배경은 서비스의 Paper 테마(`#f5f0e6`)로 전시의 `--paper`와 비슷한 톤임. 임베드 상자의 입력란 라벨은 영문(`Your name`, `Your message`)이라 페이지에 한글 안내를 함께 적어 둠. **심사 후 공개(Review mode)가 켜져 있어 새 글은 관리자 대시보드에서 Publish해야 방명록에 보임.** 링크가 들어간 글은 심사 모드와 상관없이 항상 먼저 대기함. 비공개(Unlisted)라 Explore·검색에는 나오지 않음. 매 글마다 Cloudflare 검사로 봇을 막고, 같은 연결에서 오는 글 수를 제한함. 새 글 이메일 알림 기능은 없어서 **새 글은 대시보드에 들어가야 보임**
 
 ## 수정하기
 
@@ -239,6 +241,7 @@
 - **순서 바꾸기:** `index.html`에서 `<figure class="work" id="work-NN">` 블록의 위치를 옮기면 그 방의 갤러리·라이트박스 순서가 함께 바뀝니다. 테마를 옮길 때는 각 figure의 `data-part`도 고칩니다.
 - **방 대표 사진 바꾸기:** 로비의 `<a class="room-card" href="#room-1">` 안 `.room-card__frame img`의 `src`를 바꾸면 됩니다(현재 `photos/75.jpg` · `21.jpg` · `29.jpg` · `78.jpg` · `130.jpg` · `111.jpg`, 3:2 가로 크롭).
 - **첫 화면 대표 사진 교체:** `index.html`의 `.hero__frame img` `src`(현재 `photos/120.jpg`, 가로 3:2 기준)와 `.hero__plate` 캡션, 스크립트의 `HERO_NO` 값, `og.jpg`를 함께 바꾸면 됩니다(모바일 크롭 위치는 CSS `.hero__frame img`의 `object-position`으로 조정).
+- **방명록 관리:** [Guestbook World 대시보드](https://guestbookworld.com/dashboard/)에 사진전 주인 계정(네이버 메일)으로 로그인 → `어쩌면… 스쳐 지나쳤을지도 모를 · 방명록` → **Messages**에서 새 글 확인·Publish/Hide/Spam/Reply/Delete, CSV로 전체 내려받기. **Settings**에서 방명록 이름·주소(`jhleephoto`)·테마(Paper)·공개 범위(Unlisted)·심사 모드·받을 항목을 바꿈. **Share**에서 임베드 코드·주소·QR 코드를 다시 받음. 방명록만 따로 여는 주소는 `https://guestbookworld.com/g/jhleephoto/`, 임베드 전용 주소는 `https://guestbookworld.com/embed/jhleephoto/`. 서비스가 멈추거나 정책이 바뀌면 방명록 상자만 안 보일 수 있고, 전시 페이지의 다른 기능은 그대로 동작함
 - **배포 설정:** GitHub 저장소 `ghyuk2-lee/jh-lee-photo-exhibition` → Settings → Pages → Deploy from a branch → `main` / `(root)`
 - **방문객 수 카운터:** 카운터 ID는 `jh-lee-photo-exhibition-2026`(가입·로그인 없는 서비스라 이 ID 하나가 계정 역할을 함). `index.html` 스크립트에서 `https://smalleasytools.com/hit/jh-lee-photo-exhibition-2026.json` 주소의 ID를 바꾸면 다른 카운터가 되고, 기존 수를 건드리지 않으려면 새 ID(영문·숫자·`-`·`_` 6~40자)를 쓰면 됨. **읽기 전용으로 현재 숫자 보기**(카운트 안 됨): `https://smalleasytools.com/hit/jh-lee-photo-exhibition-2026.json?readonly=1`. 문구·위치는 `.artist__visitors`(`index.html`의 작가 소개 섹션 끝), 스타일은 CSS의 `.artist__visitors*`.
 - **카운터 서비스 메모(2026-12-31):** SmallEasyTools(운영 MIVAQ Creative Solutions)의 무료 Hit Counter — 계정·가입 없음, 우리 페이지에는 배지·광고·링크를 넣지 않고 숫자(JSON)만 받아 전시 페이지의 글꼴로 직접 표시. 도구 페이지는 "쿠키 없음·개인정보 저장 없음, 하루 1회 고유 방문은 익명 지문"이라고 안내하고, 호출은 `fetch(..., {credentials:'omit'})`라 방문자 브라우저에 쿠키가 저장되지 않음(응답 헤더에 서비스 세션 쿠키가 실려 오지만 교차 출처·`SameSite=Lax`라 저장되지 않음). 다만 사이트 일반 개인정보처리방침에는 서버 로그(IP 등)를 보안·통계 목적으로 기록한다고 적혀 있음. 외부 서비스이므로 이 서비스가 멈추면 숫자 줄만 사라지고(자동 숨김) 전시는 정상적으로 보임
