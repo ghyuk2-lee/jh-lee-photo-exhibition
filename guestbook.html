@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>방명록 — 어쩌면… 스쳐 지나쳤을지도 모를 — 이지혁 온라인 사진전</title>
+  <meta name="description" content="이지혁 온라인 사진전 《어쩌면… 스쳐 지나쳤을지도 모를》 방명록. 전시를 보고 가시는 길에 이름과 한 마디를 남겨 주세요.">
+  <meta name="author" content="이지혁">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="어쩌면… 스쳐 지나쳤을지도 모를">
+  <meta property="og:title" content="방명록 — 어쩌면… 스쳐 지나쳤을지도 모를">
+  <meta property="og:description" content="전시를 보고 가시는 길에 한 마디 남겨 주세요. 이름과 짧은 인사면 충분합니다.">
+  <meta property="og:url" content="https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/guestbook.html">
+  <meta property="og:image" content="https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/cover.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #fafafa;
+      --paper: #f6f4ef;
+      --ink: #161616;
+      --ink-2: #55534f;
+      --ink-3: #8f8c86;
+      --line: #e9e6e0;
+      --line-strong: #d5d1c8;
+      --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", "Batang", Georgia, serif;
+      --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    a { color: inherit; }
+    ::selection { background: #f3e7cd; color: #161616; }
+
+    .skip-link {
+      position: absolute; left: 12px; top: -60px; z-index: 300;
+      padding: 10px 16px; background: var(--ink); color: #fff;
+      font-size: 13px; text-decoration: none; border-radius: 2px;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* ---------- Header (same language as the exhibition page) ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, .86);
+      -webkit-backdrop-filter: saturate(1.2) blur(14px);
+      backdrop-filter: saturate(1.2) blur(14px);
+      border-bottom: 1px solid rgba(22, 22, 22, .07);
+    }
+    .header-inner {
+      max-width: 1320px; margin: 0 auto;
+      padding: 0 clamp(18px, 4vw, 44px);
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 28px;
+    }
+    .brand {
+      display: inline-flex; align-items: baseline; gap: 8px;
+      font-family: var(--serif); font-size: 13px; font-weight: 500;
+      letter-spacing: .08em; text-decoration: none; color: var(--ink); white-space: nowrap;
+    }
+    .brand small {
+      font-family: var(--sans); font-size: 10px; font-weight: 400;
+      letter-spacing: .28em; color: var(--ink-3); text-transform: uppercase;
+    }
+    .site-nav { display: flex; align-items: center; }
+    .nav-menu { display: flex; align-items: center; gap: clamp(12px, 1.7vw, 24px); font-size: 12.5px; }
+    .nav-menu a {
+      position: relative; padding: 8px 0; text-decoration: none; color: var(--ink-2);
+      letter-spacing: .02em; white-space: nowrap; transition: color .3s ease;
+    }
+    .nav-menu a::after {
+      content: ""; position: absolute; left: 0; right: 100%; bottom: 2px; height: 1px;
+      background: var(--ink); transition: right .4s var(--ease);
+    }
+    .nav-menu a:hover { color: var(--ink); }
+    .nav-menu a:hover::after, .nav-menu a[aria-current="page"]::after { right: 0; }
+    .nav-menu a[aria-current="page"] { color: var(--ink); }
+
+    @media (max-width: 760px) {
+      .header-inner { height: auto; flex-wrap: wrap; gap: 2px 20px; padding-top: 12px; padding-bottom: 2px; }
+      .site-nav { width: 100%; display: block; }
+      .nav-menu {
+        overflow-x: auto; gap: 20px; padding: 2px 0 10px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      .nav-menu::-webkit-scrollbar { display: none; }
+      .nav-menu a { flex: 0 0 auto; padding: 4px 0; }
+      .nav-menu a::after { bottom: -1px; }
+    }
+
+    /* ---------- Guestbook page ---------- */
+    .gb-main { padding: 0 0 clamp(56px, 8vw, 96px); }
+    .gb-hero {
+      max-width: 720px; margin: 0 auto;
+      padding: clamp(38px, 6.5vw, 74px) 22px 0;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 58% 60% at 50% 0%, rgba(255, 244, 222, .5) 0%, rgba(255, 244, 222, 0) 72%);
+    }
+    .gb-eyebrow {
+      margin: 0 0 16px; font-size: 10.5px; font-weight: 500;
+      letter-spacing: .42em; text-indent: .42em; color: var(--ink-3);
+    }
+    .gb-title {
+      margin: 0; font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem); letter-spacing: .2em; text-indent: .2em; line-height: 1.3;
+    }
+    .gb-sub {
+      margin: 12px 0 0; font-family: var(--serif); font-style: italic;
+      font-size: clamp(.82rem, 1.05vw, .94rem); letter-spacing: .1em; color: var(--ink-3);
+    }
+    .gb-intro {
+      max-width: 520px; margin: clamp(22px, 3.4vw, 34px) auto 0;
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(1rem, 1.5vw, 1.1rem); line-height: 2.05; color: var(--ink-2);
+    }
+    .gb-rule { display: block; width: 20px; height: 1px; margin: clamp(20px, 3vw, 28px) auto 0; background: var(--line-strong); }
+    .gb-note { margin: 16px 0 0; font-size: 12px; letter-spacing: .06em; color: var(--ink-3); }
+
+    .gb-wrap {
+      max-width: 880px; margin: clamp(26px, 4vw, 42px) auto 0;
+      padding: 0 clamp(14px, 3.5vw, 30px);
+    }
+    .gb-frame {
+      background: #ffffff;
+      padding: clamp(7px, 1vw, 12px);
+      border: 1px solid rgba(22, 22, 22, .07);
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, .04),
+        0 22px 46px -24px rgba(0, 0, 0, .26),
+        0 4px 12px rgba(0, 0, 0, .04);
+    }
+    .gb-frame__mount { background: #f5f0e6; border-radius: 2px; overflow: hidden; min-height: 480px; }
+    .gb-frame__mount iframe { display: block; width: 100%; min-height: 480px; border: 0; }
+
+    .gb-hint {
+      max-width: 620px; margin: 18px auto 0; padding: 0 24px;
+      text-align: center; font-size: 11.5px; line-height: 1.9; letter-spacing: .04em; color: var(--ink-3);
+    }
+    .gb-hint a { color: var(--ink-2); text-underline-offset: 3px; }
+    .gb-hint a:hover { color: var(--ink); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: var(--paper); border-top: 1px solid var(--line); margin-top: clamp(50px, 7vw, 86px); }
+    .site-footer__inner {
+      max-width: 1240px; margin: 0 auto;
+      padding: 24px clamp(20px, 4vw, 44px) calc(30px + env(safe-area-inset-bottom, 0px));
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px;
+      font-size: 11.5px; letter-spacing: .06em; color: var(--ink-3);
+    }
+    .site-footer a { text-decoration: none; color: var(--ink-2); }
+    .site-footer a:hover { color: var(--ink); }
+    .site-footer__links { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+
+    @media (max-width: 420px) {
+      .site-footer__inner { justify-content: center; text-align: center; }
+      .gb-title { letter-spacing: .16em; text-indent: .16em; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#guestbook">방명록으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="어쩌면… 스쳐 지나쳤을지도 모를 — 사진전으로">
+        어쩌면… 스쳐 지나쳤을지도 모를 <small>2026</small>
+      </a>
+      <nav class="site-nav" aria-label="전시장 이동">
+        <div class="nav-menu">
+          <a href="index.html#lobby">로비</a>
+          <a href="index.html#rooms">전시실</a>
+          <a href="index.html#artist">작가 소개</a>
+          <a href="guestbook.html" aria-current="page">방명록</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="gb-main">
+    <section class="gb-hero" aria-labelledby="gb-title">
+      <p class="gb-eyebrow">방명록 · GUESTBOOK</p>
+      <h1 class="gb-title" id="gb-title">방명록</h1>
+      <p class="gb-sub">어쩌면… 스쳐 지나쳤을지도 모를 — 이지혁 온라인 사진전</p>
+      <p class="gb-intro">전시를 보고 가시는 길에 한 마디 남겨 주세요.<br>이름과 짧은 인사면 충분합니다.</p>
+      <span class="gb-rule" aria-hidden="true"></span>
+      <p class="gb-note">남겨 주신 글은 작가가 확인한 뒤에 공개됩니다.</p>
+    </section>
+
+    <div class="gb-wrap">
+      <div class="gb-frame" id="guestbook">
+        <div class="gb-frame__mount" data-guestbookworld="jhleephoto"></div>
+      </div>
+      <p class="gb-hint">
+        아래 입력란은 영문으로 표시됩니다. <b>Your name</b>에 이름을, <b>Your message</b>에 한 마디를 적어 주세요.<br>
+        상자가 보이지 않으면 <a href="https://guestbookworld.com/g/jhleephoto/" target="_blank" rel="noopener noreferrer">방명록 페이지</a>에서도 남길 수 있습니다.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2026 이지혁 · 어쩌면… 스쳐 지나쳤을지도 모를 — 온라인 사진전</span>
+      <span class="site-footer__links">
+        <a href="index.html">전시장으로 돌아가기</a>
+        <a href="guestbook.html#guestbook">맨 위로 ↑</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="https://guestbookworld.com/embed.js" async></script>
+</body>
+</html>
