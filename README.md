@@ -230,6 +230,7 @@
 - 상단 고정 내비게이션: `로비`, `I. 바다` ~ `VI. 정원과 숲`, `작가 소개` 8개 항목(현재 보고 있는 방에 밑줄). 1240px 이하에서는 가로 스크롤 한 줄 내비게이션
 - 모바일·태블릿·PC 반응형 (전시실 2열 → 720px 이하 1열, 전시실 카드 3열 → 2열 → 1열)
 - 첫 화면의 **전시실 둘러보기 ↓**를 누르면 배경 음악이 잔잔하게 페이드인되어 재생되고, 오른쪽 아래 `♪ 음악 켜기 / 음악 끄기` 버튼으로 언제든 켜고 끌 수 있음 (한 번 끄면 둘러보기 버튼으로 다시 자동 재생되지 않음). **음악은 방을 오가도 끊기지 않고 계속 이어짐** (오디오 요소가 화면 전환 밖에 있음)
+- **방문객 수 카운터** — 로비 맨 아래(작가 소개 아래)에 `지금까지 N명이 다녀가셨습니다` 한 줄이 조용히 표시됨. 페이지가 열릴 때 [SmallEasyTools Hit Counter](https://smalleasytools.com/hit-counter)의 JSON API(`https://smalleasytools.com/hit/jh-lee-photo-exhibition-2026.json`)를 한 번 호출해 **하루에 방문자 한 명당 1회**만 집계하고(같은 사람이 새로고침해도 늘지 않음) 전체 누적 수를 받아 표시함. 서비스에 닿지 않거나 차단된 경우에는 그 줄이 숨겨지고 페이지의 다른 기능은 그대로 동작함. 카운터를 붙인 2026-12-31부터 세므로 **그 이전 방문은 소급되지 않음**
 
 ## 수정하기
 
@@ -239,5 +240,7 @@
 - **방 대표 사진 바꾸기:** 로비의 `<a class="room-card" href="#room-1">` 안 `.room-card__frame img`의 `src`를 바꾸면 됩니다(현재 `photos/75.jpg` · `21.jpg` · `29.jpg` · `78.jpg` · `130.jpg` · `111.jpg`, 3:2 가로 크롭).
 - **첫 화면 대표 사진 교체:** `index.html`의 `.hero__frame img` `src`(현재 `photos/120.jpg`, 가로 3:2 기준)와 `.hero__plate` 캡션, 스크립트의 `HERO_NO` 값, `og.jpg`를 함께 바꾸면 됩니다(모바일 크롭 위치는 CSS `.hero__frame img`의 `object-position`으로 조정).
 - **배포 설정:** GitHub 저장소 `ghyuk2-lee/jh-lee-photo-exhibition` → Settings → Pages → Deploy from a branch → `main` / `(root)`
+- **방문객 수 카운터:** 카운터 ID는 `jh-lee-photo-exhibition-2026`(가입·로그인 없는 서비스라 이 ID 하나가 계정 역할을 함). `index.html` 스크립트에서 `https://smalleasytools.com/hit/jh-lee-photo-exhibition-2026.json` 주소의 ID를 바꾸면 다른 카운터가 되고, 기존 수를 건드리지 않으려면 새 ID(영문·숫자·`-`·`_` 6~40자)를 쓰면 됨. **읽기 전용으로 현재 숫자 보기**(카운트 안 됨): `https://smalleasytools.com/hit/jh-lee-photo-exhibition-2026.json?readonly=1`. 문구·위치는 `.artist__visitors`(`index.html`의 작가 소개 섹션 끝), 스타일은 CSS의 `.artist__visitors*`.
+- **카운터 서비스 메모(2026-12-31):** SmallEasyTools(운영 MIVAQ Creative Solutions)의 무료 Hit Counter — 계정·가입 없음, 우리 페이지에는 배지·광고·링크를 넣지 않고 숫자(JSON)만 받아 전시 페이지의 글꼴로 직접 표시. 도구 페이지는 "쿠키 없음·개인정보 저장 없음, 하루 1회 고유 방문은 익명 지문"이라고 안내하고, 호출은 `fetch(..., {credentials:'omit'})`라 방문자 브라우저에 쿠키가 저장되지 않음(응답 헤더에 서비스 세션 쿠키가 실려 오지만 교차 출처·`SameSite=Lax`라 저장되지 않음). 다만 사이트 일반 개인정보처리방침에는 서버 로그(IP 등)를 보안·통계 목적으로 기록한다고 적혀 있음. 외부 서비스이므로 이 서비스가 멈추면 숫자 줄만 사라지고(자동 숨김) 전시는 정상적으로 보임
 
 문의: Instagram [@jh_lee_photo](https://www.instagram.com/jh_lee_photo)

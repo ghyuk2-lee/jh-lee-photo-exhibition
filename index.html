@@ -414,6 +414,18 @@
     .ig-link svg { width: 17px; height: 17px; }
     .ig-link:hover { background: var(--ink); color: #ffffff; transform: translateY(-2px); }
     .artist__note { margin: 18px 0 0; font-size: 12px; letter-spacing: .04em; color: var(--ink-3); }
+    .artist__visitors {
+      margin: 46px auto 0; font-family: var(--serif); font-weight: 300;
+      font-size: 12.5px; letter-spacing: .14em; text-indent: .14em; color: var(--ink-3);
+    }
+    .artist__visitors::before {
+      content: ""; display: block; width: 20px; height: 1px; margin: 0 auto 16px;
+      background: var(--line-strong);
+    }
+    .artist__visitors-num {
+      font-weight: 500; letter-spacing: .03em; color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
 
     .site-footer { background: var(--paper); border-top: 1px solid var(--line); }
     .site-footer__inner {
@@ -713,6 +725,7 @@
             Instagram @jh_lee_photo <span aria-hidden="true">↗</span>
           </a>
           <p class="artist__note">전시 및 작품 문의는 인스타그램 DM으로.</p>
+          <p class="artist__visitors" id="visitor-count" hidden>지금까지 <span class="artist__visitors-num" id="visitor-count-num">0</span>명이 다녀가셨습니다</p>
         </div>
       </section>
     </div>
@@ -2741,6 +2754,27 @@
       }
 
       renderBgmButton();
+
+      /* ---- Visitor counter (SmallEasyTools hit counter, counter ID in README) ----
+         Counts one visit per visitor per day on the service side; the JSON call both
+         records a visit and returns the total. If the service is unreachable the line
+         stays hidden and the rest of the page is unaffected. */
+      var visitorLine = document.getElementById('visitor-count');
+      var visitorNum = document.getElementById('visitor-count-num');
+      if (visitorLine && visitorNum && window.fetch) {
+        fetch('https://smalleasytools.com/hit/jh-lee-photo-exhibition-2026.json', { credentials: 'omit', cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            var n = Number(data && data.count);
+            if (!isFinite(n) || n < 0) return;
+            visitorNum.textContent = n.toLocaleString('ko-KR');
+            visitorLine.hidden = false;
+          })
+          .catch(function () {});
+      }
 
       /* ---- initial route (direct #room-N / #work-NN links included) ---- */
       handleRoute(true);
