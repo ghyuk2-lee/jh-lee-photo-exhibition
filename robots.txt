@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/sitemap.xml

@@ -282,6 +282,8 @@
 - `og.jpg` — 카카오톡·SNS 공유용 대표 이미지 (1200×630, 히어로 사진 No. 120 「광안리 해변」에서 크롭)
 - `audio/gallery-bgm.mp3` — 갤러리 배경 음악 (직접 생성한 저작권 없는 연주곡, 약 60초 루프, 1.2MB)
 - `favicon.svg` — 파비콘
+- `robots.txt` — 검색엔진 크롤링 허용 + 사이트맵 주소
+- `sitemap.xml` — 검색엔진 제출용 사이트맵 (대표 URL 1개)
 - `.nojekyll` — GitHub Pages에서 Jekyll 빌드를 생략
 
 ## 기능
@@ -314,5 +316,18 @@
 - **배포 설정:** GitHub 저장소 `ghyuk2-lee/jh-lee-photo-exhibition` → Settings → Pages → Deploy from a branch → `main` / `(root)`
 - **방문객 수 카운터:** 카운터 ID는 `jh-lee-photo-exhibition-2026`(가입·로그인 없는 서비스라 이 ID 하나가 계정 역할을 함). `index.html` 스크립트에서 `https://smalleasytools.com/hit/jh-lee-photo-exhibition-2026.json` 주소의 ID를 바꾸면 다른 카운터가 되고, 기존 수를 건드리지 않으려면 새 ID(영문·숫자·`-`·`_` 6~40자)를 쓰면 됨. **읽기 전용으로 현재 숫자 보기**(카운트 안 됨): `https://smalleasytools.com/hit/jh-lee-photo-exhibition-2026.json?readonly=1`. 문구·위치는 `.artist__visitors`(`index.html`의 작가 소개 섹션 끝), 스타일은 CSS의 `.artist__visitors*`.
 - **카운터 서비스 메모(2026-12-31):** SmallEasyTools(운영 MIVAQ Creative Solutions)의 무료 Hit Counter — 계정·가입 없음, 우리 페이지에는 배지·광고·링크를 넣지 않고 숫자(JSON)만 받아 전시 페이지의 글꼴로 직접 표시. 도구 페이지는 "쿠키 없음·개인정보 저장 없음, 하루 1회 고유 방문은 익명 지문"이라고 안내하고, 호출은 `fetch(..., {credentials:'omit'})`라 방문자 브라우저에 쿠키가 저장되지 않음(응답 헤더에 서비스 세션 쿠키가 실려 오지만 교차 출처·`SameSite=Lax`라 저장되지 않음). 다만 사이트 일반 개인정보처리방침에는 서버 로그(IP 등)를 보안·통계 목적으로 기록한다고 적혀 있음. 외부 서비스이므로 이 서비스가 멈추면 숫자 줄만 사라지고(자동 숨김) 전시는 정상적으로 보임
+
+## 검색엔진 최적화 (SEO) — 2027-01-02
+
+- **메타 태그·구조화 데이터:** `index.html`의 `<head>`에 `title`, `description`(144자), `keywords`, `author`, `robots`, `canonical`, Open Graph(`og:type`·`og:locale`·`og:site_name`·`og:title`·`og:description`·`og:url`·`og:image`·`og:image:alt`), Twitter Card, JSON-LD(`ImageGallery`·`Person`·`BreadcrumbList`)가 들어 있습니다. 화면·레이아웃·기능은 그대로입니다.
+- **크롤링 파일:** `robots.txt`(전체 허용 + 사이트맵 주소), `sitemap.xml`(대표 URL 1개, `lastmod` 2027-01-02, `changefreq` weekly, `priority` 1.0). `#room-1` 같은 해시 주소는 검색엔진 표준상 사이트맵에 넣지 않습니다.
+- **검색엔진 등록용 사이트맵 주소:** `https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/sitemap.xml`
+  - Google Search Console: URL 접두어 속성 `https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/` 등록 → Sitemaps에 위 주소 제출
+  - 네이버 서치어드바이저: 사이트 `https://ghyuk2-lee.github.io/jh-lee-photo-exhibition/` 등록 → 사이트맵 제출
+- **소유권 확인 메타 태그 넣는 곳:** `index.html`의 `<head>` 안, `<title>` 바로 위에 한 줄 추가합니다.
+  - Google: `<meta name="google-site-verification" content="…">` (HTML 태그 방식)
+  - 네이버: `<meta name="naver-site-verification" content="…">` (HTML 태그 방식)
+  - 추가한 뒤 커밋·푸시하면 배포됩니다.
+- **주소가 바뀌면 함께 고칠 것:** `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD의 URL, `robots.txt`의 Sitemap, `sitemap.xml`의 `loc`.
 
 문의: Instagram [@jh_lee_photo](https://www.instagram.com/jh_lee_photo)
